@@ -1,0 +1,50 @@
+
+//ProgrammingAdvices.com
+//Mohammed Abu-Hadhoud
+
+using System;
+
+namespace Main
+    {
+        internal class Program
+        {
+
+        static void Main(string[] args)
+            {
+
+            var str = "6/12/2023";
+            DateTime dt;
+
+            var isValidDate = DateTime.TryParse(str, out dt); //returns a bool and do the conversion if valid
+
+            if (isValidDate)
+                Console.WriteLine(dt);
+            else
+                Console.WriteLine($"{str} is not a valid date string");
+
+
+
+	    DateTime newdt2;
+            newdt2=DateTime.Parse(str);  //attempts to convert right away and will throw exception if not valid,better to use tryparse()
+
+            Console.WriteLine("the date without trying first: "+newdt2);
+
+            //invalid string date
+            var str2 = "6/65/2023";
+            DateTime dt2;
+
+            var isValidDate2 = DateTime.TryParse(str2, out dt2);
+
+            if (isValidDate2)
+                Console.WriteLine(dt2);
+            else
+                Console.WriteLine($"{str2} is not a valid date string");
+
+
+
+            Console.ReadKey();
+
+            }
+        }
+    }
+
