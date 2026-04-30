@@ -1,0 +1,39 @@
+#include<iostream>
+#include<iomanip>
+#include<vector>
+#include"MyLib.h"
+#include<array>
+using namespace std;
+
+
+
+int main()
+{
+
+	int a = 10;
+	int* ptr;
+
+	ptr = &a;
+
+	cout << "value of a   : " << a << endl;
+	cout << "address of a : " << &a << endl;
+
+	cout << "value stored in ptr : " << ptr<<endl;
+	cout << "dereferencing the ptr : " << *ptr << endl;
+
+	*ptr = 12;
+
+	cout << "value of a " << a << endl;
+	cout << "deref of ptr " << *ptr << endl;
+
+	a = 40;
+	cout << "value of a " << a << endl;
+	cout << "deref of ptr " << *ptr << endl;
+
+	//summary , to deal with the value of the reference stored in the pointer variable we use asterisk *
+	// *ptr  here tells use that we want to use the value of the address that is stored in ptr 
+
+
+
+	return 0;
+}

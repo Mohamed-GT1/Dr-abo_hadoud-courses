@@ -1,0 +1,26 @@
+#include<iostream>
+#include"MyLib.h"
+
+
+using namespace std;
+
+
+int main()
+{
+
+	MyLib::PrintHi();
+	cout << endl;
+
+	int number;
+	cin >> number;
+
+	string result;
+
+	result = (number > 0) ? "number is positive " : "number is negative";
+	cout << result << endl;
+
+	result = (number == 0)? "number is zero" : (number > 0) ? "number is positive " : "number is negative";
+	cout << result;
+
+
+}

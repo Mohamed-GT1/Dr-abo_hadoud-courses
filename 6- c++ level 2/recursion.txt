@@ -1,0 +1,37 @@
+#include<iostream>
+#include"MyLib.h"
+using namespace std;
+
+void PrintFromMToN(int m, int n) {
+
+	if (m >= n) {
+		cout << m << endl;
+
+		PrintFromMToN(m - 1, n);
+	}
+}
+
+int PowerMUpToN(int m, int n) {
+
+	
+
+	if (n == 0)
+		return 1;
+
+	return m * PowerMUpToN(m, n - 1);
+	
+}
+
+int main()
+{
+
+	PrintFromMToN(5, 0);
+	cout << endl;
+
+
+	cout<<PowerMUpToN(2, 5);
+	
+
+
+}
+

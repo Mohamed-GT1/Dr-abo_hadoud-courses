@@ -1,0 +1,24 @@
+#include<iostream>
+#include<iomanip>
+#include<vector>
+#include"MyLib.h"
+#include<array>
+using namespace std;
+string globalName;
+
+
+
+int main()
+{
+	vector <int> numbers = { 1,2,3,4 };
+
+	vector <int>::iterator iter;
+
+	for (iter = numbers.begin(); iter != numbers.end(); iter++) {
+		cout << *iter << " ";   //iter is a pointer , so we need to dereference it first to access its value 
+	}
+
+	
+
+}
+

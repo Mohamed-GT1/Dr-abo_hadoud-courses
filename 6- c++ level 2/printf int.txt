@@ -1,0 +1,33 @@
+#include<iostream>
+#include"MyLib.h"
+using namespace std;
+
+
+
+
+int main()
+{
+
+	int round = 1, totalRounds = 10;
+
+	printf("round number %d \n", round);
+	round++;
+	printf("round number %d of %d\n", round,totalRounds);
+
+
+
+	printf("round number %0*d \n", 2, round);
+
+	printf("round number %0*d of %0*d \n",2, round, 3, totalRounds);
+
+	printf("this number %d and this number %d , their sum is equal to %d ", 2, 3, 2 + 3);
+
+
+	printf("\nthis round is %04d ", round);  //alternative way than putting the number of 0s in the parameter 
+	printf("\nthis round is %02d of %04d ", round,totalRounds);  //  % 0  6 d
+							                    	//   for zeros     ^  ^  how many ?
+	
+
+
+}
+

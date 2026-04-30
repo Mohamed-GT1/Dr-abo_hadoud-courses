@@ -1,0 +1,35 @@
+#include<iostream>
+#include<iomanip>
+#include<vector>
+#include"MyLib.h"
+#include<array>
+#include<string>
+#include<cctype>
+
+
+using namespace std;
+
+
+
+
+int main()
+{
+	char c1 = 'a';
+	char c2 = 'B';
+
+	char c3 = toupper(c1);
+	char c4 = tolower(c2);
+	char c5 = toupper('z');
+
+
+	cout << c3 << endl;
+	cout << c4 << endl;
+	cout << c5 << endl;
+
+	cout << "isupper('A') "<<isupper('A') << endl; //returns 0 if false , any positive number if true
+	cout << "islower('B') " << islower('B') << endl;
+	cout << "isdigit('7') " << isdigit('7') << endl;
+	cout << "ispunct(';') " << ispunct(';') << endl;
+
+}
+

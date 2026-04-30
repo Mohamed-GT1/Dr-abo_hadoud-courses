@@ -1,0 +1,115 @@
+#include<iostream>
+#include<iomanip>
+#include<vector>
+#include"MyLib.h"
+#include<array>
+using namespace std;
+
+struct stPerson
+{
+	string firstName, lastName;
+	int age;
+};
+
+void print( vector <stPerson> &personList) {
+
+	for (stPerson&per : personList) {
+		cout << per.firstName << endl;
+		cout << per.lastName << endl;
+		cout << per.age << endl << endl;
+	}
+}
+
+int main()
+{
+	vector<stPerson> personList;
+
+	stPerson tempPerson;
+
+	tempPerson.firstName = "mohamed";
+	tempPerson.lastName = "gamal";
+	tempPerson.age = 20;
+	personList.push_back(tempPerson);
+	
+	tempPerson.firstName = "amal";
+	tempPerson.lastName = "gamal";
+	tempPerson.age = 18;
+	personList.push_back(tempPerson);
+	
+	tempPerson.firstName = "abdallah";
+	tempPerson.lastName = "gamal";
+	tempPerson.age = 11;
+	personList.push_back(tempPerson);
+
+	//for (stPerson & per : personList) {
+	//	cout << per.firstName << endl;
+	//	cout << per.lastName << endl;
+	//	cout << per.age << endl << endl;
+	//}
+
+	print(personList);
+
+}
+
+-------------------------------------------------------
+homework 
+
+#include<iostream>
+#include<iomanip>
+#include<vector>
+#include"MyLib.h"
+#include<array>
+using namespace std;
+
+struct stEmployee
+{
+	string firstName, lastName;
+	int salary;
+};
+
+void print( vector <stEmployee> & vEmployees) {
+
+	for (stEmployee& emp : vEmployees) {
+		cout << "first name : "<<emp.firstName << endl;
+		cout << "last name : " << emp.lastName << endl;
+		cout << "salary : " << emp.salary << endl << endl;
+	}
+}
+
+void ReadEmployeesToVector(vector<stEmployee> & vEmployees) {
+
+	char input;
+	stEmployee tempEmployee;
+	do {
+		cout << "enter employee first name : ";
+		cin >> tempEmployee.firstName;
+		
+		cout << "enter employee last name : ";
+		cin >> tempEmployee.lastName;
+		
+		cout << "enter employee salary : ";
+		cin >> tempEmployee.salary;
+
+		vEmployees.push_back(tempEmployee);
+
+		cout << "\ndo you want to add more employees ? [y]Yes [n]No ";
+		cin >> input;
+
+
+	} while (input == 'y');
+
+
+}
+
+int main()
+{
+	vector<stEmployee> vEmployees;
+
+	ReadEmployeesToVector(vEmployees);
+
+	print(vEmployees);
+
+}
+
+
+

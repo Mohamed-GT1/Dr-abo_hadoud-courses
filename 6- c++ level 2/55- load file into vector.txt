@@ -1,0 +1,49 @@
+#include<iostream>
+#include<iomanip>
+#include<vector>
+#include"MyLib.h"
+#include<array>
+#include<string>
+#include<cctype>
+#include<fstream>
+
+
+using namespace std;
+
+void LoadFileIntoVector(string filePath, vector <string>& vlistOfNames) {
+
+	fstream myFile;
+	myFile.open(filePath, ios::in);
+
+	string line;
+
+	if (myFile.is_open()) {
+
+		while (getline(myFile, line)) {
+			vlistOfNames.push_back(line);
+		}
+
+		myFile.close();
+
+	}
+	else {
+		cout << "error accessing the file";
+	}
+
+
+}
+
+
+
+int main()
+{
+	vector <string> vlistOfNames;
+	LoadFileIntoVector("myFile.txt", vlistOfNames);
+
+	for (const string & s : vlistOfNames) {
+		cout << s << endl;
+	}
+	
+	
+}
+

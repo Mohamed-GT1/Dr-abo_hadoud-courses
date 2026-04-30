@@ -1,0 +1,113 @@
+#include<iostream>
+#include<iomanip>
+#include<vector>
+#include"MyLib.h"
+#include<array>
+#include<string>
+#include<cctype>
+#include<fstream>
+
+
+using namespace std;
+
+void LoadFileIntoVector(string filePath, vector <string>& vlistOfNames) {
+
+	fstream myFile;
+	myFile.open(filePath, ios::in);
+
+	string line;
+
+	if (myFile.is_open()) {
+
+		while (getline(myFile, line)) {
+			vlistOfNames.push_back(line);
+		}
+
+		myFile.close();
+
+	}
+	else {
+		cout << "error accessing the file";
+	}
+
+
+}
+
+void LoadVectorIntoFile(string filePath, const vector <string>& vlistOfNames) {
+	fstream myFile;
+
+	myFile.open(filePath, ios::out);
+
+	if (myFile.is_open()) {
+		
+		for (const string& s : vlistOfNames) {
+			if (s != "")
+				myFile << s << endl;
+		}
+
+		myFile.close();
+
+	}
+	else {
+		cout << "error accessing the file \n";
+
+	}
+
+}
+
+void PrintFileContent(string filePath) {
+	fstream myFile;
+
+	myFile.open(filePath, ios::in); //read mode 
+
+
+	string line;
+
+	if (myFile.is_open()) {
+
+		while (getline(myFile, line)) {
+			cout << line << endl;
+		}
+
+		myFile.close();
+	}
+
+}
+
+void DeleteRecordFromFile(string filePath, string recordToDelete) {
+
+	
+
+	vector <string> vlistOfNames;
+	
+	LoadFileIntoVector(filePath, vlistOfNames);
+
+
+	
+		for (string& record : vlistOfNames) {
+			if (record == recordToDelete)
+				record = "";
+		}
+	
+	
+
+	LoadVectorIntoFile(filePath, vlistOfNames);
+}
+
+
+
+int main()
+{
+	cout << "file content before deletion\n";
+	PrintFileContent("myFile.txt");
+
+	DeleteRecordFromFile("myFile.txt", "nigger");
+
+	cout << "\nfile content after deletion \n";
+	PrintFileContent("myFile.txt");
+
+
+	return 0;
+	
+}
+

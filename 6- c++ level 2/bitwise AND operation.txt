@@ -1,0 +1,23 @@
+#include<iostream>
+#include"MyLib.h"
+
+
+using namespace std;
+
+
+
+int main()
+{
+
+	
+
+	cout << "Result:" << (12 & 25);
+	cout << endl;
+	cout << "Result:" << (12 & 1);
+	cout << endl;                  //bitwise and with a number , if even gives 0 and if odd gives one 
+	cout << "Result:" << (13 & 1);
+	cout << endl;
+
+
+	cout << endl;
+}

@@ -1,0 +1,33 @@
+#include<iostream>
+#include<iomanip>
+#include<vector>
+#include"MyLib.h"
+#include<array>
+using namespace std;
+string globalName;
+
+
+
+int main()
+{
+	vector <int> numbers = { 1,2,3,4 };
+
+
+	//by doing this the program will not crash from whats inside try and will do what you coded in catch
+
+	try {
+		cout << numbers.at(6);
+	}
+	catch (...) {
+		cout << "an error occured \n";   
+		
+	}
+
+
+	/*catch (exception e) {
+	cout << "an error occured \n";   
+	cout << e.what() << endl;
+        }*/
+
+}
+

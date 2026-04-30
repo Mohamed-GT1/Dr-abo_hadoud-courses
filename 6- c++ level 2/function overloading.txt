@@ -1,0 +1,51 @@
+#include<iostream>
+#include"MyLib.h"
+using namespace std;
+
+
+
+int Sum(int num1 , int num2) {  //overloading look for : 1-number of parameters and 2- the type of the parameters
+								//one of them or both must be different and the name of the function stays the same
+	return num1 + num2;			//the return and the body can be different or same
+}
+
+
+int Sum(int num1 , int num2 ,int num3 ) {
+
+	return num1 + num2 + num3 ;
+}
+
+
+double Sum(double num1, double num2) {  
+
+	return num1 + num2;
+}
+
+//int Sum(int num1 , int num2) {
+//
+//	return (num1 + num2) / 10;   // will give error ,same parameters and same type of parameter
+//}
+
+
+
+void Print(int number) {
+	cout << "the first function " << number << endl;
+}
+
+void Print(string message) {
+	cout << "the second function " << message << endl;  //the body and the return type doesnt matter
+}
+
+
+int main()
+{
+
+	
+	cout << Sum(1, 2)<<endl;
+	cout << Sum(1, 2, 3) << endl;
+	cout << Sum(1.0, 2.5) << endl;
+	
+
+
+}
+

@@ -1,0 +1,29 @@
+#include<iostream>
+#include<iomanip>
+#include<vector>
+#include"MyLib.h"
+#include<array>
+using namespace std;
+string globalName;
+
+void function1() {
+	static int number = 1;
+	cout << "the value of the number is " << number;
+	cout << endl;
+
+	number++;
+
+
+}
+
+int main()
+{
+
+	function1();
+	function1();
+	function1();
+
+
+
+}
+

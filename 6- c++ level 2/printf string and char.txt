@@ -1,0 +1,26 @@
+#include<iostream>
+#include"MyLib.h"
+using namespace std;
+
+
+
+
+int main()
+{
+	char name[] = "mohamed gamal";
+	char country[] = "egypt";
+
+	printf("hi, your name is %s \n", name);
+	printf("you live in %s \n", country);
+
+	char chart = 'h';
+
+	printf("the character is :%c\n", chart);
+	printf("the character is :%*c\n", 1,chart); //absolutely no difference 
+	printf("the character is :%2c\n", chart);  //for leavinf empty space before character 
+	printf("the character is :%5c\n", chart); //but it doesnt leave spaces based on the exact number you have put
+								       //no , (based on number -1 ), you put 5 , it leaves 4 spaces before character
+
+
+}
+

@@ -1,0 +1,52 @@
+#include<iostream>
+#include<iomanip>
+#include<vector>
+#include"MyLib.h"
+#include<array>
+using namespace std;
+
+
+int main()
+{
+	int arr[] = {1,2,3,4};
+	int* ptr;
+	ptr = arr;  //arr variable store the address of the first element of the array and the next elements are right
+				//after each other, so ptr = arr, ptr now has the address of the first element in the array
+				 
+	cout << "address of arr[o] :" << ptr << endl;
+	cout << "address of arr[o] :" << &arr[0]<<endl << endl;
+
+	cout << "address of 2nd element arr[1]               : " << &arr[1] << endl;
+	cout << "address of 2nd element arr[1] using pointer : " << ptr + 1 << endl << endl;
+
+	cout << "address of 3rd element arr[2]               : " << &arr[2] << endl;
+	cout << "address of 3rd element arr[2] using pointer : " << ptr + 2 << endl << endl;
+
+	cout << "address of 4th element arr[3]               : " << &arr[3] << endl;
+	cout << "address of 4th element arr[3] using pointer : " << ptr + 3 << endl<<endl;
+
+
+	//to print the values simply *(ptr + index of the element) , we are able to do this because again 
+	//elements in the array are after each other
+
+	cout <<"arr first element : "<< arr[0] << endl;
+	cout <<"ptr first element : " << *ptr << endl << endl;
+
+	cout << "arr second element : " << arr[1] << endl;
+	cout << "ptr second element : " << *(ptr + 1) << endl << endl;
+
+	cout << "arr third element : " << arr[2] << endl;
+	cout << "ptr third element : " << *(ptr+2) << endl << endl;
+
+	cout << "arr fourth element : " << arr[3] << endl;
+	cout << "ptr fourth element : " << *(ptr+3) << endl << endl;
+
+	
+	cout << "another way of printing the elements using pointers using for loop : " << endl;
+	for (int i = 0; i<4; i++) {
+		cout << *(ptr + i) << " ";
+
+	}
+
+	return 0;
+}

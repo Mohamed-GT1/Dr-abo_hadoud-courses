@@ -1,0 +1,40 @@
+#include<iostream>
+#include<iomanip>
+#include<vector>
+#include"MyLib.h"
+#include<array>
+using namespace std;
+string globalName;
+
+
+
+int main()
+{
+	vector <int> numbers = { 1,2,3,4 };
+
+	//printing thr vector ,we added const here because we only want to print and want to avoid accidentaly modifying
+
+	cout << "initial vector : ";
+	for (const int& n : numbers) {
+		cout << n << " ";
+	}
+
+	//to update the elements simply access it and assign new value
+	
+	cout << "\nupdated vector ";
+	for (int& n : numbers) {  //no const here because we're modiffying the values , & here to change the actual vector
+		n = 10;
+		cout << n<<" ";
+	}
+
+	numbers[0] = 30;  //or just access and change directly 
+	numbers.at(3) = 90;
+
+	cout << "\nupdated vector : ";
+	for (int i = 0; i < numbers.size(); i++)  //another way to loop through vector 
+		cout << numbers[i] << " ";
+
+	
+
+}
+

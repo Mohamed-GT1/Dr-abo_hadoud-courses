@@ -1,0 +1,32 @@
+#include<iostream>
+#include"MyLib.h"
+
+
+using namespace std;
+
+
+int main()
+{
+
+	MyLib::PrintHi();
+	cout << endl;
+
+	int arr[] = { 1,2,3,4,5 };
+
+	for (int n : arr) {
+		cout << n << " ";
+	}
+	cout << endl;
+
+	int arr2[10] = { 1,2,3,4,5 };
+
+	for (int n : arr2) {
+		cout << n << " ";    //it will print beyond 5 till it reaches the maximum size of the array 
+	}
+
+	cout << endl;
+	for (char c : {'a', 'b', 'c', 'd'}) {
+		cout << c << " ";
+	}
+
+}

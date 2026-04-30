@@ -1,0 +1,25 @@
+#include<iostream>
+#include<iomanip>
+#include<vector>
+#include"MyLib.h"
+#include<array>
+using namespace std;
+
+void func(int& b) {
+	cout << &b;
+	b++;
+}
+
+int main()
+{
+	int a = 10;
+	int& x = a; //here we say address x equals the address of a , when we see & in declaration , its saying address
+
+	cout << &a << endl;
+	cout << &x << endl;
+	
+	cout << a << endl;
+	cout << x << endl;
+
+	return 0;
+}

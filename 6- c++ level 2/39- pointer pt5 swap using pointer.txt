@@ -1,0 +1,30 @@
+#include<iostream>
+#include<iomanip>
+#include<vector>
+#include"MyLib.h"
+#include<array>
+using namespace std;
+
+void swap(int *n1, int *n2) {
+
+	int temp;
+	temp = *n1;
+	*n1 = *n2;
+	*n2 = temp;
+}
+
+
+int main()
+{
+	int a = 1;
+	int b = 2;
+	cout << "a: " << a << endl;
+	cout << "b: " << b << endl<<endl;
+	
+	swap(a, b);
+
+	cout << "a: " << a << endl;
+	cout << "b: " << b << endl;
+
+	return 0;
+}

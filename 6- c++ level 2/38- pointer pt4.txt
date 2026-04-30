@@ -1,0 +1,25 @@
+#include<iostream>
+#include<iomanip>
+#include<vector>
+#include"MyLib.h"
+#include<array>
+using namespace std;
+
+
+
+int main()
+{
+	int a = 5;
+	int& x = a;
+	int* ptr = &a;
+
+
+	int b = 9;
+
+
+	//&x = b;    //error , once a reference variable created to a vraiable , you cant change it 
+
+	ptr = &b;  //will work just fine , pointer change changer who its referencing unlike reference variables 
+
+	return 0;
+}

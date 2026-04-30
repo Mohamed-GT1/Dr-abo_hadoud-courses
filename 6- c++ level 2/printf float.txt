@@ -1,0 +1,30 @@
+#include<iostream>
+#include"MyLib.h"
+using namespace std;
+
+
+
+
+int main()
+{
+	float PI = 3.14159265;
+	double e = 2.71828;
+
+	printf("the PI in math is %f \n", PI);  // will give 6 after the point 
+	printf("the e in math is %f\n\n", e);
+	
+	printf("the PI in math is %.*f \n",3, PI);   //we can specify the size of numbers after point this way 
+	printf("the e in math is %.4f \n\n", e);       // or this way , we replace the *
+
+
+	printf("the result of dividing %.3f and %.3f is %.3f \n", 53.3, 22.7, 53.3 / 22.7);
+
+	printf("display this int %d and this float %f ", 5, 3.13);
+
+	//you cant mix the %d and %f , you will get 0s or weird numbers 
+
+
+
+
+}
+

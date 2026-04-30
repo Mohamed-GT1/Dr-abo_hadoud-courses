@@ -1,0 +1,77 @@
+#include<iostream>
+#include<iomanip>
+#include<vector>
+#include"MyLib.h"
+using namespace std;
+
+
+
+
+int main()
+{
+	vector <int> vnumbers;
+
+	vnumbers.push_back(1);
+	vnumbers.push_back(2);
+	vnumbers.push_back(3);
+	vnumbers.push_back(4);
+	vnumbers.push_back(5);
+	vnumbers.push_back(6);
+
+
+	for (int& n : vnumbers) {
+
+		cout << n << " ";
+	}
+	cout << endl;
+
+}
+
+---------------------------------------------------------------------------
+homework 
+#include<iostream>
+#include<iomanip>
+#include<vector>
+#include"MyLib.h"
+using namespace std;
+
+
+
+void ReadElementsToVector(vector <int>& vnumbers) {
+
+
+	char input;
+	int number;
+	do {
+		cout << "enter a number ";
+		cin >> number;
+	    vnumbers.push_back(number);
+		
+
+		cout << "do you want to add more elemets ? [y]Yes [n]No\n";
+		cin >> input;
+
+	} while (input == 'y');
+
+
+	
+}
+
+void PrintVector( vector <int>& vnumbers) {
+	cout << "[ ";
+	for (int n : vnumbers) {
+		cout << n << " ";
+	}
+	cout << "]";
+}
+
+int main()
+{
+	vector <int> vnumbers;
+
+	ReadElementsToVector(vnumbers);
+	PrintVector(vnumbers);
+	cout << endl;
+
+}
+

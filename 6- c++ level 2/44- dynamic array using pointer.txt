@@ -1,0 +1,51 @@
+#include<iostream>
+#include<iomanip>
+#include<vector>
+#include"MyLib.h"
+#include<array>
+using namespace std;
+string globalName;
+
+
+
+int main()
+{
+	int* arrPtr;
+	int length;
+
+	cout << "how many student do you want ? \n";
+	cin >> length;
+
+	arrPtr = new int[length];  //here we tell the compiler to reserve in the memory int places and give me their 
+	//address,[length] tells the compiler for example i want 4 places right after each other
+
+	for (int i = 0; i < length; i++) {
+
+		cout << "enter student grade : ";
+		cin >> arrPtr[i];
+
+
+	}
+	cout << endl;
+
+	for (int i = 0; i < length; i++) {
+		cout << "student number" << i + 1 << " " << arrPtr[i];
+		cout << endl;
+
+	}
+	cout << endl<<endl;
+
+	for (int i = 0; i < length; i++) {
+		cout << "student number" << i + 1 << " " << *(arrPtr+i);//another way to access elements though i font like it 
+		cout << endl;
+
+	}
+
+
+	delete[]arrPtr;
+
+	//the way to declare is 
+	//int * arr = new int [size]   , this is just a pointer that is pointing to reserved int places of count "size" 
+
+}
+

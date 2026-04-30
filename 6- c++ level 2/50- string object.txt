@@ -1,0 +1,38 @@
+#include<iostream>
+#include<iomanip>
+#include<vector>
+#include"MyLib.h"
+#include<array>\
+#include<string>
+using namespace std;
+string globalName;
+
+
+
+int main()
+{
+	string s = "hello people";
+
+	cout << s.length() << endl;
+
+	cout << s.at(4)<<endl;
+
+	cout << s.append(" niggas")<<endl;
+
+	cout << s.insert(6, ",")<<endl;
+
+	cout << s.substr(6, 7)<<endl;   //starting from index 6 , cut 7 characters and get them
+	
+	s.push_back('Y');
+	cout << s << endl;
+
+	s.pop_back();
+	cout << s << endl;
+
+	cout << s.find("niggas")<<endl;  //returns the index of first character
+
+	if (s.find("k") == s.npos)
+		cout << "could not find k in string \n";
+
+}
+

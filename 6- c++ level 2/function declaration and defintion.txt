@@ -1,0 +1,18 @@
+#include<iostream>
+#include"MyLib.h"
+using namespace std;
+
+int Sum(int, int);
+
+
+int main()
+{
+
+	cout << Sum(5, 10);
+
+}
+
+int Sum(int num1, int num2) {
+
+	return num1 + num2;
+}

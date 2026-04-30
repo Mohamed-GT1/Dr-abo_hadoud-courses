@@ -1,0 +1,32 @@
+#include<iostream>
+#include<iomanip>
+#include<vector>
+#include"MyLib.h"
+using namespace std;
+
+
+
+
+int main()
+{
+	vector <int> numbers = { 1,2,3,4,5 };
+
+
+	for (int n : numbers) {
+
+		cout << n<<" ";
+	}
+
+
+	cout << endl;
+
+	for (int &n : numbers) {   \\this a better implementation for printing 
+
+		cout << n<<" ";
+		}
+	
+	
+	
+
+}
+

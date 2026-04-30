@@ -1,0 +1,36 @@
+#include<iostream>
+#include"MyLib.h"
+
+
+using namespace std;
+
+int ReadNumber() {
+	int number;
+
+	cout << "enter a number\n";
+	cin >> number;
+
+	while (cin.fail()) {
+		cin.clear();
+		cin.ignore(std::numeric_limits < std::streamsize>::max(), '\n');
+
+		cout << "invalid input , please enter a number \n";
+		cin >> number;
+
+	}
+
+	return number;
+
+}
+
+
+int main()
+{
+
+	MyLib::PrintHi();
+	cout << endl;
+
+	int number = ReadNumber();
+
+	cout << "the number is " << number;
+}

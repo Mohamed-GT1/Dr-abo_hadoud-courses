@@ -1,0 +1,23 @@
+#include<iostream>
+#include"MyLib.h"
+using namespace std;
+
+
+
+
+int main()
+{
+
+
+	auto a = 5;    // same as var in c#
+	auto b = 12.5;
+	auto c = "hi";
+
+	cout << a << endl;
+	cout << b << endl;
+	cout << c << endl;
+	
+
+
+}
+

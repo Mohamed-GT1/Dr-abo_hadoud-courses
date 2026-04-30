@@ -1,0 +1,25 @@
+#include<iostream>
+#include<iomanip>
+#include<vector>
+#include"MyLib.h"
+#include<array>
+using namespace std;
+
+void func(int& b) {
+	cout << &b;
+	b++;
+}
+
+int main()
+{
+	int a = 10;
+
+	cout << a << endl;
+	cout << &a<<endl<<endl;
+
+	func(a);
+
+	cout <<endl<< a << endl;
+
+	return 0;
+}

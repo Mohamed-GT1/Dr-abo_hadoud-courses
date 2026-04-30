@@ -1,0 +1,48 @@
+#include<iostream>
+#include<iomanip>
+#include<vector>
+#include"MyLib.h"
+#include<array>
+using namespace std;
+
+
+
+
+int main()
+{
+	int x = 5;
+	void * ptr;
+
+	//we use void pointer to make the pointer refernce everything
+
+	ptr = &x;
+
+	cout << ptr<<endl;  //address of x
+
+	//this will give error because it cant determine the value inside the address because ptr is void 
+	//cout << *ptr;
+	//we have to cast it to its type and then access the value 
+
+	cout << *(static_cast<int*>(ptr))<<endl; 
+
+	//the cast happens only at the time of accessing the value , so ptr remain void after the line above
+	//*ptr = 3;     //will give error 
+
+	*(static_cast<int*>(ptr)) = 3;   //works fine, have to cast everytime we try to access the value in pointer
+
+	cout << *(static_cast<int*>(ptr)) << endl<<endl;
+
+
+
+	float f = 3.3;
+
+	ptr = &f;  //it can reference a float just fine because ptr is of type void , so it can reference everything
+			   //if ptr was of int type it would have given error
+
+	cout << *(static_cast<float*>(ptr)) << endl;
+	cout << ptr;  //address of f 
+
+
+
+	return 0;
+}

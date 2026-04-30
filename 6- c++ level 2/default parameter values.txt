@@ -1,0 +1,21 @@
+#include<iostream>
+#include"MyLib.h"
+using namespace std;
+
+
+
+int Sum(int num1 , int num2 ,int num3 = 0) {
+
+	return num1 + num2;
+}
+
+int main()
+{
+
+	
+	cout << Sum(5, 15) << endl;  //here without the default value in the parameter would have given me error 
+	cout << Sum(5,15,7);
+
+
+}
+

@@ -1,0 +1,23 @@
+#include<iostream>
+#include<iomanip>
+#include"MyLib.h"
+using namespace std;
+
+
+
+
+int main()
+{
+	cout << "---------" << "|" << "--------------------------------" << "|" << "---------" << "|\n";
+	cout << "  code   " << "|" << "            Course Name         " << "|" << "  Mark   " << "|\n";
+	cout << "---------" << "|" << "--------------------------------" << "|" << "---------" << "|\n";
+
+	cout << left<<setw(9) << "CS201" << "|" << setw(32) << "discrete structure" << "|" << setw(9) << 95 << "|\n";
+	cout << left<<setw(9) << "CS232" << "|" << setw(32) << "algorithms" << "|" << setw(9) << 88 << "|\n";
+	cout << left<<setw(9) << "CS115" << "|" << setw(32) << "information technology" << "|" << setw(9) << 97 << "|\n";
+	cout << "---------" << "|" << "--------------------------------" << "|" << "---------" << "|\n";
+
+
+   //setw(9) it reserves 9 places or characters and then when you cout and outs your thing in this reserved 9 spaces
+}
+

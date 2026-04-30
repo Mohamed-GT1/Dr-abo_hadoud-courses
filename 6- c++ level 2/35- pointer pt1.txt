@@ -1,0 +1,40 @@
+#include<iostream>
+#include<iomanip>
+#include<vector>
+#include"MyLib.h"
+#include<array>
+using namespace std;
+
+
+
+int main()
+{
+
+	int a = 10;
+	int* ptr = &a;  //here we tell the pointer , yo store in ptr the address of a
+					//here p is an independent variable with independent address , not an alias or another name for a
+					//ptr which is pointer only stores addresses of variables and here, only address of int variables
+
+	cout << "the value of a   : " << a << endl;
+	cout << "the address of a : " << &a << endl<<endl;
+
+	cout << "the value of the pointer ptr(whats stored in it ) : " << ptr << endl;
+	cout << "the address of the pointer ptr  : " << &ptr << endl;
+
+	//and its completely normal to store another address of another variable and discard the first address
+
+	int b = 188;
+	ptr = &b;
+
+	//here will give error because it onyl stores addresses not values 
+	ptr = b;
+
+	
+	//here will give error because ptr in declared to store address of int variables , not double 
+	double c = 12.5;
+	ptr = &c;
+	
+
+
+	return 0;
+}

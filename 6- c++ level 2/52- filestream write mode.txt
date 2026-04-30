@@ -1,0 +1,37 @@
+#include<iostream>
+#include<iomanip>
+#include<vector>
+#include"MyLib.h"
+#include<array>
+#include<string>
+#include<cctype>
+#include<fstream>  //must include 
+
+
+using namespace std;
+
+
+
+
+int main()
+{
+	fstream myFile;
+
+	//myfile.txt will be created in the same folder of project 
+										  //ios::out
+	myFile.open("myFile.txt", ios::out);  //this is write mode, it overrides everything and writes from beginning
+										  //if myfile exists it writes on it, if not it creates one 
+
+	if (myFile.is_open()) 
+	{
+		myFile << "hello i am writing in the text file \n";
+		myFile << "this is so cool \n";
+		myFile << "i can save data using this file opening library ! \n";
+
+		myFile.close();
+	}
+	
+	//myFile.open("c:/Users/DELL/Desktop/myFile.txt", ios::out);
+	
+}
+

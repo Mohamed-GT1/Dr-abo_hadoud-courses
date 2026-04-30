@@ -1,0 +1,34 @@
+#include<iostream>
+#include<iomanip>
+#include<vector>
+#include"MyLib.h"
+#include<array>
+using namespace std;
+
+
+
+
+int main()
+{
+	//dynamically allocating memory
+	int* ptrx;
+	float* ptry;
+
+	ptrx = new int;
+	ptry = new float;
+
+	*ptrx = 5;
+	*ptry = 7.8;
+
+	cout << *ptrx << endl;
+	cout << *ptry << endl;
+
+	delete ptrx;
+	delete ptry;
+
+	//EVERYTIME YOU USE "NEW" YOU MUST USE "DELETE" 
+
+
+
+	return 0;
+}
