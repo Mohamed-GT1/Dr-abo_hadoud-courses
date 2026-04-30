@@ -1,0 +1,107 @@
+using System;
+using System.ComponentModel;
+using System.Linq;
+using System.Runtime.Remoting.Messaging;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+
+        
+
+
+        static void Main(string[] args)
+        {
+
+            CalculatePowerOfNumber2_3_4(ReadPositiveNumber());
+        }
+        
+        static void CalculatePowerOfNumber2_3_4(int Number)
+        {
+            
+            int a = Number * Number;
+                   
+                int b = Number * Number * Number;
+                   
+                int c= Number * Number * Number * Number;
+
+                Console.WriteLine(a+" "+ b +" "+c);
+            
+
+            
+
+        }
+        static int ReadPositiveNumber()
+        {
+          
+                int number = int.Parse(Console.ReadLine());
+
+            
+                return number;
+        }
+        static void printResult(int result)
+        {
+            Console.WriteLine("the powers of the number is : " + result);
+        }
+
+    }
+}
+
+
+------------------------------------------
+using System;
+using System.ComponentModel;
+using System.Linq;
+using System.Runtime.Remoting.Messaging;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+
+        
+
+
+        static void Main(string[] args)
+        {
+            int number = ReadPositiveNumber();
+            printResult(CalculatePowerOfNumber(number, 2));
+            printResult(CalculatePowerOfNumber(number, 3));
+            printResult(CalculatePowerOfNumber(number, 4));
+
+        }
+        
+        static int CalculatePowerOfNumber(int Number,int power)
+        {
+            switch (power)
+            {
+                case 2: return Number * Number;
+                    break;
+                case 3: return Number * Number * Number;
+                    break;
+                case 4: return Number * Number * Number * Number;
+
+                default: return Number;
+            }
+
+            
+
+        }
+        static int ReadPositiveNumber()
+        {
+          
+                int number = int.Parse(Console.ReadLine());
+
+            
+                return number;
+        }
+        static void printResult(int result)
+        {
+            Console.WriteLine("the powers of the number is : " + result);
+        }
+
+    }
+}

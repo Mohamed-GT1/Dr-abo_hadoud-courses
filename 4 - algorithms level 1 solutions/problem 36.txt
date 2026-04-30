@@ -1,0 +1,166 @@
+using System;
+using System.ComponentModel;
+using System.Linq;
+using System.Runtime.Remoting.Messaging;
+using System.Xml;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+     
+        enum OperationType
+        {
+            multiply = '*', divide ='/', add = '+' , subtract = '-'
+        }
+        
+
+        static void Main(string[] args)
+        {
+
+            int number1 = Readnumber("enter the first number");
+            int number2 = Readnumber("enter the second number");
+            OperationType operationtype = ReadOperation();
+            Print(Calculate(number1, number2, operationtype));
+
+
+
+        }
+        static int Readnumber(string message)
+        {
+            
+
+            Console.WriteLine(message);
+            int number= int.Parse(Console.ReadLine());
+            return number;
+        }
+
+        static OperationType ReadOperation()
+        {
+            char _operator;
+            Console.WriteLine("enter OPeration ( * , / , + , - ) ");
+            _operator = char.Parse(Console.ReadLine());
+
+            OperationType operat = (OperationType)_operator;
+            return operat;
+            
+        }
+        static double Calculate(int num1 , int num2, OperationType _operator)
+        {
+            double result= 0;
+            switch (_operator)
+            {
+                case OperationType.add:
+                result = num1 + num2;
+                    break;
+                case OperationType.subtract:
+                result = num1 - num2;
+                    break;
+                case OperationType.multiply:
+                result = num1 * num2;
+                    break;
+                case OperationType.divide:
+                result = num1 / num2;
+                    break;
+                default:
+                    result = num1 + num2;
+                    break;
+            }
+
+            return result;
+        }
+
+        static void Print(double result)
+        {
+            Console.WriteLine("operation result : "+result);
+            
+        }
+
+        
+       
+        
+
+    }
+}
+
+
+
+------------------------------------------------
+
+using System;
+using System.ComponentModel;
+using System.Linq;
+using System.Runtime.Remoting.Messaging;
+using System.Xml;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+     
+        
+
+        static void Main(string[] args)
+        {
+            int num1, num2;
+            char _operator;
+            ReadFromUser(out num1, out  num2, out  _operator);
+            Print(Calculate(num1, num2, _operator));
+
+
+        }
+        static void ReadFromUser(out int num1 ,out int num2 ,out char _operator)
+        {
+            
+
+            Console.WriteLine("enter number 1:");
+            num1 = int.Parse(Console.ReadLine());
+            Console.WriteLine("enter number 2:");
+            num2 = int.Parse(Console.ReadLine());
+            Console.WriteLine("enter operator (* , - , +, /)");
+            do
+            {
+                _operator = char.Parse(Console.ReadLine());
+
+            }while( _operator != '*' && _operator != '+' && _operator != '-' && _operator != '/');
+
+            
+        }
+        static double Calculate(int num1 , int num2, char _operator)
+        {
+            double result= 0;
+            switch (_operator)
+            {
+                case '+':
+                result = num1 + num2;
+                    break;
+                case '-':
+                result = num1 - num2;
+                    break;
+                case '*':
+                result = num1 * num2;
+                    break;
+                case '/':
+                result = num1 / num2;
+                    break;
+            
+            
+            }
+
+            return result;
+        }
+
+        static void Print(double result)
+        {
+            Console.WriteLine("operation result : "+result);
+            
+        }
+
+        
+       
+        
+
+    }
+}

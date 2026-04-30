@@ -1,0 +1,120 @@
+using System;
+using System.ComponentModel;
+using System.Linq;
+using System.Runtime.Remoting.Messaging;
+using System.Xml;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+     
+       
+
+        static void Main(string[] args)
+        {
+
+            Print(ReadUntilNumberAndSum());
+
+
+        }
+        static int Readnumber(string message=null)
+        {
+            
+
+            Console.WriteLine(message);
+            int number= int.Parse(Console.ReadLine());
+            return number;
+        }
+        static int ReadUntilNumberAndSum()
+        { 
+            int number;
+            int stopPoint = -99;
+            int sum = 0;
+            
+            for (int i =1; ;i++ )
+            {
+                
+               number = Readnumber("enter number "+i);
+                if (number == stopPoint)
+                    break;
+                sum += number;
+            }
+            return sum;
+        }
+        static void Print(double result)
+        {
+            Console.WriteLine("operation result : "+result);
+            
+        }
+        
+
+        
+       
+        
+
+    }
+}
+
+
+
+------------------------------------------
+using System;
+using System.ComponentModel;
+using System.Linq;
+using System.Runtime.Remoting.Messaging;
+using System.Xml;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+     
+       
+
+        static void Main(string[] args)
+        {
+
+            Print(ReadUntilNumberAndSum());
+
+
+        }
+        static int Readnumber(string message=null)
+        {
+            
+
+            Console.Write(message);
+            int number= int.Parse(Console.ReadLine());
+            return number;
+        }
+        static int ReadUntilNumberAndSum()
+        { 
+            int number;
+            int stopPoint = -99;
+            int sum = 0;
+            
+            for (int i =1; ;i++ )
+            {
+                Console.WriteLine("enter number " + i);
+               number = Readnumber();
+                if (number == stopPoint)
+                    break;
+                sum += number;
+            }
+            return sum;
+        }
+        static void Print(double result)
+        {
+            Console.WriteLine("operation result : "+result);
+            
+        }
+        
+
+        
+       
+        
+
+    }
+}

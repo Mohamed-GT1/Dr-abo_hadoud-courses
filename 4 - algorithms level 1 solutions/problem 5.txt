@@ -1,0 +1,63 @@
+using System;
+using System.Runtime.Remoting.Messaging;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+       struct info
+        {
+            public int age;
+            public bool haslicense;
+            public bool hasRecommendation;
+        }
+        static void Main(string[] args)
+        {
+
+            DisplayHiringResult(CheckHireFeasibility(ReadInfo()));
+
+
+        }
+
+        static info ReadInfo()
+        {
+            info personInfo = new info();
+            
+            Console.Write("whats your age: ");
+            personInfo.age=int.Parse(Console.ReadLine());
+            Console.Write("do you have a license ?(true/false): ");
+            personInfo.haslicense=Convert.ToBoolean(Console.ReadLine());
+            Console.Write("do have a recommendation from someone?(true/false): ");
+            personInfo.hasRecommendation = Convert.ToBoolean(Console.ReadLine());
+
+            return personInfo;
+
+        }
+       
+        static bool CheckHireFeasibility(info person)
+        {
+            if((person.age>21 && person.haslicense==true) || (person.hasRecommendation==true))
+            {
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        }
+        static void DisplayHiringResult(bool checkhirefeasibility)
+        {
+            if (checkhirefeasibility)
+            {
+                Console.WriteLine("hired!");
+            }
+            else
+            {
+                Console.WriteLine("not hired :(");
+            }
+        }
+       
+        
+    }
+}

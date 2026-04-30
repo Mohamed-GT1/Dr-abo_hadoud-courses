@@ -1,0 +1,53 @@
+using System;
+using System.ComponentModel;
+using System.Linq;
+using System.Runtime.Remoting.Messaging;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+
+        enum OddOrEven { odd , even }
+
+
+        static void Main(string[] args)
+        {
+
+            printResult(CalculateSumOfEvenNumbers(ReadNumber()));
+
+        }
+        static OddOrEven CheckEvenOrOdd(int number)
+        {
+            if (number % 2 == 0)
+                return OddOrEven.even;
+            else
+                return OddOrEven.odd;
+        }
+        static int CalculateSumOfEvenNumbers(int Number)
+        {
+            int sum = 0;
+            for(int i = 0; i <= Number; i++)
+            {
+                if(CheckEvenOrOdd(i) == OddOrEven.even)
+                {
+                    sum = sum + i;
+                }
+                
+            }
+            return sum;
+
+        }
+        static int ReadNumber()
+        {
+            int number = int.Parse(Console.ReadLine());
+            return number;
+        }
+        static void printResult(int sum)
+        {
+            Console.WriteLine("the sum of odd number is : " + sum);
+        }
+
+    }
+}

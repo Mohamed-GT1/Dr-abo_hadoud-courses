@@ -1,0 +1,42 @@
+using System;
+using System.ComponentModel;
+using System.Runtime.Remoting.Messaging;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+
+
+
+        static void Main(string[] args)
+        {
+            
+            
+            DisplayArea(CalculateCricleArea(ReadCircleDimension()));
+
+  
+
+        }
+        static int ReadCircleDimension()
+        {
+            Console.Write("enter circle's circumference : ");
+            int circumference= int.Parse(Console.ReadLine());
+            return circumference;
+            
+        }
+        static double CalculateCricleArea(int circumference)
+        {
+            return Math.Pow(circumference, 2) / (4 * Math.PI);
+        }
+        
+        static void DisplayArea(double area)
+        {
+            Console.WriteLine("cricle area = " + area);
+        }
+         
+
+
+    }
+}

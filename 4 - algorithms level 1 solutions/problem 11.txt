@@ -1,0 +1,231 @@
+-----------------------------
+abo hadhoud solution 
+
+using System;
+using System.ComponentModel;
+using System.Runtime.Remoting.Messaging;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+
+
+
+        static void Main(string[] args)
+        {
+            int num1, num2, num3;
+            ReadNumbers(out num1, out num2, out num3);
+            DisplayAverageAndStatus(CalculateAverageof3(num1, num2, num3));
+
+
+
+        }
+        enum status { pass=1,fail=2}
+        static void ReadNumbers(out int num1, out int num2, out int num3)
+        {
+            Console.WriteLine("enter the three numbers after the others ");
+
+            num1 = int.Parse(Console.ReadLine());
+            num2 = int.Parse(Console.ReadLine());
+            num3 = int.Parse(Console.ReadLine());
+
+
+        }
+
+        static int SumNumbers(int num1, int num2, int num3)
+        {
+
+            return num1 + num2 + num3;
+
+        }
+        static float CalculateAverageof3(int num1, int num2, int num3)
+        {
+            return (float)SumNumbers(num1, num2, num3) / 3;
+        }
+        static void DisplayAverageAndStatus(float avg)
+        {
+
+            Console.WriteLine("the average is : " + avg);
+
+            if (CheckStatus(avg) == status.pass)
+            {
+                Console.WriteLine("you passed");
+
+            } else
+            {
+                Console.WriteLine("you failed ");
+            }
+        }
+        static status CheckStatus(float avg)
+        {
+            if (avg >= 50)
+                return status.pass;
+            else 
+                return status.fail;
+        }
+
+
+
+
+
+
+
+    }
+}
+----------------------------------------------------
+another solution by me , second attempt based on hadhoud
+
+using System;
+using System.ComponentModel;
+using System.Runtime.Remoting.Messaging;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+
+
+
+        static void Main(string[] args)
+        {
+            int num1, num2, num3;
+            ReadNumbers(out num1, out num2, out num3);
+            DisplayAverageAndStatus(CalculateAverageof3(num1, num2, num3));
+
+
+
+        }
+        enum status { pass=1,fail=2}
+        static void ReadNumbers(out int num1, out int num2, out int num3)
+        {
+            Console.WriteLine("enter the three numbers after the others ");
+
+            num1 = int.Parse(Console.ReadLine());
+            num2 = int.Parse(Console.ReadLine());
+            num3 = int.Parse(Console.ReadLine());
+
+
+        }
+
+        static int SumNumbers(int num1, int num2, int num3)
+        {
+
+            return num1 + num2 + num3;
+
+        }
+        static float CalculateAverageof3(int num1, int num2, int num3)
+        {
+            return (float)SumNumbers(num1, num2, num3) / 3;
+        }
+        static void DisplayAverageAndStatus(float avg)
+        {
+
+            Console.WriteLine("the average is : " + avg);
+            Console.WriteLine("your status is : " + CheckStatus(avg));
+
+            
+        }
+        static string CheckStatus(float avg)
+        {
+            status _status;
+            if (avg >= 50)
+                _status= status.pass;
+            else
+                _status = status.fail;
+
+
+            if (_status== status.pass)
+            {
+                return "you passed";
+
+            }
+            else
+            {
+                return "you failed ";
+            }
+        }
+
+
+
+
+
+
+
+    }
+}
+
+
+
+
+
+-------------------------------------------------------
+first attempt 
+
+using System;
+using System.ComponentModel;
+using System.Runtime.Remoting.Messaging;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+
+
+
+        static void Main(string[] args)
+        {
+            int num1, num2, num3;
+            ReadNumbers(out num1, out num2, out num3);
+            DisplayAverageAndStatus(CalculateAverageof3(num1, num2, num3));
+
+
+
+        }
+        enum status { pass=1,fail=2}
+        static void ReadNumbers(out int num1, out int num2, out int num3)
+        {
+            Console.WriteLine("enter the three numbers after the others ");
+
+            num1 = int.Parse(Console.ReadLine());
+            num2 = int.Parse(Console.ReadLine());
+            num3 = int.Parse(Console.ReadLine());
+
+
+        }
+
+        static int SumNumbers(int num1, int num2, int num3)
+        {
+
+            return num1 + num2 + num3;
+
+        }
+        static float CalculateAverageof3(int num1, int num2, int num3)
+        {
+            return (float)SumNumbers(num1, num2, num3) / 3;
+        }
+        static void DisplayAverageAndStatus(float avg)
+        {
+
+            Console.WriteLine(" the average is : " + avg);
+            Console.WriteLine("and your status is : " + CheckStatus(avg));
+        }
+        static status CheckStatus(float avg)
+        {
+            if (avg >= 50)
+                return status.pass;
+            else 
+                return status.fail;
+        }
+
+
+
+
+
+
+
+    }
+}

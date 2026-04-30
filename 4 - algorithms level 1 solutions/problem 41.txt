@@ -1,0 +1,65 @@
+using System;
+using System.ComponentModel;
+using System.Data.SqlTypes;
+using System.Linq;
+using System.Runtime.Remoting.Messaging;
+using System.Xml;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+
+        static int ReadPositivenumber(string message = null)
+        {
+            int number;
+
+            Console.WriteLine(message);
+            do
+            {
+                number = int.Parse(Console.ReadLine());
+            } while (number < 0);
+
+            return number;
+        }
+
+        static void Print(string message, float number)
+        {
+            Console.WriteLine(message + number);
+
+        }
+
+
+
+        static void Main(string[] args)
+        {
+
+            int hours = ReadPositivenumber("enter the hours");
+            Print("the number of weeks ", CalculateHoursToWeeks(hours));
+            Print("the number of days ",CalculateHoursToDays(hours));
+            
+
+        }
+        
+        static float CalculateHoursToDays(int hours)
+        {
+            float days = hours / 24.0f;
+            return days;
+        }
+        static float CalculateHoursToWeeks(int hours)
+        {
+            float weeks = hours / 168.0f;
+            return weeks;
+        }
+        
+       
+        
+        
+
+        
+       
+        
+
+    }
+}

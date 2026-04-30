@@ -1,0 +1,44 @@
+using System;
+using System.ComponentModel;
+using System.Runtime.Remoting.Messaging;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+
+
+
+        static void Main(string[] args)
+        {
+            int width, height;
+            ReadRectangleDimensions(out width, out height);
+            DisplayArea(CalculateRectangleArea(ref width, ref height));
+
+            /*
+            int area=CalculateRectangleArea(ref width, ref height);
+            DisplayArea(area);
+            */
+
+
+        }
+        static void ReadRectangleDimensions(out int width,out int height)
+        {
+            Console.Write("enter rectangle width: ");
+            width=int.Parse(Console.ReadLine());
+            Console.Write("enter rectangle height: ");
+            height=int.Parse(Console.ReadLine());
+            
+        }
+        static int CalculateRectangleArea(ref int width, ref int height) => width * height;
+        
+        static void DisplayArea(int area)
+        {
+            Console.WriteLine("rectangle area = " + area);
+        }
+         
+
+
+    }
+}

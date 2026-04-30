@@ -1,0 +1,154 @@
+using System;
+using System.ComponentModel;
+using System.Linq;
+using System.Runtime.Remoting.Messaging;
+using System.Xml;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+
+        
+
+        static void Main(string[] args)
+        {
+            printResult(CalculateGrade(ReadMarkInRange(0,100)));
+        }
+
+        static char CalculateGrade(int number)
+        {
+            if(number >=90 && number <= 100)
+            {
+                return 'A';
+            }else if (number >= 80 && number <= 89)
+            {
+                return 'B';
+            }else if(number>=70 && number <= 79)
+            {
+                return 'C';
+            }else if (number >=60 && number <= 69)
+            {
+                return 'D';
+            }else if (number >= 50 && number <= 59)
+            {
+                return 'E';
+            }else
+            {
+                return 'F';
+            }
+            
+
+        }
+        static int ReadMarkInRange(int from , int to)
+        {
+            int mark;
+
+            do
+            {
+                Console.Write("enter the your mark: ");
+                mark = int.Parse(Console.ReadLine());
+            } while (mark < from || mark > to);
+
+            return mark;
+        }
+        
+        static void printResult(char grade)
+        {
+            Console.WriteLine("your grade is " + grade);
+
+
+
+        }
+
+    }
+}
+
+
+
+--------------------------------
+using System;
+using System.ComponentModel;
+using System.Linq;
+using System.Runtime.Remoting.Messaging;
+using System.Xml;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+
+        enum Grades
+        {
+            A,B,C,D,E,F
+        }
+
+
+        static void Main(string[] args)
+        {
+            printResult(CalculateGrade(ReadMark()));
+        }
+
+        static Grades CalculateGrade(int number)
+        {
+            if(number >=90 && number <= 100)
+            {
+                return Grades.A;
+            }else if (number >= 80 && number <= 89)
+            {
+                return Grades.B;
+            }else if(number>=70 && number <= 79)
+            {
+                return Grades.C;
+            }else if (number >=60 && number <= 69)
+            {
+                return Grades.D;
+            }else if (number >= 50 && number <= 59)
+            {
+                return Grades.E;
+            }else
+            {
+                return Grades.F;
+            }
+            
+
+        }
+        static int ReadMark()
+        {
+            Console.Write("enter the your mark: ");
+            int mark = int.Parse(Console.ReadLine());
+
+            return mark;
+        }
+        
+        static void printResult(Grades grade)
+        {
+            switch (grade)
+            {
+                case Grades.A:
+                    Console.WriteLine("your grade is A ");
+                    break;
+                case Grades.B:
+                    Console.WriteLine("your grade is B ");
+                    break;
+                case Grades.C:
+                    Console.WriteLine("your grade is C ");
+                    break;
+                case Grades.D:
+                    Console.WriteLine("your grade is D ");
+                    break;
+                case Grades.E:
+                    Console.WriteLine("your grade is E ");
+                    break;
+                case Grades.F:
+                    Console.WriteLine("your grade is F ");
+                    break;
+            }
+            
+            
+        }
+
+    }
+}

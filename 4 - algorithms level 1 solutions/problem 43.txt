@@ -1,0 +1,170 @@
+using System;
+using System.ComponentModel;
+using System.Data.SqlTypes;
+using System.Linq;
+using System.Runtime.Remoting.Messaging;
+using System.Xml;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+
+        
+
+        struct Time
+        {
+            public float minutes, days, hours, seconds;
+        }
+
+        static void Main(string[] args)
+        {
+            int seconds = ReadPositivenumber("enter the seconds");
+
+            Time t = CalculateDurationSecondsToDays(seconds);
+            PrintTaskTime(t);
+
+            //Console.WriteLine(193535 / 86400.0); // will convert the seconds into how many days 
+            //Console.WriteLine(193535 % 86400);   // will then see after the conversion how many seconds we still have 
+
+
+        }
+        
+        
+        static Time CalculateDurationSecondsToDays(int seconds)
+        {
+            const int secondsPerDay = 24 * 60 * 60;
+            const int secondsPerhour = 60 * 60;
+            const int secondsPerminute = 60;
+
+            Time t = new Time();
+            int remainder = 0;
+
+            t.days = seconds / secondsPerDay;
+            remainder = seconds % secondsPerDay;
+            t.hours = remainder / secondsPerhour;
+            remainder = remainder % secondsPerhour;
+            t.minutes = remainder / secondsPerminute;
+            remainder = remainder % secondsPerminute;
+            t.seconds = remainder;
+            
+
+
+
+            return t;
+        }
+        static void PrintTaskTime(Time t)
+        {
+            Print("days: ", (int)t.days);
+            Print("hours: ", (int)t.hours);
+            Print("minutes: ", (int)t.minutes);
+            Print("seconds: ", (int)t.seconds);
+           
+        }
+
+
+        static int ReadPositivenumber(string message = null)
+        {
+            int number;
+
+            Console.WriteLine(message);
+            do
+            {
+                number = int.Parse(Console.ReadLine());
+            } while (number < 0);
+
+            return number;
+        }
+
+        static void Print(string message, float number)
+        {
+            Console.WriteLine(message + number);
+
+        }
+
+
+
+
+    }
+}
+
+
+----------------------------------
+using System;
+using System.ComponentModel;
+using System.Data.SqlTypes;
+using System.Linq;
+using System.Runtime.Remoting.Messaging;
+using System.Xml;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+
+        
+
+        struct Time
+        {
+            public float minutes, days, hours, seconds;
+        }
+
+        static void Main(string[] args)
+        {
+            int seconds = ReadPositivenumber("enter the seconds");
+
+             Time t =CalculateDurationSecondsToDays(seconds);
+            PrintTaskTime(t);
+            
+
+        }
+        
+        
+        static Time CalculateDurationSecondsToDays(int seconds)
+        {
+            Time t = new Time();
+            t.days = (float)seconds / 60 / 60 / 24;
+            t.hours = (t.days - (int)t.days) * 24;
+            t.minutes = (t.hours - (int)t.hours)*60;
+            t.seconds = (t.minutes - (int)t.minutes) *60;
+
+
+
+            return t;
+        }
+        static void PrintTaskTime(Time t)
+        {
+            Print("days: ", (int)t.days);
+            Print("hours: ", (int)t.hours);
+            Print("minutes: ", (int)t.minutes);
+            Print("seconds: ", (int)t.seconds);
+           
+        }
+
+
+        static int ReadPositivenumber(string message = null)
+        {
+            int number;
+
+            Console.WriteLine(message);
+            do
+            {
+                number = int.Parse(Console.ReadLine());
+            } while (number < 0);
+
+            return number;
+        }
+
+        static void Print(string message, float number)
+        {
+            Console.WriteLine(message + number);
+
+        }
+
+
+
+
+    }
+}

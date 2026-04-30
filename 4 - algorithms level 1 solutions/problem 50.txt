@@ -1,0 +1,265 @@
+
+using System;
+using System.ComponentModel;
+using System.Data.SqlTypes;
+using System.Linq;
+using System.Runtime.Remoting.Messaging;
+using System.Security.Cryptography;
+using System.Xml;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+
+
+
+
+
+        static void Main(string[] args)
+        {
+            ShowBalance();
+
+
+        }
+        static string ReadPin()
+        {
+            Console.WriteLine("enter the pin");
+            string inputPin = Console.ReadLine();
+
+            return inputPin;
+        }
+        static bool UserLogin()
+        {
+            const string password = "1234";
+            string inputPin;
+            int counter = 3;
+
+            do
+            {
+
+                inputPin = ReadPin();
+                if (inputPin == password)
+                {
+
+                    Console.ForegroundColor = ConsoleColor.Green;
+
+
+                }
+                else
+                {
+
+                    Console.ForegroundColor = ConsoleColor.Red;
+                    counter--;
+                    Console.WriteLine("wrong pin , you have " + counter + " more tries");
+                }
+
+
+            } while (inputPin != password && counter > 0);
+
+            if (counter <= 0)
+                return false;
+
+            return true;
+        }
+        static void ShowBalance()
+        {
+            int balance = 3750;
+            if (UserLogin())
+            {
+                Console.WriteLine("your balance is ");
+                Console.WriteLine(balance);
+            }
+            else
+            {
+                Console.WriteLine("account is locked , failed to login");
+            }
+        }
+
+
+
+
+
+        static int ReadnumberInRange(string message, int from, int to)
+        {
+            int number;
+            do
+            {
+                Console.WriteLine(message);
+
+                number = int.Parse(Console.ReadLine());
+
+
+
+
+            } while (number < from || number > to);
+
+            return number;
+
+
+        }
+
+
+
+
+
+        static int ReadPositivenumber(string message = null)
+        {
+            int number;
+
+            Console.WriteLine(message);
+            do
+            {
+                number = int.Parse(Console.ReadLine());
+            } while (number < 0);
+
+            return number;
+        }
+
+        static void Print(string message, float number)
+        {
+            Console.WriteLine(message + number);
+
+        }
+
+
+
+
+    }
+}
+
+
+
+
+
+-------------------------------------------------------------
+using System;
+using System.ComponentModel;
+using System.Data.SqlTypes;
+using System.Linq;
+using System.Runtime.Remoting.Messaging;
+using System.Security.Cryptography;
+using System.Xml;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+
+
+
+
+
+        static void Main(string[] args)
+        {
+            ShowBalance(UserLogin());
+
+
+        }
+        static string ReadPin()
+        {
+            Console.WriteLine("enter the pin");
+            string inputPin = Console.ReadLine();
+
+            return inputPin;
+        }
+        static bool UserLogin()
+        {
+            const string password = "1234";
+            string inputPin;
+            int counter = 3;
+
+            do
+            {
+
+                inputPin = ReadPin();
+                if (inputPin == password)
+                {
+
+                    Console.ForegroundColor = ConsoleColor.Green;
+
+
+                }
+                else
+                {
+
+                    Console.ForegroundColor = ConsoleColor.Red;
+                    counter--;
+                    Console.WriteLine("wrong pin , you have " + counter + " more tries");
+                }
+
+
+            } while (inputPin != password && counter > 0);
+
+            if (counter <= 0)
+                return false;
+
+            return true;
+        }
+        static void ShowBalance(bool isPasswordCorrect)
+        {
+            int balance = 3750;
+            if (isPasswordCorrect)
+            {
+                Console.WriteLine("your balance is ");
+                Console.WriteLine(balance);
+            }
+            else
+            {
+                Console.WriteLine("account is locked , failed to login");
+            }
+        }
+
+
+
+
+
+        static int ReadnumberInRange(string message, int from, int to)
+        {
+            int number;
+            do
+            {
+                Console.WriteLine(message);
+
+                number = int.Parse(Console.ReadLine());
+
+
+
+
+            } while (number < from || number > to);
+
+            return number;
+
+
+        }
+
+
+
+
+
+        static int ReadPositivenumber(string message = null)
+        {
+            int number;
+
+            Console.WriteLine(message);
+            do
+            {
+                number = int.Parse(Console.ReadLine());
+            } while (number < 0);
+
+            return number;
+        }
+
+        static void Print(string message, float number)
+        {
+            Console.WriteLine(message + number);
+
+        }
+
+
+
+
+    }
+}

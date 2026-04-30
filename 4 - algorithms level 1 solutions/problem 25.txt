@@ -1,0 +1,164 @@
+using System;
+using System.ComponentModel;
+using System.Runtime.Remoting.Messaging;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+
+
+
+
+        static void Main(string[] args)
+        {
+            DisplayResult(ReadUnitlAge(18, 45));
+
+        }
+        static int ReadAge()
+        {
+            Console.WriteLine("enter age between 18 and 45");
+            int age = int.Parse(Console.ReadLine());
+            return age;
+        }
+
+        static int ReadUnitlAge(int from,int to)
+        {
+            int age = 0;
+            do
+            {
+                age = ReadAge();
+                
+
+            } while (!(ValidateNumberInRange(age, from, to)));
+            return age;
+        }
+        static bool ValidateNumberInRange(int number, int start, int end)
+        {
+            return (number >= start && number <= end);
+        }
+        static void DisplayResult(int age)
+        {
+            Console.WriteLine("your age is " + age);
+
+        }
+
+    }
+}
+
+
+
+
+
+
+---------------------------------------------------------
+second attempt 
+
+
+using System;
+using System.ComponentModel;
+using System.Runtime.Remoting.Messaging;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+
+
+
+
+        static void Main(string[] args)
+        {
+            bool stayinloop = true;
+            bool resultofvalidation;
+            while (stayinloop)
+            {
+                resultofvalidation = ValidateNumberInRange(ReadAge(), 18, 45);
+                DisplayResult(resultofvalidation);
+                stayinloop = !(resultofvalidation);
+            }
+
+        }
+        static int ReadAge()
+        {
+            int age = int.Parse(Console.ReadLine());
+            return age;
+        }
+        static bool ValidateNumberInRange(int number, int start, int end)
+        {
+            return (number >= start && number <= end);
+        }
+        static void DisplayResult(bool result)
+        {
+            if (result)
+            {
+                Console.WriteLine("valid age");
+            }
+            else
+            {
+                Console.WriteLine("not valid age");
+            }
+
+        }
+
+    }
+}
+
+
+
+
+----------------------------------------
+first attempt 
+
+using System;
+using System.ComponentModel;
+using System.Runtime.Remoting.Messaging;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+        
+
+
+
+        static void Main(string[] args)
+        {
+            bool stayinloop=true;
+            while (stayinloop)
+            {
+                stayinloop=DisplayResult(ReadAge());
+            }
+
+        }
+        static int ReadAge()
+        { 
+           
+               int age = int.Parse(Console.ReadLine());
+              
+            return age;
+        }
+        static bool ValidateNumberInRange(int number, int start, int end)
+        {
+            return (number >= start && number <= end);
+        }
+        static bool DisplayResult(int age)
+        {
+            if (ValidateNumberInRange(age,18,45))
+            {
+                Console.WriteLine("valid age");
+                return false;
+            }
+            else
+            {
+                Console.WriteLine("not valid age");
+                return true;
+            }
+
+        }
+
+    }
+}

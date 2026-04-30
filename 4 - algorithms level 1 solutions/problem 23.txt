@@ -1,0 +1,47 @@
+using System;
+using System.ComponentModel;
+using System.Runtime.Remoting.Messaging;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+
+
+
+        static void Main(string[] args)
+        {
+            int a, b,c;
+            ReadTriangleDimensions(out a, out b,out c);
+            DisplayArea(CalculateCricleAreaFromTriangleInside(a,b,c));
+
+  
+
+        }
+        static void ReadTriangleDimensions(out int a , out int b, out int c)
+        {
+            Console.Write("enter the length of side 1 of traingle : ");
+            a= int.Parse(Console.ReadLine());
+            Console.Write("enter the length of side 2 of traingle : ");
+            b= int.Parse(Console.ReadLine());
+            Console.Write("enter the length of side 3 of traingle : ");
+            c= int.Parse(Console.ReadLine());
+            
+            
+        }
+        static double CalculateCricleAreaFromTriangleInside(int a , int b,int c  )
+        {
+            int p = (a + b + c) / 2;
+            return Math.PI * Math.Pow((a*b*c/(4*Math.Sqrt(p*(p-a)*(p-b)*(p-c)))),2);
+        }
+        
+        static void DisplayArea(double area)
+        {
+            Console.WriteLine("cricle area = " + area);
+        }
+         
+
+
+    }
+}

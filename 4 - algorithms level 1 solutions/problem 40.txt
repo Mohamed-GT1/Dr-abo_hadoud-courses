@@ -1,0 +1,210 @@
+using System;
+using System.ComponentModel;
+using System.Data.SqlTypes;
+using System.Linq;
+using System.Runtime.Remoting.Messaging;
+using System.Xml;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+     
+       
+       
+
+        static void Main(string[] args)
+        {
+
+            int totalBill = ReadPositivenumber("enter the total bill: ");
+
+            Print(CalculateBillAfterTaxAndServiceFee(totalBill));
+
+
+
+        }
+        
+        static double CalculateBillAfterTaxAndServiceFee(double totalBill)
+        {
+            double taxPercentage = 0.16;
+            double serviceFeePercentage = 0.10;
+
+            totalBill = totalBill * 1.1;  //applying 10% percent of the service fee first 
+            totalBill = totalBill * 1.16;  //applying 16% percent of the tax  
+            
+            return totalBill;
+        }
+        static int ReadPositivenumber(string message=null)
+        {
+            int number;
+
+            Console.Write(message);
+            do
+            {
+                number = int.Parse(Console.ReadLine());
+            } while (number < 0);
+            
+            return number;
+        }
+       
+        static void Print(double number)
+        {
+                Console.WriteLine(number);
+            
+        }
+        
+
+        
+       
+        
+
+    }
+}
+
+
+
+
+
+--------------------------------------
+using System;
+using System.ComponentModel;
+using System.Data.SqlTypes;
+using System.Linq;
+using System.Runtime.Remoting.Messaging;
+using System.Xml;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+     
+       
+
+        static void Main(string[] args)
+        {
+
+            int totalBill = ReadPositivenumber("enter the total bill: ");
+
+            Print(CalculateBillAfterTax(totalBill));
+
+
+
+        }
+        static double CalculateBillAfterServiceFee(double totalBill)
+        {
+            double serviceFeePercentage = 0.10;
+            double totalBillAfterServiceFee = totalBill +( serviceFeePercentage * totalBill);
+            
+            return totalBillAfterServiceFee;
+        }
+        static double CalculateBillAfterTax(double totalBill)
+        {
+            double taxPercentage = 0.16;
+
+            double billAfterServiceFee=CalculateBillAfterServiceFee(totalBill);
+            
+            double totalBillAfterTax = billAfterServiceFee + ( taxPercentage * billAfterServiceFee);
+            
+            return totalBillAfterTax;
+        }
+        static int ReadPositivenumber(string message=null)
+        {
+            int number;
+
+            Console.Write(message);
+            do
+            {
+                number = int.Parse(Console.ReadLine());
+            } while (number < 0);
+            
+            return number;
+        }
+       
+        static void Print(double number)
+        {
+                Console.WriteLine(number);
+            
+        }
+        
+
+        
+       
+        
+
+    }
+}
+
+
+
+--------------------------------------------
+using System;
+using System.ComponentModel;
+using System.Data.SqlTypes;
+using System.Linq;
+using System.Runtime.Remoting.Messaging;
+using System.Xml;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+     
+        enum PrimeOrNot
+        {
+            prime , notPrime
+        }
+       
+
+        static void Main(string[] args)
+        {
+
+            int totalBill = ReadPositivenumber();
+
+            Print(CalculateBillAfterTax(CalculateBillAfterServiceFee(totalBill)));
+
+
+
+        }
+        static double CalculateBillAfterServiceFee(double totalBill)
+        {
+            double serviceFeePercentage = 0.10;
+            double totalBillAfterServiceFee = totalBill +( serviceFeePercentage * totalBill);
+            
+            return totalBillAfterServiceFee;
+        }
+        static double CalculateBillAfterTax(double totalBill)
+        {
+            double taxPercentage = 0.16;
+            double totalBillAfterTax = totalBill +( taxPercentage * totalBill);
+            
+            return totalBillAfterTax;
+        }
+        static int ReadPositivenumber(string message=null)
+        {
+            int number;
+
+            Console.Write(message);
+            do
+            {
+                number = int.Parse(Console.ReadLine());
+            } while (number < 0);
+            
+            return number;
+        }
+       
+        static void Print(double number)
+        {
+                Console.WriteLine(number);
+            
+        }
+        
+
+        
+       
+        
+
+    }
+}

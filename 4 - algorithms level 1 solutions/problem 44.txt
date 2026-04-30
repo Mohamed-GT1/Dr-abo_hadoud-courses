@@ -1,0 +1,358 @@
+
+using System;
+using System.ComponentModel;
+using System.Data.SqlTypes;
+using System.Linq;
+using System.Runtime.Remoting.Messaging;
+using System.Xml;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+
+        
+
+        enum days
+        {
+            sunday    = 1,
+            monday    = 2,
+            tuesday   = 3,
+            wednesday = 4,
+            thursday  = 5,
+            friday    = 6,
+            saturday  = 7,
+            
+        }
+
+        static void Main(string[] args)
+        {
+            int dayNumber = ReadnumberInRange("enter the day number", 1, 7);
+            DisplayDay(CalculateDayFromNumber(dayNumber));
+
+
+        }
+
+
+        static int ReadnumberInRange(string message,int from,int to)
+        {
+            int number;
+            do
+            {
+                Console.WriteLine(message);
+
+                number = int.Parse(Console.ReadLine());
+                
+                
+
+
+            } while (number < from || number > to);
+            
+            return number;
+
+
+        }
+
+        static days CalculateDayFromNumber (int number)
+        {
+            return (days)number;
+        }
+        static void DisplayDay(days day)
+        {
+            switch (day)
+            {
+                case days.sunday:
+                    Console.WriteLine("its sunday");
+                    break;
+                case days.monday:
+                    Console.WriteLine("its monday");
+                    break;
+                case days.tuesday:
+                    Console.WriteLine("its tuesday");
+                    break;   
+                case days.wednesday:
+                    Console.WriteLine("its wednesday");
+                    break;
+                case days.thursday:
+                    Console.WriteLine("its thursday");
+                    break;
+                case days.friday:
+                    Console.WriteLine("its friday");
+                    break;
+                case days.saturday:
+                    Console.WriteLine("its saturday");
+                    break;
+            }
+               
+        }
+       
+
+
+        static int ReadPositivenumber(string message = null)
+        {
+            int number;
+
+            Console.WriteLine(message);
+            do
+            {
+                number = int.Parse(Console.ReadLine());
+            } while (number < 0);
+
+            return number;
+        }
+
+        static void Print(string message, float number)
+        {
+            Console.WriteLine(message + number);
+
+        }
+
+
+
+
+    }
+}
+
+
+----------------------------------------------
+using System;
+using System.ComponentModel;
+using System.Data.SqlTypes;
+using System.Linq;
+using System.Runtime.Remoting.Messaging;
+using System.Xml;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+
+        
+
+        enum days
+        {
+            sunday    = 1,
+            monday    = 2,
+            tuesday   = 3,
+            wednesday = 4,
+            thursday  = 5,
+            friday    = 6,
+            saturday  = 7,
+            
+        }
+
+        static void Main(string[] args)
+        {
+            int dayNumber = ReadDayNumber();
+            DisplayDay(CalculateDayFromNumber(dayNumber));
+
+
+        }
+
+
+        static int ReadDayNumber()
+        {
+            int number;
+            do
+            {
+                number = int.Parse(Console.ReadLine());
+                
+                if (number < 1 || number > 8)
+                    Console.WriteLine("wrong day try again");
+
+
+            } while (number < 1 || number > 8);
+            
+            return number;
+
+
+        }
+
+        static days CalculateDayFromNumber (int number)
+        {
+            return (days)number;
+        }
+        static void DisplayDay(days day)
+        {
+            switch (day)
+            {
+                case days.sunday:
+                    Console.WriteLine("its sunday");
+                    break;
+                case days.monday:
+                    Console.WriteLine("its monday");
+                    break;
+                case days.tuesday:
+                    Console.WriteLine("its tuesday");
+                    break;   
+                case days.wednesday:
+                    Console.WriteLine("its wednesday");
+                    break;
+                case days.thursday:
+                    Console.WriteLine("its thursday");
+                    break;
+                case days.friday:
+                    Console.WriteLine("its friday");
+                    break;
+                case days.saturday:
+                    Console.WriteLine("its saturday");
+                    break;
+            }
+               
+        }
+       
+
+
+        static int ReadPositivenumber(string message = null)
+        {
+            int number;
+
+            Console.WriteLine(message);
+            do
+            {
+                number = int.Parse(Console.ReadLine());
+            } while (number < 0);
+
+            return number;
+        }
+
+        static void Print(string message, float number)
+        {
+            Console.WriteLine(message + number);
+
+        }
+
+
+
+
+    }
+}
+
+
+
+-----------------------------------------------
+
+abo hadhoud 
+
+using System;
+using System.ComponentModel;
+using System.Data.SqlTypes;
+using System.Linq;
+using System.Runtime.Remoting.Messaging;
+using System.Security.Cryptography;
+using System.Xml;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+
+        
+
+        enum days
+        {
+            sunday    = 1,
+            monday    = 2,
+            tuesday   = 3,
+            wednesday = 4,
+            thursday  = 5,
+            friday    = 6,
+            saturday  = 7,
+            
+        }
+
+        static void Main(string[] args)
+        {
+
+            Console.WriteLine(GetDayOfweek(CalculateDayFromNumber()));
+
+		//int number = ReadDayInRange("enter the day number", 1, 7);
+                //Console.WriteLine(GetDayOfweek(CalculateDayFromNumber(number)));
+
+
+        }
+
+
+        static int ReadDayInRange(string message,int from,int to)
+        {
+            int number;
+            do
+            {
+                Console.WriteLine(message);
+
+                number = int.Parse(Console.ReadLine());
+                
+                
+
+
+            } while (number < from || number > to);
+            
+            return number;
+
+
+        }
+
+        static days CalculateDayFromNumber ()
+        {
+            return (days)ReadDayInRange("enter the day number", 1, 7);
+        }
+        static string GetDayOfweek(days day)
+        {
+            switch (day)
+            {
+                case days.sunday:
+                    return"its sunday";
+                   
+                case days.monday:
+                    return "its monday";
+                    
+                case days.tuesday:
+                    return "its tuesday";
+                       
+                case days.wednesday:
+                    return "its wednesday";
+                   
+                case days.thursday:
+                    return "its thursday";
+                    
+                case days.friday:
+                    return "its friday";
+                   
+                case days.saturday:
+                    return "its saturday";
+
+                default: return "wrong day";
+                    
+            }
+               
+        }
+       
+
+
+        static int ReadPositivenumber(string message = null)
+        {
+            int number;
+
+            Console.WriteLine(message);
+            do
+            {
+                number = int.Parse(Console.ReadLine());
+            } while (number < 0);
+
+            return number;
+        }
+
+        static void Print(string message, float number)
+        {
+            Console.WriteLine(message + number);
+
+        }
+
+
+
+
+    }
+}

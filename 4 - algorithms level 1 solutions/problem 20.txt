@@ -1,0 +1,42 @@
+using System;
+using System.ComponentModel;
+using System.Runtime.Remoting.Messaging;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+
+
+
+        static void Main(string[] args)
+        {
+            
+            
+            DisplayArea(CalculateCricleAreaInSquare(ReadsquareSideLength()));
+
+  
+
+        }
+        static int ReadsquareSideLength()
+        {
+            Console.Write("enter sqaure side length: ");
+            int A= int.Parse(Console.ReadLine());
+            return A;
+            
+        }
+        static double CalculateCricleAreaInSquare(int A)
+        {
+            return  ( Math.PI * Math.Pow(A,2) / 4 );
+        }
+        
+        static void DisplayArea(double area)
+        {
+            Console.WriteLine("cricle area = " + area);
+        }
+         
+
+
+    }
+}

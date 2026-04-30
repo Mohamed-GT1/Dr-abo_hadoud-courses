@@ -1,0 +1,137 @@
+using System;
+using System.ComponentModel;
+using System.Data.SqlTypes;
+using System.Linq;
+using System.Runtime.Remoting.Messaging;
+using System.Security.Cryptography;
+using System.Xml;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+
+        
+
+        enum month
+        {
+            january = 1,
+            february = 2,
+            march = 3,
+            april = 4,
+            may = 5,
+            june = 6,
+            july = 7,
+            august = 8,
+            septemeber = 9,
+            october = 10,
+            november = 11,
+            december = 12
+
+        }
+
+        static void Main(string[] args)
+        {
+            int number = ReadnumberInRange("enter the monhty number", 1, 12);
+            Console.WriteLine(Getmonth(CalculateMonthFromNumber(number)));
+
+
+        }
+
+
+        static int ReadnumberInRange(string message,int from,int to)
+        {
+            int number;
+            do
+            {
+                Console.WriteLine(message);
+
+                number = int.Parse(Console.ReadLine());
+                
+                
+
+
+            } while (number < from || number > to);
+            
+            return number;
+
+
+        }
+
+        static month CalculateMonthFromNumber (int number)
+        {
+            return (month)number;
+        }
+        static string Getmonth(month month)
+        {
+            switch (month)
+            {
+                case month.january:
+                    return "its january";
+                   
+                case month.february:
+                    return "its february";
+                    
+                case month.march:
+                    return "its march";
+                       
+                case month.april:
+                    return "its april";
+                   
+                case month.may:
+                    return "its may";
+                    
+                case month.june:
+                    return "its june";
+                   
+                case month.july:
+                    return "its july";
+
+                case month.august:
+                    return "its august";
+
+                case month.septemeber:
+                    return "its septemeber";
+
+                case month.october:
+                    return "its october";
+
+                case month.november:
+                    return "its november";
+
+                case month.december:
+                    return "its december";
+
+                default: return "wrong month";
+                    
+            }
+               
+        }
+       
+
+
+        static int ReadPositivenumber(string message = null)
+        {
+            int number;
+
+            Console.WriteLine(message);
+            do
+            {
+                number = int.Parse(Console.ReadLine());
+            } while (number < 0);
+
+            return number;
+        }
+
+        static void Print(string message, float number)
+        {
+            Console.WriteLine(message + number);
+
+        }
+
+
+
+
+    }
+}

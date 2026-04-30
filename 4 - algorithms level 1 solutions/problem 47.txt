@@ -1,0 +1,89 @@
+using System;
+using System.ComponentModel;
+using System.Data.SqlTypes;
+using System.Linq;
+using System.Runtime.Remoting.Messaging;
+using System.Security.Cryptography;
+using System.Xml;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+
+        
+
+        
+
+        static void Main(string[] args)
+        {
+
+            int loanAmount = ReadPositivenumber("enter the loan amount ");
+            int monthlyPayment = ReadPositivenumber("enter the desired monthly payment");
+            float loantime = CalculateLoanTime(loanAmount, monthlyPayment);
+            Print("the number of months to Pay: ", loantime);
+
+
+        }
+
+        static float CalculateLoanTime(int loanAmount, int monthlyPayment)
+        {
+            return (float)loanAmount / monthlyPayment;
+        }
+        static void PrintLettersFromAToZ()
+        {
+            for (int i =65; i <= 90; i++)
+            {
+                Console.WriteLine((char)i);
+            }
+        }
+
+
+        static int ReadnumberInRange(string message,int from,int to)
+        {
+            int number;
+            do
+            {
+                Console.WriteLine(message);
+
+                number = int.Parse(Console.ReadLine());
+                
+                
+
+
+            } while (number < from || number > to);
+            
+            return number;
+
+
+        }
+
+        
+       
+
+
+        static int ReadPositivenumber(string message = null)
+        {
+            int number;
+
+            Console.WriteLine(message);
+            do
+            {
+                number = int.Parse(Console.ReadLine());
+            } while (number < 0);
+
+            return number;
+        }
+
+        static void Print(string message, float number)
+        {
+            Console.WriteLine(message + number);
+
+        }
+
+
+
+
+    }
+}

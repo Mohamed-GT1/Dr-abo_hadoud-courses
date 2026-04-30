@@ -1,0 +1,152 @@
+using System;
+using System.ComponentModel;
+using System.Data.SqlTypes;
+using System.Linq;
+using System.Runtime.Remoting.Messaging;
+using System.Xml;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+
+        
+
+        struct Time
+        {
+            public int minutes, days, hours, seconds;
+        }
+
+        static void Main(string[] args)
+        {
+            Time t;
+
+            t = ReadTaskTime();
+
+            Print("the total time duration in seconds is ", CalculateDuration(t));
+            
+
+        }
+        
+        
+        static float CalculateDuration(Time t)
+        {
+            float totalTime = 0f;
+            totalTime += t.seconds;
+            totalTime += t.minutes * 60;
+            totalTime += t.hours * 60 * 60;
+            totalTime += t.days * 24 * 60 * 60;
+            return totalTime;
+        }
+        static Time ReadTaskTime()
+        {
+            Time t = new Time();
+            t.days = ReadPositivenumber("enter the days");
+            t.hours = ReadPositivenumber("enter the hours");
+            t.minutes = ReadPositivenumber("enter the minutes");
+            t.seconds = ReadPositivenumber("enter the seconds");
+            return t;
+        }
+
+
+        static int ReadPositivenumber(string message = null)
+        {
+            int number;
+
+            Console.WriteLine(message);
+            do
+            {
+                number = int.Parse(Console.ReadLine());
+            } while (number < 0);
+
+            return number;
+        }
+
+        static void Print(string message, float number)
+        {
+            Console.WriteLine(message + number);
+
+        }
+
+
+
+
+    }
+}
+
+
+
+----------------------------------------
+using System;
+using System.ComponentModel;
+using System.Data.SqlTypes;
+using System.Linq;
+using System.Runtime.Remoting.Messaging;
+using System.Xml;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+
+        static int ReadPositivenumber(string message = null)
+        {
+            int number;
+
+            Console.WriteLine(message);
+            do
+            {
+                number = int.Parse(Console.ReadLine());
+            } while (number < 0);
+
+            return number;
+        }
+
+        static void Print(string message, float number)
+        {
+            Console.WriteLine(message + number);
+
+        }
+
+        struct Time
+        {
+            public int minutes, days, hours, seconds;
+        }
+
+        static void Main(string[] args)
+        {
+            Time t = new Time();
+            t.days = ReadPositivenumber("enter the days");
+            t.hours = ReadPositivenumber("enter the hours");
+            t.minutes = ReadPositivenumber("enter the minutes");
+            t.seconds = ReadPositivenumber("enter the seconds");
+
+            Print("the total time duration is ", CalculateDuration(t));
+            
+
+        }
+        
+        static float CalculateDuration(Time t)
+        {
+            float totalTime = 0f;
+            totalTime += t.seconds;
+            totalTime += t.minutes * 60;
+            totalTime += t.hours * 60 * 60;
+            totalTime += t.days * 24 * 60 * 60;
+            return totalTime;
+        }
+        
+
+        
+       
+        
+        
+
+        
+       
+        
+
+    }
+}

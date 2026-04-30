@@ -1,0 +1,67 @@
+using System;
+using System.ComponentModel;
+using System.Linq;
+using System.Runtime.Remoting.Messaging;
+using System.Xml;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+       struct money
+        {
+            public int penny;
+            public int nikel;
+            public int dime;
+            public int quarter;
+            public int dollar;
+        }
+        
+
+        static void Main(string[] args)
+        {
+           
+
+            PrintSavings(CalculateSavings(ReadMoney()));
+        }
+        static money ReadMoney()
+        {
+            money myMoney;
+            Console.Write("enter pennies:");
+            myMoney.penny = int.Parse(Console.ReadLine());
+            Console.Write("enter nikels:");
+            myMoney.nikel = int.Parse(Console.ReadLine());
+            Console.Write("enter dimes:");
+            myMoney.dime = int.Parse(Console.ReadLine());
+            Console.Write("enter quaters:");
+            myMoney.quarter = int.Parse(Console.ReadLine());
+            Console.Write("enter dollars:");
+            myMoney.dollar = int.Parse(Console.ReadLine());
+
+            return myMoney;
+        }
+        static double CalculateSavings(money input)
+        {
+            double totalSavingsInPennies = 0;
+            totalSavingsInPennies = totalSavingsInPennies + input.penny;
+            totalSavingsInPennies = totalSavingsInPennies + (input.nikel * 5);
+            totalSavingsInPennies = totalSavingsInPennies + (input.dime * 10);
+            totalSavingsInPennies = totalSavingsInPennies + (input.quarter * 25);
+            totalSavingsInPennies = totalSavingsInPennies + (input.dollar * 100);
+
+            return totalSavingsInPennies ;
+        }
+
+        static void PrintSavings(double totalSavingsInPennies)
+        {
+            Console.WriteLine("total pennies : "+totalSavingsInPennies);
+            Console.WriteLine("total dollars : "+totalSavingsInPennies / 100);
+        }
+
+        
+       
+        
+
+    }
+}

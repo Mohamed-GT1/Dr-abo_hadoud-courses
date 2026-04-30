@@ -1,0 +1,44 @@
+using System;
+using System.ComponentModel;
+using System.Runtime.Remoting.Messaging;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+
+
+
+        static void Main(string[] args)
+        {
+            int Base , height;
+            ReadtraingleDimensions(out Base, out height);
+            DisplayArea(CalculateTriangleArea(ref Base, ref height));
+
+  
+
+        }
+        static void ReadtraingleDimensions(out int Base,out int height)
+        {
+            Console.Write("enter traingle base: ");
+            Base= int.Parse(Console.ReadLine());
+            Console.Write("enter traingle height: ");
+            height= int.Parse(Console.ReadLine());
+            
+            
+        }
+        static double CalculateTriangleArea(ref int Base, ref int height)
+        {
+            return  0.5 *(Base * height);
+        }
+        
+        static void DisplayArea(double area)
+        {
+            Console.WriteLine("triangle area = " + area);
+        }
+         
+
+
+    }
+}

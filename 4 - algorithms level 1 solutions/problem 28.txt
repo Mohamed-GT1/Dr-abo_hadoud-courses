@@ -1,0 +1,103 @@
+using System;
+using System.ComponentModel;
+using System.Linq;
+using System.Runtime.Remoting.Messaging;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+
+        enum OddOrEven { odd , even }
+
+
+        static void Main(string[] args)
+        {
+
+            printResult(CalculateSumOfOddNumbers(ReadNumber()));
+
+        }
+        static OddOrEven CheckEvenOrOdd(int number)
+        {
+            if (number % 2 == 0)
+                return OddOrEven.even;
+            else
+                return OddOrEven.odd;
+        }
+        static int CalculateSumOfOddNumbers(int Number)
+        {
+            int sum = 0;
+            for(int i = 0; i <= Number; i++)
+            {
+                if(CheckEvenOrOdd(i) == OddOrEven.odd)
+                {
+                    sum = sum + i;
+                }
+                
+            }
+            return sum;
+
+        }
+        static int ReadNumber()
+        {
+            int number = int.Parse(Console.ReadLine());
+            return number;
+        }
+        static void printResult(int sum)
+        {
+            Console.WriteLine("the sum of odd number is : " + sum);
+        }
+
+    }
+}
+
+
+------------------------------------------------------
+
+using System;
+using System.ComponentModel;
+using System.Linq;
+using System.Runtime.Remoting.Messaging;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+
+
+
+
+        static void Main(string[] args)
+        {
+
+            printResult(CalculateSumOfOddNumbers(ReadNumber()));
+
+        }
+        static int CalculateSumOfOddNumbers(int Number)
+        {
+            int sum = 0;
+            for(int i = 0; i <= Number; i++)
+            {
+                if(i % 2 != 0)
+                {
+                    sum = sum + i;
+                }
+                
+            }
+            return sum;
+
+        }
+        static int ReadNumber()
+        {
+            int number = int.Parse(Console.ReadLine());
+            return number;
+        }
+        static void printResult(int sum)
+        {
+            Console.WriteLine("the sum of odd number is : " + sum);
+        }
+
+    }
+}

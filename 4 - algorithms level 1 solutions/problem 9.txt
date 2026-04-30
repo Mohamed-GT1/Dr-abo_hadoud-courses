@@ -1,0 +1,174 @@
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Runtime.Remoting.Messaging;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+
+
+
+        static void Main(string[] args)
+        {
+            int num1, num2, num3;
+            ReadNumbers(out num1, out num2, out num3);  //out here acts the same as ref , the difference is ref to be passed
+            DisplaySumOfNumbers(SumNumbers(num1, num2, num3));      //it needs to be initialized first , while "out" does not 
+
+
+
+        }
+        static void ReadNumbers(out int num1, out int num2, out int num3)
+        {
+            Console.WriteLine("enter the three numbers after the others ");
+
+            num1 = int.Parse(Console.ReadLine());
+            num2 = int.Parse(Console.ReadLine());
+            num3 = int.Parse(Console.ReadLine());
+
+
+        }
+
+        static int SumNumbers(int num1, int num2, int num3)
+        {
+
+            return num1 + num2 + num3;
+
+        }
+        static void DisplaySumOfNumbers(int sum)
+        {
+            Console.WriteLine("the summation of the numbers is : " + sum);
+        }
+
+
+
+
+
+
+
+    }
+}
+
+
+
+
+-----------------------------------
+2nd , fixed the appearnce of display result to make it to make it the above  
+-----------------------------
+using System;
+using System.ComponentModel;
+using System.Runtime.Remoting.Messaging;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+        
+       
+     
+        static void Main(string[] args)
+        {
+            int num1 ,num2 ,num3 ;
+            ReadNumbers(out num1,out num2,out num3);  //out here acts the same as ref , the difference is ref to be passed
+            DisplaySumOfNumbers(num1,num2,num3);      //it needs to be initialized first , while "out" does not 
+
+          
+
+        }
+        static void ReadNumbers(out int num1,out int num2 ,out int num3)
+        {
+            Console.WriteLine("enter the three numbers after the others ");
+            
+            num1 =int.Parse(Console.ReadLine());
+            num2 =int.Parse(Console.ReadLine());
+            num3 =int.Parse(Console.ReadLine());
+            
+
+        }
+
+        static int SumNumbers(int num1 , int num2 , int num3)
+        {
+           
+            return num1+num2+num3;
+
+        }
+        static void DisplaySumOfNumbers(int num1,int num2 ,int num3)
+        {
+            Console.WriteLine("the summation of the numbers is : " + SumNumbers(num1,num2,num3));
+        }
+
+
+
+
+
+
+
+    }
+}
+
+
+
+
+
+
+
+------------------------------
+first attempt 
+
+
+using System;
+using System.ComponentModel;
+using System.Runtime.Remoting.Messaging;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+        
+       
+     
+        static void Main(string[] args)
+        {
+            DisplaySumOfNumbers(ReadNumbers());
+
+          
+
+        }
+        static int[] ReadNumbers()
+        {
+            Console.WriteLine("enter the three numbers after the others ");
+            int[] numbers = new int[3];
+            numbers[0] =int.Parse(Console.ReadLine());
+            numbers[1] =int.Parse(Console.ReadLine());
+            numbers[2] =int.Parse(Console.ReadLine());
+            return numbers;
+
+        }
+
+        static int SumNumbers(int[] numbers)
+        {
+            int sum = 0;
+            foreach (int number in numbers)
+            {
+                sum += number;
+            }
+            return sum;
+
+        }
+        static void DisplaySumOfNumbers(int[] numbers)
+        {
+            Console.WriteLine("the summation of the numbers is : " + SumNumbers(numbers));
+        }
+
+
+
+
+
+
+
+    }
+}

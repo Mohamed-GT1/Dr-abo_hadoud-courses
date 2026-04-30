@@ -1,0 +1,99 @@
+using System;
+using System.Runtime.Remoting.Messaging;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+
+            printNumberType(CheckNumberType(ReadNumber()));
+
+
+        }
+        enum enNumberType
+        {
+            odd,
+            even
+        }
+        static int ReadNumber()
+        {
+            int number;
+            Console.Write("enter the number: ");
+            number = int.Parse(Console.ReadLine());
+            return number;
+        }
+        static enNumberType CheckNumberType(int number)
+        {
+            if (number % 2 == 0)
+            {
+                return enNumberType.even;
+            }
+            else
+            {
+                return enNumberType.odd;
+            }
+        }
+       static void printNumberType(enNumberType numberType)
+        {
+            if (numberType == enNumberType.even)
+            {
+                Console.WriteLine("number is even");
+            }
+            else if (numberType == enNumberType.odd)
+            {
+                Console.WriteLine("number is odd");
+            }
+
+        }
+       
+        
+    }
+}
+
+
+
+
+
+
+
+
+using System;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+
+            CheckEvenOrOdd(ReadNumber());
+            
+
+
+        }
+        static int ReadNumber()
+        {
+            int number;
+            Console.Write("enter the number: ");
+            number = int.Parse(Console.ReadLine());
+            return number;
+        }
+        static void CheckEvenOrOdd(int number)
+        {
+            if (number % 2 == 0)
+            {
+                Console.WriteLine("number is even");
+            }
+            else
+            {
+                Console.WriteLine("number is odd");
+            }            
+        }
+       
+        
+    }
+}

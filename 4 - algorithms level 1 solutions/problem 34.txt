@@ -1,0 +1,208 @@
+using System;
+using System.ComponentModel;
+using System.Linq;
+using System.Runtime.Remoting.Messaging;
+using System.Xml;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+
+        
+
+        static void Main(string[] args)
+        {
+            int sales = ReadSales();
+            double commission = CalculateCommission(sales);
+
+            print(commission);
+
+        }
+        static int ReadSales()
+        {
+            int sales = int.Parse(Console.ReadLine());
+            return sales;
+        }
+
+        static double CalculateCommissionPercentage(int sales)
+        {
+            double commissionPercentage = 0;
+
+            if (sales > 1000000)
+            {
+                commissionPercentage = 0.01;
+            }
+            else if (sales > 500000)
+            {
+                commissionPercentage = 0.02 ;
+            }else if (sales > 100000)
+            {
+                commissionPercentage = 0.03 ;
+            }else if (sales > 50000)
+            {
+                commissionPercentage = 0.05;
+            }else
+            {
+                commissionPercentage = 0;
+            }
+
+            return commissionPercentage;
+        }
+        static double CalculateCommission(int sales)
+        {
+            return CalculateCommissionPercentage(sales) * sales;
+        }
+
+        static void print(double commission)
+        {
+            Console.WriteLine(commission);
+        }
+
+        
+       
+        
+
+    }
+}
+
+
+
+-------------------------
+
+using System;
+using System.ComponentModel;
+using System.Linq;
+using System.Runtime.Remoting.Messaging;
+using System.Xml;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+
+        
+
+        static void Main(string[] args)
+        {
+            int sales = ReadSales();
+            double commissionPercentage = CalculateCommissionPercentage(sales);
+
+            double commission = CalculateCommission(commissionPercentage, sales);
+            print(commission);
+
+        }
+        static int ReadSales()
+        {
+            int sales = int.Parse(Console.ReadLine());
+            return sales;
+        }
+
+        static double CalculateCommissionPercentage(int sales)
+        {
+            double commissionPercentage = 0;
+
+            if (sales > 1000000)
+            {
+                commissionPercentage = 0.01;
+            }
+            else if (sales > 500000)
+            {
+                commissionPercentage = 0.02 ;
+            }else if (sales > 100000)
+            {
+                commissionPercentage = 0.03 ;
+            }else if (sales > 50000)
+            {
+                commissionPercentage = 0.05;
+            }else
+            {
+                commissionPercentage = 0;
+            }
+
+            return commissionPercentage;
+        }
+        static double CalculateCommission(double commissionPercentage,int sales)
+        {
+            return commissionPercentage * sales;
+        }
+
+        static void print(double commission)
+        {
+            Console.WriteLine(commission);
+        }
+
+        
+       
+        
+
+    }
+}
+
+
+
+
+-------------------------------------------
+using System;
+using System.ComponentModel;
+using System.Linq;
+using System.Runtime.Remoting.Messaging;
+using System.Xml;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+
+        
+
+        static void Main(string[] args)
+        {
+            int sales = ReadSales();
+            int commission = CalculateCommission(sales);
+            print(commission);
+        }
+        static int ReadSales()
+        {
+            int sales = int.Parse(Console.ReadLine());
+            return sales;
+        }
+
+        static int CalculateCommission(int sales)
+        {
+            int commission = 0;
+            if (sales > 1000000)
+            {
+                commission = ((1 * sales / 100) );
+            }
+            else if (sales > 500000)
+            {
+                commission = (2 * sales / 100) ;
+            }else if (sales > 100000)
+            {
+                commission = (3 * sales / 100) ;
+            }else if (sales > 50000)
+            {
+                commission = (5 * sales / 100) ;
+            }else
+            {
+                commission = 0;
+            }
+
+            return commission;
+        }
+
+        static void print(int commission)
+        {
+            Console.WriteLine(commission);
+        }
+
+        
+       
+        
+
+    }
+}

@@ -1,0 +1,218 @@
+using System;
+using System.ComponentModel;
+using System.Linq;
+using System.Runtime.Remoting.Messaging;
+using System.Xml;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+     
+        enum PrimeOrNot
+        {
+            prime , notPrime
+        }
+       
+
+        static void Main(string[] args)
+        {
+
+            int number = ReadPositivenumber();
+            Print(CheckIfPrime(number));
+
+
+        }
+        static PrimeOrNot CheckIfPrime(int number)
+        {
+            
+
+            if (number < 2)
+                return PrimeOrNot.notPrime;
+
+            int m = number / 2;
+            for (int i = 2; i <= m; i++)
+            {
+               
+                if (number % i == 0)
+                {
+                    return PrimeOrNot.notPrime;
+                }
+            }
+            return PrimeOrNot.prime;
+        }
+        static int ReadPositivenumber(string message=null)
+        {
+            int number;
+
+            Console.Write(message);
+            do
+            {
+                number = int.Parse(Console.ReadLine());
+            } while (number < 0);
+            
+            return number;
+        }
+       
+        static void Print(PrimeOrNot pr)
+        {
+            if (pr == PrimeOrNot.prime)
+                Console.WriteLine("its prime");
+            else if(pr==PrimeOrNot.notPrime)
+                Console.WriteLine("its not prime");
+            
+        }
+        
+
+        
+       
+        
+
+    }
+}
+
+
+
+
+
+
+-----------------------------------------------
+using System;
+using System.ComponentModel;
+using System.Linq;
+using System.Runtime.Remoting.Messaging;
+using System.Xml;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+     
+       
+
+        static void Main(string[] args)
+        {
+
+            int number = ReadPositivenumber();
+            Print(CheckIfPrime(number));
+
+
+        }
+        static bool CheckIfPrime(int number)
+        {
+            bool isPrime = true;
+
+            if (number < 2)
+                return false;
+
+            int m = number / 2;
+            for (int i = 2; i <= m; i++)
+            {
+               
+                if (number % i == 0)
+                {
+                    isPrime = false;
+                    break;
+                }
+            }
+            return isPrime;
+        }
+        static int ReadPositivenumber(string message=null)
+        {
+            int number;
+
+            Console.Write(message);
+            do
+            {
+                number = int.Parse(Console.ReadLine());
+            } while (number < 0);
+            
+            return number;
+        }
+       
+        static void Print(bool isprime)
+        {
+            if (isprime)
+                Console.WriteLine("its prime");
+            else
+                Console.WriteLine("its not prime");
+            
+        }
+        
+
+        
+       
+        
+
+    }
+}
+
+
+
+
+--------------------------------------
+using System;
+using System.ComponentModel;
+using System.Linq;
+using System.Runtime.Remoting.Messaging;
+using System.Xml;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+     
+       
+
+        static void Main(string[] args)
+        {
+
+            int number = Readnumber();
+            Print(CheckIfPrime(number));
+
+
+        }
+        static bool CheckIfPrime(int number)
+        {
+            bool isPrime = true;
+            for (int i = 2; i <= 10 && i<=number; i++)
+            {
+                if (i == number)
+                    continue;
+
+                if (number % i == 0)    \\turns out not good algrithm for checking 
+                {
+                    isPrime = false;
+                    break;
+                }
+            }
+            return isPrime;
+        }
+        static int Readnumber(string message=null)
+        {
+            
+
+            Console.Write(message);
+            int number= int.Parse(Console.ReadLine());
+            return number;
+        }
+       
+        static void Print(bool isprime)
+        {
+            if (isprime)
+                Console.WriteLine("its prime");
+            else
+                Console.WriteLine("its not prime");
+            
+        }
+        
+
+        
+       
+        
+
+    }
+}

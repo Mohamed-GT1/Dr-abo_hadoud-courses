@@ -1,0 +1,110 @@
+using System;
+using System.Runtime.Remoting.Messaging;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+        public struct fullname
+        {
+             public string firstName;
+             public string lastName;
+            public string nominalTitle;
+        }
+     
+        static void Main(string[] args)
+        {
+
+            displayname(combineFullName(getname()));
+
+
+
+        }
+
+        static fullname getname()
+        {
+            fullname name;
+
+            Console.WriteLine("whats your first name? ");
+            name.firstName=Console.ReadLine();
+            Console.WriteLine("whats your last name? ");
+            name.lastName=Console.ReadLine();
+            Console.WriteLine("whats your pre-nominal title? ");
+            name.nominalTitle=Console.ReadLine();
+
+            return name;
+        }
+        static string combineFullName(fullname name)
+        {
+            string fullname;
+
+            fullname = name.nominalTitle+"\\ "+name.firstName + " " + name.lastName;
+
+            return fullname;
+        }
+
+        static void displayname(string fullname)
+        {
+            Console.WriteLine($"your full name is : {fullname}");
+        }
+
+
+        
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+using System;
+using System.Runtime.Remoting.Messaging;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+        public struct fullname
+        {
+             public string firstName;
+             public string lastName;
+        }
+     
+        static void Main(string[] args)
+        {
+
+            displayname(getname());
+
+
+
+        }
+
+        static fullname getname()
+        {
+            fullname name;
+
+            Console.WriteLine("whats your first name? ");
+            name.firstName=Console.ReadLine();
+            Console.WriteLine("whats your last name? ");
+            name.lastName=Console.ReadLine();
+
+            return name;
+        }
+
+        static void displayname(fullname name)
+        {
+            Console.WriteLine($"your full name is : {name.firstName} {name.lastName}");
+        }
+
+
+        
+    }
+}

@@ -1,0 +1,62 @@
+using System;
+using System.ComponentModel;
+using System.Data.SqlTypes;
+using System.Linq;
+using System.Runtime.Remoting.Messaging;
+using System.Xml;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+     
+        enum PrimeOrNot
+        {
+            prime , notPrime
+        }
+       
+
+        static void Main(string[] args)
+        {
+
+            int totalBill = ReadPositivenumber();
+            int cashPaid = ReadPositivenumber();
+            Print(CalculatePayback(totalBill, cashPaid));
+
+
+
+
+        }
+        static int CalculatePayback(int totalBill, int cashPaid)
+        {
+            int payBack = cashPaid - totalBill;
+
+            return payBack;
+        }
+        static int ReadPositivenumber(string message=null)
+        {
+            int number;
+
+            Console.Write(message);
+            do
+            {
+                number = int.Parse(Console.ReadLine());
+            } while (number < 0);
+            
+            return number;
+        }
+       
+        static void Print(int number)
+        {
+                Console.WriteLine(number);
+            
+        }
+        
+
+        
+       
+        
+
+    }
+}

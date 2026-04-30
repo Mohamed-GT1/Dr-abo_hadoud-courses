@@ -1,0 +1,184 @@
+using System;
+using System.ComponentModel;
+using System.Runtime.Remoting.Messaging;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+        
+       
+     
+        static void Main(string[] args)
+        {
+            int num1 ,num2 ,num3 ;
+            ReadNumbers(out num1,out num2,out num3);
+            DisplayAverage(CalculateAverageof3(num1,num2,num3));
+
+          
+
+        }
+        static void ReadNumbers(out int num1,out int num2 ,out int num3)
+        {
+            Console.WriteLine("enter the three numbers after the others ");
+            
+            num1 =int.Parse(Console.ReadLine());
+            num2 =int.Parse(Console.ReadLine());
+            num3 =int.Parse(Console.ReadLine());
+            
+
+        }
+
+        static int SumNumbers(int num1 , int num2 , int num3)
+        {
+           
+            return num1+num2+num3;
+
+        }
+        static float CalculateAverageof3(int num1 , int num2 , int num3)
+        {
+            return (float)SumNumbers(num1,num2,num3)/3;
+        }
+        static void DisplayAverage(float avg)
+        {
+           
+            Console.WriteLine(" the average is : " +avg );
+        }
+
+
+
+
+
+
+
+    }
+}
+
+---------------
+2nd attempt where i have sum + avg  
+
+
+
+
+using System;
+using System.ComponentModel;
+using System.Runtime.Remoting.Messaging;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+        
+       
+     
+        static void Main(string[] args)
+        {
+            int num1 ,num2 ,num3 ;
+            ReadNumbers(out num1,out num2,out num3);
+            DisplaySumOfNumbersAndAverage( SumNumbers(num1,num2,num3) ,CalculateAverageof3(num1,num2,num3));
+
+          
+
+        }
+        static void ReadNumbers(out int num1,out int num2 ,out int num3)
+        {
+            Console.WriteLine("enter the three numbers after the others ");
+            
+            num1 =int.Parse(Console.ReadLine());
+            num2 =int.Parse(Console.ReadLine());
+            num3 =int.Parse(Console.ReadLine());
+            
+
+        }
+
+        static int SumNumbers(int num1 , int num2 , int num3)
+        {
+           
+            return num1+num2+num3;
+
+        }
+        static float CalculateAverageof3(int num1 , int num2 , int num3)
+        {
+            return (float)SumNumbers(num1,num2,num3)/3;
+        }
+        static void DisplaySumOfNumbersAndAverage(int sum , float avg)
+        {
+           
+            Console.WriteLine("the summation of the numbers is : " +sum +"and the average is : " +avg );
+        }
+
+
+
+
+
+
+
+    }
+}
+
+
+
+
+
+----------
+1st attempt 
+
+using System;
+using System.ComponentModel;
+using System.Runtime.Remoting.Messaging;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+        
+       
+     
+        static void Main(string[] args)
+        {
+            int num1 ,num2 ,num3 ;
+            ReadNumbers(out num1,out num2,out num3);
+            DisplaySumOfNumbersAndAverage(num1,num2,num3);
+
+          
+
+        }
+        static void ReadNumbers(out int num1,out int num2 ,out int num3)
+        {
+            Console.WriteLine("enter the three numbers after the others ");
+            
+            num1 =int.Parse(Console.ReadLine());
+            num2 =int.Parse(Console.ReadLine());
+            num3 =int.Parse(Console.ReadLine());
+            
+
+        }
+
+        static int SumNumbers(int num1 , int num2 , int num3)
+        {
+           
+            return num1+num2+num3;
+
+        }
+        static float CalculateAverageof3(int num1 , int num2 , int num3)
+        {
+            return (float)SumNumbers(num1,num2,num3)/3;
+        }
+        static void DisplaySumOfNumbersAndAverage(int num1,int num2 ,int num3)
+        {
+            int sum = SumNumbers(num1, num2, num3);
+            float avg = CalculateAverageof3(num1,num2,num3);
+            Console.WriteLine("the summation of the numbers is : " +sum +"and the average is : " +avg );
+        }
+
+
+
+
+
+
+
+    }
+}

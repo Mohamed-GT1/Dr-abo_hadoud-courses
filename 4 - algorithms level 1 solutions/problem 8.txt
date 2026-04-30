@@ -1,0 +1,105 @@
+using System;
+using System.Runtime.Remoting.Messaging;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+        enum PassOrFail { pass , fail }
+       
+     
+        static void Main(string[] args)
+        {
+
+
+            DisplayPassResults(GetMark());
+
+        }
+        static int GetMark()
+        {
+            Console.Write("enter your mark: ");
+            int mark=int.Parse(Console.ReadLine());
+            return mark;
+        }
+
+        static PassOrFail CheckPassOrFail(int mark)
+        {
+            if (mark >= 50)
+            {
+                return PassOrFail.pass;
+            }
+            else
+            {
+                return PassOrFail.fail;
+            }
+        }
+        static void DisplayPassResults(int mark)
+        {
+
+
+            Console.WriteLine("you did " + CheckPassOrFail(mark));
+        }
+       
+       
+
+
+        
+    }
+}
+
+//both works i guess 
+
+
+
+----------------
+first attempt 
+
+
+using System;
+using System.Runtime.Remoting.Messaging;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+       
+     
+        static void Main(string[] args)
+        {
+
+
+            DisplayPassResults(CheckPassOrFail(GetMark()));
+
+        }
+        static int GetMark()
+        {
+            Console.Write("enter your mark: ");
+            int mark=int.Parse(Console.ReadLine());
+            return mark;
+        }
+
+        static string CheckPassOrFail(int mark)
+        {
+            if (mark >= 50)
+            {
+                return "pass";
+            }
+            else
+            {
+                return "not pass";
+            }
+        }
+        static void DisplayPassResults(string result)
+        {
+
+            Console.WriteLine("yoo did " + result);
+        }
+       
+       
+
+
+        
+    }
+}

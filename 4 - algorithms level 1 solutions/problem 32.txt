@@ -1,0 +1,110 @@
+using System;
+using System.ComponentModel;
+using System.Linq;
+using System.Runtime.Remoting.Messaging;
+using System.Xml;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+
+
+
+
+        static void Main(string[] args)
+        {
+            
+            printResult(CalculatePowerOfNumberToM(ReadNumber(), ReadPower()));
+        }
+
+        static int CalculatePowerOfNumberToM(int Number, int power)
+        {
+
+            if (power == 0)
+                return 1;
+
+            int temp = 1;
+            for(int i=power;i > 0; i--)
+            {
+                temp = temp * Number;
+            }
+
+            return temp;
+
+        }
+        static int ReadNumber()
+        {
+            Console.Write("enter the number: ");
+            int number = int.Parse(Console.ReadLine());
+
+            return number;
+        }
+        static int ReadPower()
+        {
+            Console.Write("enter the power: ");
+            int power = int.Parse(Console.ReadLine());
+
+            return power;
+        }
+        static void printResult(int result)
+        {
+            Console.WriteLine("the powers of the number is : " + result);
+        }
+
+    }
+}
+
+
+
+-------------------------------------------
+using System;
+using System.ComponentModel;
+using System.Linq;
+using System.Runtime.Remoting.Messaging;
+using System.Xml;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+
+
+
+
+        static void Main(string[] args)
+        {
+            int number, power;
+            ReadNumberAndPower(out number, out power);
+            printResult(CalculatePowerOfNumberToM(number, power));
+        }
+
+        static int CalculatePowerOfNumberToM(int Number, int power)
+        {
+            int temp = 1;
+            for(int i=power;i > 0; i--)
+            {
+                temp = temp * Number;
+            }
+
+            return temp;
+
+        }
+        static void ReadNumberAndPower(out int number, out int power)
+        {
+
+             number = int.Parse(Console.ReadLine());
+             power = int.Parse(Console.ReadLine());
+
+
+            
+        }
+        static void printResult(int result)
+        {
+            Console.WriteLine("the powers of the number is : " + result);
+        }
+
+    }
+}

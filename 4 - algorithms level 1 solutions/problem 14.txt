@@ -1,0 +1,50 @@
+using System;
+using System.ComponentModel;
+using System.Runtime.Remoting.Messaging;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+
+
+
+        static void Main(string[] args)
+        {
+            int num1, num2;
+            ReadNumbers(out num1 , out num2);
+            swap(ref num1, ref num2);
+            Display(num1,num2);
+
+           
+
+        }
+        static void ReadNumbers(out int num1 , out int num2)
+        {
+            
+            Console.Write("first number: ");
+            num1=int.Parse(Console.ReadLine());
+            Console.Write("second number: ");
+            num2 = int.Parse(Console.ReadLine());
+            
+           
+        }
+        static void swap(ref int num1 ,ref int num2)
+        {
+            int temp;
+            temp = num1;
+            num1 = num2;
+            num2 = temp;
+            
+        }
+        static void Display(int num1,int num2)
+        {
+            Console.WriteLine("\nfirst number : " + num1);
+            Console.WriteLine("second number : " + num2);
+        }
+         
+
+
+    }
+}

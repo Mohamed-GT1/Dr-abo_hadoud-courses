@@ -1,0 +1,99 @@
+using System;
+using System.ComponentModel;
+using System.Linq;
+using System.Runtime.Remoting.Messaging;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+
+        
+
+
+        static void Main(string[] args)
+        {
+
+            printResult(CalculateFactorialOfNumber(ReadPositiveNumber("enter a positive nmuber")));
+
+        }
+        
+        static int CalculateFactorialOfNumber(int Number)
+        {
+            int factorial = 1;
+
+            for(int i = Number; i > 1; i--)
+            {
+                factorial=i*factorial ;
+            }
+
+            return factorial;
+
+        }
+        static int ReadPositiveNumber(string message)
+        {
+            int number;
+            do
+            {
+                Console.WriteLine(message);
+                number = int.Parse(Console.ReadLine());
+
+            } while (number < 0);
+                return number;
+        }
+        static void printResult(int fact)
+        {
+            Console.WriteLine("the factroial of the number is : " + fact);
+        }
+
+    }
+}
+
+
+------------------------------------
+using System;
+using System.ComponentModel;
+using System.Linq;
+using System.Runtime.Remoting.Messaging;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+
+        
+
+
+        static void Main(string[] args)
+        {
+
+            printResult(CalculateFactorialOfNumber(ReadNumber()));
+
+        }
+        
+        static int CalculateFactorialOfNumber(int Number)
+        {
+            int factorial = 1;
+
+            for(int i = Number; i > 1; i--)
+            {
+                factorial=i*factorial ;
+            }
+
+            return factorial;
+
+        }
+        static int ReadNumber()
+        {
+            int number = int.Parse(Console.ReadLine());
+            return number;
+        }
+        static void printResult(int fact)
+        {
+            Console.WriteLine("the factroial of the number is : " + fact);
+        }
+
+    }
+}

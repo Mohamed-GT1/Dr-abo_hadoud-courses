@@ -1,0 +1,27 @@
+using System;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+
+            //string name;
+            //Console.WriteLine("enter your name: ");
+            //name = Console.ReadLine();
+            //Console.WriteLine("your name is {0}", name);
+
+            printname("mohamed");
+            
+
+
+        }
+        static void printname(string name)
+        {
+            Console.WriteLine("your name is " + name);
+        }
+        
+    }
+}

@@ -1,0 +1,49 @@
+using System;
+using System.ComponentModel;
+using System.Linq;
+using System.Runtime.Remoting.Messaging;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+
+
+
+
+        static void Main(string[] args)
+        {
+
+            printFromNumberTo1(ReadNumber());
+
+        }
+        static void printFromNumberTo1(int Number)
+        {
+           
+            for (int i = Number; i >= 1; i--)
+            {
+                Console.WriteLine(i);
+            }
+            int x = Number;
+
+            while (x >=1)
+            {
+                Console.WriteLine(x);
+                x--;
+            }
+            int y = Number;
+            do
+            {
+                Console.WriteLine(y);
+                y--;
+            }while (y >= 1);
+        }
+        static int ReadNumber()
+        {
+            int number = int.Parse(Console.ReadLine());
+            return number;
+        }
+
+    }
+}

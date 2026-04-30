@@ -1,0 +1,47 @@
+using System;
+using System.ComponentModel;
+using System.Runtime.Remoting.Messaging;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+
+
+
+        static void Main(string[] args)
+        {
+            double sideArea, diagonal;
+            ReadRectangleDimensions(out sideArea, out diagonal);
+            DisplayArea(CalculateRectangleAreaBySideAndDiagonal(ref sideArea, ref diagonal));
+
+  
+
+        }
+        static void ReadRectangleDimensions(out double sideArea,out double diagonal)
+        {
+            Console.Write("enter rectangle side area: ");
+            sideArea= double.Parse(Console.ReadLine());
+            Console.Write("enter rectangle diagonal: ");
+            diagonal= double.Parse(Console.ReadLine());
+            
+            
+        }
+        static double CalculateRectangleAreaBySideAndDiagonal(ref double sideArea, ref double diagonal)
+        {
+            double insideroot = Math.Pow(diagonal, 2) - (Math.Pow(sideArea, 2));
+
+            double area = sideArea * Math.Sqrt(insideroot);
+            return area;
+        }
+        
+        static void DisplayArea(double area)
+        {
+            Console.WriteLine("rectangle area = " + area);
+        }
+         
+
+
+    }
+}

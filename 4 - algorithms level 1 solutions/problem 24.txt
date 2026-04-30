@@ -1,0 +1,203 @@
+using System;
+using System.ComponentModel;
+using System.Runtime.Remoting.Messaging;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+        
+
+
+
+        static void Main(string[] args)
+        {
+            DisplayResult(ReadAge());
+
+        }
+        static int ReadAge()
+        {
+            int age =int.Parse(Console.ReadLine());
+            return age;
+        }
+        static bool ValidateNumberInRange(int number, int start, int end)
+        {
+            return (number >= start && number <= end);
+        }
+        static void DisplayResult(int age)
+        {
+            if (ValidateNumberInRange(age,18,45))
+            {
+                Console.WriteLine("valid age");
+            }
+            else
+            {
+                Console.WriteLine("not valid age");
+            }
+
+        }
+
+    }
+}
+
+
+
+
+--------------------------------
+using System;
+using System.ComponentModel;
+using System.Runtime.Remoting.Messaging;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+        
+
+
+
+        static void Main(string[] args)
+        {
+            DisplayResult(ValidateNumberInRange(ReadAge(),18,45));
+
+        }
+        static int ReadAge()
+        {
+            int age =int.Parse(Console.ReadLine());
+            return age;
+        }
+        static bool ValidateNumberInRange(int number, int start, int end)
+        {
+            return (number >= start && number <= end);
+        }
+        static void DisplayResult(bool result)
+        {
+            if (result)
+            {
+                Console.WriteLine("valid age");
+            }
+            else
+            {
+                Console.WriteLine("not valid age");
+            }
+
+        }
+
+    }
+}
+
+
+
+
+------------------------------------------------------
+using System;
+using System.ComponentModel;
+using System.Runtime.Remoting.Messaging;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+        enum status { valid, notValid }
+
+
+
+        static void Main(string[] args)
+        {
+            DisplayResult(ValidateAge(ReadAge()));
+
+        }
+        static int ReadAge()
+        {
+            int age =int.Parse(Console.ReadLine());
+            return age;
+        }
+        static status ValidateAge(int age)
+        {
+            if(age>=18 && age <= 45)
+            {
+                return status.valid;
+            }
+            else
+            {
+                return status.notValid;
+            }
+        }
+        static void DisplayResult(status s)
+        {
+            if (s == status.valid)
+            {
+                Console.WriteLine("valid age");
+            }
+            else
+            {
+                Console.WriteLine("not valid age");
+            }
+
+        }
+
+    }
+}
+
+
+
+
+------------------------------------------------------------
+using System;
+using System.ComponentModel;
+using System.Runtime.Remoting.Messaging;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+        enum status { valid, notValid }
+
+
+
+        static void Main(string[] args)
+        {
+            DisplayResult(ReadAge());
+
+        }
+        static int ReadAge()
+        {
+            int age =int.Parse(Console.ReadLine());
+            return age;
+        }
+        static status ValidateAge(int age)
+        {
+            if(age>=18 && age <= 45)
+            {
+                return status.valid;
+            }
+            else
+            {
+                return status.notValid;
+            }
+        }
+        static void DisplayResult(int age)//status s)
+        {
+            //if(s==status.valid)
+            //{
+            //    Console.WriteLine("valid age");
+            //}else
+            //{
+            //    Console.WriteLine("not valid age");
+            //}
+            if (ValidateAge(age) == status.valid)
+            {
+                Console.WriteLine("valid age");
+            }
+            else
+            {
+                Console.WriteLine("invalid age");
+            }
+        }
+
+    }
+}

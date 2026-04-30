@@ -1,0 +1,89 @@
+using System;
+using System.ComponentModel;
+using System.Runtime.Remoting.Messaging;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+
+
+
+        static void Main(string[] args)
+        {
+            
+            
+            DisplayArea(CalculateCricleArea(ReadCircleDimensions()));
+
+  
+
+        }
+        static int ReadCircleDimensions()
+        {
+            Console.Write("enter cricle radius: ");
+            int radius= int.Parse(Console.ReadLine());
+            return radius;
+            
+        }
+        static double CalculateCricleArea(int radius)
+        {
+            return  Math.PI * Math.Pow(radius,2);
+        }
+        
+        static void DisplayArea(double area)
+        {
+            Console.WriteLine("cricle area = " + area);
+        }
+         
+
+
+    }
+}
+
+
+
+
+------------------------------
+using System;
+using System.ComponentModel;
+using System.Runtime.Remoting.Messaging;
+
+
+namespace course_practice
+{
+    internal class Program
+    {
+
+
+
+        static void Main(string[] args)
+        {
+            int radius;
+            ReadCircleDimensions(out radius);
+            DisplayArea(CalculateCricleArea(ref radius));
+
+  
+
+        }
+        static void ReadCircleDimensions(out int radius)
+        {
+            Console.Write("enter cricle radius: ");
+            radius= int.Parse(Console.ReadLine());
+            
+            
+        }
+        static double CalculateCricleArea(ref int radius)
+        {
+            return  Math.PI * Math.Pow(radius,2);
+        }
+        
+        static void DisplayArea(double area)
+        {
+            Console.WriteLine("cricle area = " + area);
+        }
+         
+
+
+    }
+}
