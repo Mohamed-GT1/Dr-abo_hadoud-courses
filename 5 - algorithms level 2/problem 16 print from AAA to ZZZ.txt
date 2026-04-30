@@ -1,0 +1,58 @@
+#include<iostream>
+#include<string>
+using namespace std;
+
+ 
+
+
+int ReadPositiveNumber(string message) {
+
+	int number;
+
+	do {
+		cout << message<<endl;
+		cin>>number;
+
+	} while (number < 0);
+		
+	return number;
+}
+
+
+
+
+void PrintAllLettersFromAAAToZZZ() {
+	string w = "";
+		for (int j = 65; j <= 90; j++) {
+			for (int k = 65; k <= 90; k++) {
+				for (int n = 65; n <= 90; n++) {
+					w = w + char(j);
+					w = w + char(k);
+					w = w + char(n);
+					cout << w;       // or we could just code this -> cout << char(j) << char(k) << char(n);
+					cout << endl;     
+					
+					w = "";
+				}
+				
+			}
+			
+		}
+		
+	
+}
+	
+	
+
+
+void main()
+{
+	//int number = ReadPositiveNumber("enter a number to get its inverted letter pattern");
+
+	//PrintLetterPattern(number);
+	//cout << char(90);
+
+	PrintAllLettersFromAAAToZZZ();
+
+}
+	

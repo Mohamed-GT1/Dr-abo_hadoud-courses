@@ -1,0 +1,254 @@
+#include<iostream>
+#include<string>
+#include<cstdlib>
+using namespace std;
+
+enum CharType {
+	capitalLetter, smallLetter, SpecialCharacter, Digit
+};
+
+
+
+
+int ReadPositiveNumber(string message) {
+
+	int number;
+
+	do {
+		cout << message << endl;
+		cin >> number;
+
+	} while (number < 0);
+
+	return number;
+}
+
+
+string ReadString(string message) {
+	string text;
+	cout << message;
+	getline(cin, text);
+	cout << endl;
+	return text;
+}
+
+
+int GenerateRandomNumber(int from, int to) {
+
+
+	return rand() % (to - from + 1) + from;
+}
+
+char GenerateRandomChar(CharType rc) {
+
+
+	if (rc == CharType::capitalLetter) {
+		return char(GenerateRandomNumber(65, 90));
+	}
+	else if (rc == CharType::smallLetter) {
+		return char(GenerateRandomNumber(97, 122));
+	}
+	else if (rc == CharType::SpecialCharacter)
+		return char(GenerateRandomNumber(33, 47));
+	else if (rc == CharType::Digit) {
+		return char(GenerateRandomNumber(48, 57));
+	}
+}
+
+string GenerateRandomWord(CharType character, int length) {
+	string word = "";
+	for (int i = 1; i <= length; i++) {
+		word += GenerateRandomChar(character);
+	}
+	return word;
+}
+
+string GenerateKey() {
+
+
+	string key = "";
+	for (int i = 1; i <= 4; i++) {
+		key += GenerateRandomWord(CharType::capitalLetter, 4);
+		if (i < 4)
+			key += "-";
+
+	}
+	return key;
+}
+
+void GenerateHowManyKeys(int number) {
+
+	for (int i = 1; i <= number; i++) {
+		cout << "key [" << i << "] : ";
+		cout << GenerateKey() << endl;
+	}
+}
+
+
+
+
+
+
+
+void PrintArray(int arr[], int length) {
+	cout << "\narray size is " << length<<endl;
+
+	cout << "[ ";
+	for (int i = 0; i < length; i++) {
+		cout << arr[i] << " ";
+	}
+	cout << "]\n";
+}
+
+void PrintArrayElements(string arr[], int length) {
+	
+	for (int i = 0; i < length; i++) {
+		cout << "element [" << i+1 << "] : ";
+		cout << arr[i] << "\n";
+	}
+	
+}
+
+void FillArrayRandomly(int arr[], int length) {
+
+
+
+	for (int i = 0; i < length; i++) {
+		arr[i] = GenerateRandomNumber(1, 100);
+	}
+
+}
+
+
+
+void FillArrayWithKeys(string arr[100], int length) {
+
+	for (int i = 0; i < length; i++) {
+		arr[i] = GenerateKey();
+	}
+}
+
+int GetNumberIndexInArray(int arr[100], int length, int number) {
+
+	for (int i = 0; i < length; i++) {
+		if (arr[i] == number)
+			return i;
+	}
+	return -1;
+}
+
+bool DoesNumberExistInArray(int arr[100], int length, int number) {
+	 
+		if (GetNumberIndexInArray(arr,length,number) != -1)
+			return true;
+		else
+			return false;
+
+}
+void AddElementsToArray(int arr[100], int & length, int element) {
+	arr[length] = element;
+	length++;
+}
+
+void GetInputToAddInArray(int arr[100], int &length) {
+	bool addMore;
+	int number;
+	do {
+		number = ReadPositiveNumber("enter a number to add in array");
+		AddElementsToArray(arr, length, number);
+		cout << "do you want to enter another number ? [1]Yes [0]No ";
+		cin>>addMore;
+		
+
+	} while (addMore);
+}
+
+void CopyArrayversion2(int arr[100], int length, int arr2[100], int & length2) {
+	
+	
+	for (int i = 0; i < length; i++) {
+		AddElementsToArray(arr2, length2, arr[i]);
+	}
+
+
+}
+bool IsOdd(int number) {
+	return !(number % 2 == 0);
+}
+
+void CopyOddElementsInArray(int arr[100], int length, int arr2[100],int& length2) {
+
+	for (int i = 0; i < length; i++) {
+		if (IsOdd(arr[i]))
+			AddElementsToArray(arr2, length2, arr[i]);
+	}
+
+}
+
+bool CheckIfPrime(int number) {
+	int m = number / 2;
+
+	if (number < 2)
+		return false;
+
+	for (int i = 2; i <= m; i++) {
+		
+		
+		if (number % i == 0)
+			return false;
+	}
+
+	return true;
+
+}
+
+void CopyPrimeNumbersInArray(int arr[100], int length, int arr2[100], int& length2) {
+	for (int i = 0; i < length; i++) {
+		if (CheckIfPrime(arr[i]))
+			AddElementsToArray(arr2, length2, arr[i]);
+
+	}
+}
+
+void CopyDistinctNumbersInArray(int arr[100], int length, int arr2[100], int& length2) {
+	for (int i = 0; i < length; i++) {
+		if (!(DoesNumberExistInArray(arr2, length2, arr[i]))) {
+			AddElementsToArray(arr2, length2, arr[i]);
+		}
+	}
+
+}
+
+
+
+
+void main()
+{
+	srand((unsigned)time(NULL));
+
+	int arr[100] = {10,20,20,20,10,40,80,80,90,90};
+	int length = 10;
+
+	int arr2[100], length2=0;
+	
+	
+
+
+
+	CopyDistinctNumbersInArray(arr, length, arr2, length2);
+
+	
+	PrintArray(arr, length);
+	PrintArray(arr2, length2);
+
+	
+
+	
+
+	
+
+	
+
+
+}
+

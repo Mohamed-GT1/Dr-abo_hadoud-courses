@@ -1,0 +1,726 @@
+#include<iostream>
+#include<string>
+#include<cstdlib>
+//#include<math.h>
+using namespace std;
+
+enum CharType {
+	capitalLetter, smallLetter, SpecialCharacter, Digit
+};
+
+
+
+
+int ReadPositiveNumber(string message) {
+
+	int number;
+
+	do {
+		cout << message << endl;
+		cin >> number;
+
+	} while (number < 0);
+
+	return number;
+}
+
+
+string ReadString(string message) {
+	string text;
+	cout << message;
+	getline(cin, text);
+	cout << endl;
+	return text;
+}
+
+
+int GenerateRandomNumber(int from, int to) {
+
+
+	return rand() % (to - from + 1) + from;
+}
+
+char GenerateRandomChar(CharType rc) {
+
+
+	if (rc == CharType::capitalLetter) {
+		return char(GenerateRandomNumber(65, 90));
+	}
+	else if (rc == CharType::smallLetter) {
+		return char(GenerateRandomNumber(97, 122));
+	}
+	else if (rc == CharType::SpecialCharacter)
+		return char(GenerateRandomNumber(33, 47));
+	else if (rc == CharType::Digit) {
+		return char(GenerateRandomNumber(48, 57));
+	}
+}
+
+string GenerateRandomWord(CharType character, int length) {
+	string word = "";
+	for (int i = 1; i <= length; i++) {
+		word += GenerateRandomChar(character);
+	}
+	return word;
+}
+
+string GenerateKey() {
+
+
+	string key = "";
+	for (int i = 1; i <= 4; i++) {
+		key += GenerateRandomWord(CharType::capitalLetter, 4);
+		if (i < 4)
+			key += "-";
+
+	}
+	return key;
+}
+
+void GenerateHowManyKeys(int number) {
+
+	for (int i = 1; i <= number; i++) {
+		cout << "key [" << i << "] : ";
+		cout << GenerateKey() << endl;
+	}
+}
+
+
+void ReadArray(int arr[100], int& length) {
+
+	length = ReadPositiveNumber("enter the array size");
+
+
+	for (int i = 0; i < length; i++) {
+		cout << "element [" << i + 1 << "] : ";
+		cin >> arr[i];
+	}
+
+
+	cout << endl;
+
+
+
+}
+
+
+
+
+
+void PrintArray(int arr[], int length) {
+	cout << "\narray size is " << length<<endl;
+
+	cout << "[ ";
+	for (int i = 0; i < length; i++) {
+		cout << arr[i] << " ";
+	}
+	cout << "]\n";
+}
+
+void PrintArrayElements(string arr[], int length) {
+	
+	for (int i = 0; i < length; i++) {
+		cout << "element [" << i+1 << "] : ";
+		cout << arr[i] << "\n";
+	}
+	
+}
+
+void FillArrayRandomly(int arr[], int length) {
+
+
+
+	for (int i = 0; i < length; i++) {
+		arr[i] = GenerateRandomNumber(-100, 100);
+	}
+
+}
+
+
+
+void FillArrayWithKeys(string arr[100], int length) {
+
+	for (int i = 0; i < length; i++) {
+		arr[i] = GenerateKey();
+	}
+}
+
+int GetNumberIndexInArray(int arr[100], int length, int number) {
+
+	for (int i = 0; i < length; i++) {
+		if (arr[i] == number)
+			return i;
+	}
+	return -1;
+}
+
+bool DoesNumberExistInArray(int arr[100], int length, int number) {
+	 
+		if (GetNumberIndexInArray(arr,length,number) != -1)
+			return true;
+		else
+			return false;
+
+}
+void AddElementsToArray(int arr[100], int & length, int element) {
+	arr[length] = element;
+	length++;
+}
+
+void GetInputToAddInArray(int arr[100], int &length) {
+	bool addMore;
+	int number;
+	do {
+		number = ReadPositiveNumber("enter a number to add in array");
+		AddElementsToArray(arr, length, number);
+		cout << "do you want to enter another number ? [1]Yes [0]No ";
+		cin>>addMore;
+		
+
+	} while (addMore);
+}
+
+void CopyArrayversion2(int arr[100], int length, int arr2[100], int & length2) {
+	
+	
+	for (int i = 0; i < length; i++) {
+		AddElementsToArray(arr2, length2, arr[i]);
+	}
+
+
+}
+bool IsOdd(int number) {
+	return !(number % 2 == 0);
+}
+
+void CopyOddElementsInArray(int arr[100], int length, int arr2[100],int& length2) {
+
+	for (int i = 0; i < length; i++) {
+		if (IsOdd(arr[i]))
+			AddElementsToArray(arr2, length2, arr[i]);
+	}
+
+}
+
+bool CheckIfPrime(int number) {
+	int m = number / 2;
+
+	if (number < 2)
+		return false;
+
+	for (int i = 2; i <= m; i++) {
+		
+		
+		if (number % i == 0)
+			return false;
+	}
+
+	return true;
+
+}
+
+void CopyPrimeNumbersInArray(int arr[100], int length, int arr2[100], int& length2) {
+	for (int i = 0; i < length; i++) {
+		if (CheckIfPrime(arr[i]))
+			AddElementsToArray(arr2, length2, arr[i]);
+
+	}
+}
+
+void CopyDistinctNumbersInArray(int arr[100], int length, int arr2[100], int& length2) {
+	for (int i = 0; i < length; i++) {
+		if (!(DoesNumberExistInArray(arr2, length2, arr[i]))) {
+			AddElementsToArray(arr2, length2, arr[i]);
+		}
+	}
+
+}
+
+
+
+bool IsArrayPalindrome(int arr[100], int length) {
+
+	length--;
+
+	for (int i = 0; i < length; i++) {
+		if (arr[i] != arr[length])
+			return false;
+		length--;
+			
+	}
+
+	return true;
+}
+
+int CountOddInArray(int arr[100], int length) {
+	int counter = 0;
+	for (int i = 0; i < length; i++) {
+		if (IsOdd(arr[i]))
+			counter++;
+	}
+
+	return counter;
+}
+int CountEvenInArray(int arr[100], int length) {
+	int counter = 0;
+	for (int i = 0; i < length; i++) {
+		if ( IsOdd(arr[i]) == false )
+			counter++;
+	}
+
+	return counter;
+}
+
+int CountPositiveInArray(int arr[100], int length) {
+	int counter = 0;
+	for (int i = 0; i < length; i++) {
+		if (arr[i] > 0)
+			counter++;
+	}
+	return counter;
+}
+
+int CountNegativeInArray(int arr[100], int length) {
+	int counter = 0;
+	for (int i = 0; i < length; i++) {
+		if (arr[i] < 0)
+			counter++;
+	}
+	return counter;
+}
+
+int AbsOfNumber(int number)
+{
+	if (number > 0)
+		return number;
+	else
+		return number * -1;
+}
+
+float GetFractionPart(float number) {
+	return number - (int)number;
+}
+
+int RoundOfNumber(float number) {
+	
+	float fraction = GetFractionPart(number);
+
+	if (abs(fraction) >= 0.5) {
+
+		if (number > 0)
+			return ++number;
+		else
+			return --number;
+	}
+	else {
+		return (int)number;
+	}
+	
+
+
+}
+
+
+void main()
+{
+	srand((unsigned)time(NULL));
+
+	int arr[100];
+
+	int length;
+
+	int arr2[100], length2=0;
+
+	float number;
+	cin >> number;
+
+	cout << "\nmy round : " << RoundOfNumber(number);
+	cout << "\nc++ round : " << round(number);
+
+
+
+	
+
+	
+
+	
+	
+	
+
+	
+
+	
+
+	
+
+	
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+----------------------------------------------
+
+#include<iostream>
+#include<string>
+#include<cstdlib>
+//#include<math.h>
+using namespace std;
+
+enum CharType {
+	capitalLetter, smallLetter, SpecialCharacter, Digit
+};
+
+
+
+
+int ReadPositiveNumber(string message) {
+
+	int number;
+
+	do {
+		cout << message << endl;
+		cin >> number;
+
+	} while (number < 0);
+
+	return number;
+}
+
+
+string ReadString(string message) {
+	string text;
+	cout << message;
+	getline(cin, text);
+	cout << endl;
+	return text;
+}
+
+
+int GenerateRandomNumber(int from, int to) {
+
+
+	return rand() % (to - from + 1) + from;
+}
+
+char GenerateRandomChar(CharType rc) {
+
+
+	if (rc == CharType::capitalLetter) {
+		return char(GenerateRandomNumber(65, 90));
+	}
+	else if (rc == CharType::smallLetter) {
+		return char(GenerateRandomNumber(97, 122));
+	}
+	else if (rc == CharType::SpecialCharacter)
+		return char(GenerateRandomNumber(33, 47));
+	else if (rc == CharType::Digit) {
+		return char(GenerateRandomNumber(48, 57));
+	}
+}
+
+string GenerateRandomWord(CharType character, int length) {
+	string word = "";
+	for (int i = 1; i <= length; i++) {
+		word += GenerateRandomChar(character);
+	}
+	return word;
+}
+
+string GenerateKey() {
+
+
+	string key = "";
+	for (int i = 1; i <= 4; i++) {
+		key += GenerateRandomWord(CharType::capitalLetter, 4);
+		if (i < 4)
+			key += "-";
+
+	}
+	return key;
+}
+
+void GenerateHowManyKeys(int number) {
+
+	for (int i = 1; i <= number; i++) {
+		cout << "key [" << i << "] : ";
+		cout << GenerateKey() << endl;
+	}
+}
+
+
+void ReadArray(int arr[100], int& length) {
+
+	length = ReadPositiveNumber("enter the array size");
+
+
+	for (int i = 0; i < length; i++) {
+		cout << "element [" << i + 1 << "] : ";
+		cin >> arr[i];
+	}
+
+
+	cout << endl;
+
+
+
+}
+
+
+
+
+
+void PrintArray(int arr[], int length) {
+	cout << "\narray size is " << length<<endl;
+
+	cout << "[ ";
+	for (int i = 0; i < length; i++) {
+		cout << arr[i] << " ";
+	}
+	cout << "]\n";
+}
+
+void PrintArrayElements(string arr[], int length) {
+	
+	for (int i = 0; i < length; i++) {
+		cout << "element [" << i+1 << "] : ";
+		cout << arr[i] << "\n";
+	}
+	
+}
+
+void FillArrayRandomly(int arr[], int length) {
+
+
+
+	for (int i = 0; i < length; i++) {
+		arr[i] = GenerateRandomNumber(-100, 100);
+	}
+
+}
+
+
+
+void FillArrayWithKeys(string arr[100], int length) {
+
+	for (int i = 0; i < length; i++) {
+		arr[i] = GenerateKey();
+	}
+}
+
+int GetNumberIndexInArray(int arr[100], int length, int number) {
+
+	for (int i = 0; i < length; i++) {
+		if (arr[i] == number)
+			return i;
+	}
+	return -1;
+}
+
+bool DoesNumberExistInArray(int arr[100], int length, int number) {
+	 
+		if (GetNumberIndexInArray(arr,length,number) != -1)
+			return true;
+		else
+			return false;
+
+}
+void AddElementsToArray(int arr[100], int & length, int element) {
+	arr[length] = element;
+	length++;
+}
+
+void GetInputToAddInArray(int arr[100], int &length) {
+	bool addMore;
+	int number;
+	do {
+		number = ReadPositiveNumber("enter a number to add in array");
+		AddElementsToArray(arr, length, number);
+		cout << "do you want to enter another number ? [1]Yes [0]No ";
+		cin>>addMore;
+		
+
+	} while (addMore);
+}
+
+void CopyArrayversion2(int arr[100], int length, int arr2[100], int & length2) {
+	
+	
+	for (int i = 0; i < length; i++) {
+		AddElementsToArray(arr2, length2, arr[i]);
+	}
+
+
+}
+bool IsOdd(int number) {
+	return !(number % 2 == 0);
+}
+
+void CopyOddElementsInArray(int arr[100], int length, int arr2[100],int& length2) {
+
+	for (int i = 0; i < length; i++) {
+		if (IsOdd(arr[i]))
+			AddElementsToArray(arr2, length2, arr[i]);
+	}
+
+}
+
+bool CheckIfPrime(int number) {
+	int m = number / 2;
+
+	if (number < 2)
+		return false;
+
+	for (int i = 2; i <= m; i++) {
+		
+		
+		if (number % i == 0)
+			return false;
+	}
+
+	return true;
+
+}
+
+void CopyPrimeNumbersInArray(int arr[100], int length, int arr2[100], int& length2) {
+	for (int i = 0; i < length; i++) {
+		if (CheckIfPrime(arr[i]))
+			AddElementsToArray(arr2, length2, arr[i]);
+
+	}
+}
+
+void CopyDistinctNumbersInArray(int arr[100], int length, int arr2[100], int& length2) {
+	for (int i = 0; i < length; i++) {
+		if (!(DoesNumberExistInArray(arr2, length2, arr[i]))) {
+			AddElementsToArray(arr2, length2, arr[i]);
+		}
+	}
+
+}
+
+
+
+bool IsArrayPalindrome(int arr[100], int length) {
+
+	length--;
+
+	for (int i = 0; i < length; i++) {
+		if (arr[i] != arr[length])
+			return false;
+		length--;
+			
+	}
+
+	return true;
+}
+
+int CountOddInArray(int arr[100], int length) {
+	int counter = 0;
+	for (int i = 0; i < length; i++) {
+		if (IsOdd(arr[i]))
+			counter++;
+	}
+
+	return counter;
+}
+int CountEvenInArray(int arr[100], int length) {
+	int counter = 0;
+	for (int i = 0; i < length; i++) {
+		if ( IsOdd(arr[i]) == false )
+			counter++;
+	}
+
+	return counter;
+}
+
+int CountPositiveInArray(int arr[100], int length) {
+	int counter = 0;
+	for (int i = 0; i < length; i++) {
+		if (arr[i] > 0)
+			counter++;
+	}
+	return counter;
+}
+
+int CountNegativeInArray(int arr[100], int length) {
+	int counter = 0;
+	for (int i = 0; i < length; i++) {
+		if (arr[i] < 0)
+			counter++;
+	}
+	return counter;
+}
+
+int AbsOfNumber(int number)
+{
+	if (number > 0)
+		return number;
+	else
+		return number * -1;
+}
+
+int RoundOfNumber(float number) {
+	int fullnumber = (number * 10);
+	int remainder = fullnumber % 10;
+
+	if (remainder >= 5&& number >0)
+		return (int)number + 1;
+	else if (remainder < 5 && number >0)
+		return (int)number;
+	else if (remainder <= -5 && number < 0)
+		return ((int)number) - 1;
+	else if (remainder > -5 && number < 0)
+		return (int)number;
+	
+
+
+}
+
+
+void main()
+{
+	srand((unsigned)time(NULL));
+
+	int arr[100];
+
+	int length;
+
+	int arr2[100], length2=0;
+
+	float number;
+	cin >> number;
+
+	cout << "\nmy round : " << RoundOfNumber(number);
+	cout << "\nc++ round : " << round(number);
+
+
+
+	
+
+	
+
+	
+	
+	
+
+	
+
+	
+
+	
+
+	
+
+
+}
+

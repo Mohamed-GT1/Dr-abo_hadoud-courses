@@ -1,0 +1,281 @@
+#include<iostream>
+#include<string>
+#include<cstdlib>
+using namespace std;
+
+enum CharType {
+	capitalLetter, smallLetter, SpecialCharacter, Digit
+};
+
+int GenerateRandomNumber(int from, int to) {
+
+	return rand() % (to - from + 1) + from;
+}
+
+
+int ReadPositiveNumber(string message) {
+
+	int number;
+
+	do {
+		cout << message << endl;
+		cin >> number;
+
+	} while (number < 0);
+
+	return number;
+}
+
+
+string ReadString(string message) {
+	string text;
+	cout << message;
+	getline(cin, text);
+	cout << endl;
+	return text;
+}
+
+
+int GenerateRandomNumber(int from, int to) {
+
+
+	return rand() % (to - from + 1) + from;
+}
+
+char GenerateRandomChar(CharType rc) {
+
+
+	if (rc == CharType::capitalLetter) {
+		return char(GenerateRandomNumber(65, 90));
+	}
+	else if (rc == CharType::smallLetter) {
+		return char(GenerateRandomNumber(97, 122));
+	}
+	else if (rc == CharType::SpecialCharacter)
+		return char(GenerateRandomNumber(33, 47));
+	else if (rc == CharType::Digit) {
+		return char(GenerateRandomNumber(48, 57));
+	}
+}
+
+string GenerateRandomWord(CharType character, int length) {
+	string word = "";
+	for (int i = 1; i <= length; i++) {
+		word += GenerateRandomChar(character);
+	}
+	return word;
+}
+
+string GenerateKey() {
+
+
+	string key = "";
+	for (int i = 1; i <= 4; i++) {
+		key += GenerateRandomWord(CharType::capitalLetter, 4);
+		if (i < 4)
+			key += "-";
+
+	}
+	return key;
+}
+
+void GenerateHowManyKeys(int number) {
+
+	for (int i = 1; i <= number; i++) {
+		cout << "key [" << i << "] : ";
+		cout << GenerateKey() << endl;
+	}
+}
+
+
+
+
+
+int CheckNumberFreq(int arr[], int length, int number) {
+	int counter = 0;
+
+
+	for (int i = 0; i < length; i++) {
+		if (arr[i] == number)
+			counter++;
+	}
+	return counter;
+
+}
+
+void ReadArray(int arr[], int& length) {
+
+	length = ReadPositiveNumber("enter the array size");
+
+
+	for (int i = 0; i < length; i++) {
+		cout << "element [" << i + 1 << "] : ";
+		cin >> arr[i];
+	}
+
+
+	cout << endl;
+
+
+
+}
+
+void PrintArray(string arr[], int length) {
+	cout << "[ ";
+	for (int i = 0; i < length; i++) {
+		cout << arr[i] << " \n";
+	}
+	cout << "]\n";
+}
+
+void FillArrayRandomly(int arr[], int length) {
+
+
+
+	for (int i = 0; i < length; i++) {
+		arr[i] = GenerateRandomNumber(1, 100);
+	}
+
+}
+
+int GetMaxInArray(int arr[], int length) {
+	int max = arr[0];
+	for (int i = 1; i < length; i++) {
+		if (arr[i] > max)
+			max = arr[i];
+	}
+	return max;
+}
+
+int GetMinInArray(int arr[100], int length) {
+	int min = arr[0];
+
+	for (int i = 1; i < length; i++) {
+		if (arr[i] < min)
+			min = arr[i];
+	}
+	return min;
+}
+
+int SumElementsOfArray(int arr[100], int length) {
+	int sum = 0;
+	for (int i = 0; i < length; i++) {
+		sum += arr[i];
+	}
+	return sum;
+}
+
+float GetAverageOfArray(int arr[100], int length) {
+
+	return (float)SumElementsOfArray(arr, length) / length;
+}
+
+void CopyArray(int arr[100], int length, int arr2[100]) {
+
+	for (int i = 0; i < length; i++) {
+		arr2[i] = arr[i];
+	}
+
+}
+
+bool IsPrime(int number) {
+	int m = round(number / 2);
+
+	if (number < 2)
+		return false;
+
+	for (int i = 2; i <= m; i++) {
+		if (number % i == 0)
+			return false;
+	}
+	return true;
+}
+
+void CopyArrayOnlyPrime(int arr[100], int length, int arr2[100], int& length2)
+{
+	length2 = 0;
+	for (int i = 0; i < length; i++) {
+		if (IsPrime(arr[i]))
+		{
+			arr2[length2] = arr[i];
+			length2++;
+		}
+	}
+
+}
+
+void CopySumOf2ArrayIntoArray(int arr1[100], int arr2[100], int length, int arr3[100]) {
+	for (int i = 0; i < length; i++) {
+		arr3[i] = arr1[i] + arr2[i];
+	}
+}
+
+
+void FillArrayOrdered(int arr[100], int length) {
+
+	for (int i = 0; i < length; i++) {
+		arr[i] = i + 1;
+	}
+}
+void swap(int& a, int& b) {
+	int temp = a;
+	a = b;
+	b = temp;
+}
+
+void ShuffleArray(int arr[100], int length) {
+	int temp;
+
+	for (int i = 0; i < length; i++) {
+		swap(arr[GenerateRandomNumber(0, length - 1)], arr[GenerateRandomNumber(0, length - 1)]);
+	}
+
+}
+
+void CopyArrayReversed(int arr[100], int length, int arr2[100])
+{
+	int Reversedcounter = length - 1;
+
+	for (int i = 0; i < length; i++) {
+		arr2[Reversedcounter] = arr[i];
+		Reversedcounter--;
+	}
+}
+
+void FillArrayWithKeys(string arr[100], int length) {
+
+	for (int i = 0; i < length; i++) {
+		arr[i] = GenerateKey();
+	}
+}
+
+
+
+
+void main()
+{
+	srand((unsigned)time(NULL));
+
+	string arr[100];
+	int length;
+
+
+	length = ReadPositiveNumber("enter the desired array size ");
+
+	FillArrayWithKeys(arr, length);
+
+
+	cout << endl;
+
+	PrintArray(arr, length);
+
+
+
+
+
+
+
+
+
+}
+

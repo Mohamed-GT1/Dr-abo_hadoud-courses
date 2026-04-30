@@ -1,0 +1,255 @@
+#include<iostream>
+#include<string>
+using namespace std;
+
+
+
+
+int ReadPositiveNumber(string message) {
+
+	int number;
+
+	do {
+		cout << message << endl;
+		cin >> number;
+
+	} while (number < 0);
+
+	return number;
+}
+
+
+string ReadString(string message) {
+	string text;
+	cout << message;
+	getline(cin,text);
+	cout << endl;
+	return text;
+}
+
+
+
+
+void PrintAllLettersFromAAAToZZZ() {
+	string w = "";
+	for (int j = 65; j <= 90; j++) {
+		for (int k = 65; k <= 90; k++) {
+			for (int n = 65; n <= 90; n++) {
+				w = w + char(j);
+				w = w + char(k);
+				w = w + char(n);
+				cout << w;       // or we could just code this -> cout << char(j) << char(k) << char(n);
+				cout << endl;
+
+				w = "";
+			}
+
+		}
+
+	}
+
+
+}
+
+string GuessPassword(string password) {
+	int counter = 0;
+	string w = "";
+	for (int j = 65; j <= 90; j++) {
+		for (int k = 65; k <= 90; k++) {
+			for (int n = 65; n <= 90; n++) {
+				counter++;
+				w = w + char(j);
+				w = w + char(k);
+				w = w + char(n);
+
+				cout << "trial no. " << counter << " : " << w;
+				if (w == password) {
+					return "\npassword is " + w + " found after " + to_string(counter) + " tries";
+				}
+				cout << endl;
+
+				w = "";
+			}
+
+		}
+
+	}
+	return "not found :(";
+
+
+
+}
+
+string EncryptName(string name, short encryptionKey) {
+	
+	int assciOfChar = 0;
+	string encryptedName="";
+
+	for (int i = 0; i < name.length(); i++) {
+
+		assciOfChar = (int)name[i];
+		assciOfChar += encryptionKey;
+		encryptedName = encryptedName + char(assciOfChar);
+	}
+
+	return encryptedName;
+}
+
+string DecryptName(string encryptedName,short encryptionKey) {
+	int assciOfChar;
+	string decryptedName = "";
+
+	for (int i = 0; i < encryptedName.length(); i++) {
+		assciOfChar = (int)encryptedName[i];
+		assciOfChar -= encryptionKey;
+		decryptedName = decryptedName + char(assciOfChar);
+	}
+	return decryptedName;
+}
+
+
+void main()
+{
+	string name =ReadString("enter your name to encrypt: ");
+	short encryptionKey = 5;
+	string encryptedName = EncryptName(name,encryptionKey);
+	string decryptedName = DecryptName(encryptedName,encryptionKey);
+	
+	cout << "the name after encryption\n";
+	cout << encryptedName;
+	cout << "\nthe name after decryption\n";
+	cout << decryptedName;
+	
+
+
+}
+
+
+
+
+
+
+----------------------------------------------------------
+
+#include<iostream>
+#include<string>
+using namespace std;
+
+
+
+
+int ReadPositiveNumber(string message) {
+
+	int number;
+
+	do {
+		cout << message << endl;
+		cin >> number;
+
+	} while (number < 0);
+
+	return number;
+}
+string ReadString(string message) {
+	string text;
+	cout << message;
+	cin >> text;
+	return text;
+}
+
+
+
+
+void PrintAllLettersFromAAAToZZZ() {
+	string w = "";
+	for (int j = 65; j <= 90; j++) {
+		for (int k = 65; k <= 90; k++) {
+			for (int n = 65; n <= 90; n++) {
+				w = w + char(j);
+				w = w + char(k);
+				w = w + char(n);
+				cout << w;       // or we could just code this -> cout << char(j) << char(k) << char(n);
+				cout << endl;
+
+				w = "";
+			}
+
+		}
+
+	}
+
+
+}
+
+string GuessPassword(string password) {
+	int counter = 0;
+	string w = "";
+	for (int j = 65; j <= 90; j++) {
+		for (int k = 65; k <= 90; k++) {
+			for (int n = 65; n <= 90; n++) {
+				counter++;
+				w = w + char(j);
+				w = w + char(k);
+				w = w + char(n);
+
+				cout << "trial no. " << counter << " : " << w;
+				if (w == password) {
+					return "\npassword is " + w + " found after " + to_string(counter) + " tries";
+				}
+				cout << endl;
+
+				w = "";
+			}
+
+		}
+
+	}
+	return "not found :(";
+
+
+
+}
+
+string EncryptName(string name) {
+	
+	int assciOfChar = 0;
+	string encryptedName="";
+
+	for (int i = 0; i < name.length(); i++) {
+
+		assciOfChar = (int)name[i];
+		assciOfChar += 10;
+		encryptedName = encryptedName + char(assciOfChar);
+	}
+
+	return encryptedName;
+}
+
+string DecryptName(string encryptedName) {
+	int assciOfChar;
+	string decryptedName = "";
+
+	for (int i = 0; i < encryptedName.length(); i++) {
+		assciOfChar = (int)encryptedName[i];
+		assciOfChar -= 10;
+		decryptedName = decryptedName + char(assciOfChar);
+	}
+	return decryptedName;
+}
+
+
+void main()
+{
+	string name =ReadString("enter your name to encrypt: ");
+	string encryptedName = EncryptName(name);
+	string decryptedName = DecryptName(encryptedName);
+	
+	cout << "the name after encryption\n";
+	cout << encryptedName;
+	cout << "\nthe name after decryption\n";
+	cout << decryptedName;
+	
+
+
+}
+

@@ -1,0 +1,154 @@
+#include<iostream>
+using namespace std;
+
+ 
+bool CheckIfPerfectNumber(int number) {
+	int sum = 0;
+	int m = number / 2;
+
+	for (int i = 1; i <= m; i++) {
+		if (number % i == 0)
+			sum += i;
+
+	}
+
+	return (sum == number);
+	
+}
+
+void PrintResultOfPerfectNumber(bool isPerfectNumber) {
+	if (isPerfectNumber)
+		cout << "is perfect number";
+	else
+		cout << "is not perfect number";
+}
+int ReadPositiveNumber(string message) {
+
+	int number;
+
+	do {
+		cout << message<<endl;
+		cin>>number;
+
+	} while (number < 0);
+		
+	return number;
+}
+
+void PrintPerfectNumberTillN(int n) {
+	for (int i = 1; i <= n; i++) {
+		if (CheckIfPerfectNumber(i))
+			cout << i << endl;
+	}
+}
+
+int ReverseNumber(int number) {
+	
+	int remainder = 0, numberReversed = 0;
+
+	while (number > 0) {
+		remainder = number % 10;
+		number = number / 10;
+		numberReversed = numberReversed * 10 + remainder;
+
+	}
+	return numberReversed;
+
+}
+	
+	
+
+
+void main()
+{
+	
+
+
+	int n = ReadPositiveNumber("enter number to reverse");
+	
+	cout << ReverseNumber(n);
+	
+	
+}
+	
+
+
+
+
+
+
+------------------------------------
+#include<iostream>
+using namespace std;
+
+ 
+bool CheckIfPerfectNumber(int number) {
+	int sum = 0;
+	int m = number / 2;
+
+	for (int i = 1; i <= m; i++) {
+		if (number % i == 0)
+			sum += i;
+
+	}
+
+	return (sum == number);
+	
+}
+
+void PrintResultOfPerfectNumber(bool isPerfectNumber) {
+	if (isPerfectNumber)
+		cout << "is perfect number";
+	else
+		cout << "is not perfect number";
+}
+int ReadPositiveNumber(string message) {
+
+	int number;
+
+	do {
+		cout << message<<endl;
+		cin>>number;
+
+	} while (number < 0);
+		
+	return number;
+}
+
+void PrintPerfectNumberTillN(int n) {
+	for (int i = 1; i <= n; i++) {
+		if (CheckIfPerfectNumber(i))
+			cout << i << endl;
+	}
+}
+
+double ReverseNumber(int number) {
+	
+	double remainder = 0;
+	double reversed = 0;
+	double numberFloated = 0;
+
+	while (number > 0) {
+		numberFloated = (double)number / 10;
+		number /= 10;
+		remainder = (numberFloated - number);
+		reversed = reversed + remainder;
+		reversed *= 10;
+		
+	}
+	return reversed;
+}
+
+
+void main()
+{
+	
+
+
+	int n = ReadPositiveNumber("enter number to reverse");
+	
+	cout << ReverseNumber(n);
+	
+	
+}
+	

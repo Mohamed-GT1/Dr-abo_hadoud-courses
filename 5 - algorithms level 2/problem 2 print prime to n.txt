@@ -1,0 +1,48 @@
+#include<iostream>
+using namespace std;
+
+ 
+
+bool CheckIfPrime(int number) {
+	int m = number / 2;
+
+	if (number < 2)
+		return false;
+
+	for (int i = 2; i <= m; i++) {
+		
+		
+		if (number % i == 0)
+			return false;
+	}
+
+	return true;
+
+}
+
+void PrintPrimeNumberTillN(int number) {
+	for (int i = 2; i <= number; i++) {
+		if (CheckIfPrime(i))
+			cout << i << " ";
+	}
+}
+
+int ReadPositiveNumber() {
+	int number;
+
+	do {
+		cout << "enter a positive number ";
+		cin>>number;
+
+	} while (number < 0);
+		
+	return number;
+}
+
+
+void main()
+{
+	PrintPrimeNumberTillN(ReadPositiveNumber());
+	
+}
+	

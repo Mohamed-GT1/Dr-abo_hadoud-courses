@@ -1,0 +1,181 @@
+#include<iostream>
+#include<string>
+#include<cstdlib>
+using namespace std;
+
+enum CharType {
+	capitalLetter, smallLetter, SpecialCharacter, Digit
+};
+
+
+
+
+int ReadPositiveNumber(string message) {
+
+	int number;
+
+	do {
+		cout << message << endl;
+		cin >> number;
+
+	} while (number < 0);
+
+	return number;
+}
+
+
+string ReadString(string message) {
+	string text;
+	cout << message;
+	getline(cin, text);
+	cout << endl;
+	return text;
+}
+
+
+int GenerateRandomNumber(int from, int to) {
+
+
+	return rand() % (to - from + 1) + from;
+}
+
+char GenerateRandomChar(CharType rc) {
+
+
+	if (rc == CharType::capitalLetter) {
+		return char(GenerateRandomNumber(65, 90));
+	}
+	else if (rc == CharType::smallLetter) {
+		return char(GenerateRandomNumber(97, 122));
+	}
+	else if (rc == CharType::SpecialCharacter)
+		return char(GenerateRandomNumber(33, 47));
+	else if (rc == CharType::Digit) {
+		return char(GenerateRandomNumber(48, 57));
+	}
+}
+
+string GenerateRandomWord(CharType character, int length) {
+	string word = "";
+	for (int i = 1; i <= length; i++) {
+		word += GenerateRandomChar(character);
+	}
+	return word;
+}
+
+string GenerateKey() {
+
+
+	string key = "";
+	for (int i = 1; i <= 4; i++) {
+		key += GenerateRandomWord(CharType::capitalLetter, 4);
+		if (i < 4)
+			key += "-";
+
+	}
+	return key;
+}
+
+void GenerateHowManyKeys(int number) {
+
+	for (int i = 1; i <= number; i++) {
+		cout << "key [" << i << "] : ";
+		cout << GenerateKey() << endl;
+	}
+}
+
+
+
+
+
+
+
+void PrintArray(int arr[], int length) {
+	cout << "[ ";
+	for (int i = 0; i < length; i++) {
+		cout << arr[i] << " ";
+	}
+	cout << "]\n";
+}
+
+void PrintArrayElements(string arr[], int length) {
+	
+	for (int i = 0; i < length; i++) {
+		cout << "element [" << i+1 << "] : ";
+		cout << arr[i] << "\n";
+	}
+	
+}
+
+void FillArrayRandomly(int arr[], int length) {
+
+
+
+	for (int i = 0; i < length; i++) {
+		arr[i] = GenerateRandomNumber(1, 100);
+	}
+
+}
+
+
+
+void FillArrayWithKeys(string arr[100], int length) {
+
+	for (int i = 0; i < length; i++) {
+		arr[i] = GenerateKey();
+	}
+}
+
+int GetNumberIndexInArray(int arr[100], int length, int number) {
+
+	for (int i = 0; i < length; i++) {
+		if (arr[i] == number)
+			return i;
+	}
+	return -1;
+}
+
+bool DoesNumberExistInArray(int arr[100], int length, int number) {
+	 
+		if (GetNumberIndexInArray(arr,length,number) != -1)
+			return 1;
+		else
+			return 0;
+
+}
+
+
+
+
+void main()
+{
+	srand((unsigned)time(NULL));
+
+	int arr[100];
+	int length;
+
+
+	length = ReadPositiveNumber("enter the desired array size ");
+
+	FillArrayRandomly(arr, length);
+
+	PrintArray(arr, length);
+
+	int number = ReadPositiveNumber("enter the number you want to search for ");
+
+	int index = GetNumberIndexInArray(arr, length, number);
+
+	if ( DoesNumberExistInArray(arr,length,number) ){
+		cout << "\nthe number you are looking for : " << number;
+		cout << "\nyes the number is found ;)";
+	}
+	else {
+		
+		cout << "\nthe number you are looking for : " << number;
+		cout << "\nnumber not found :(";
+
+	}
+
+
+}
+

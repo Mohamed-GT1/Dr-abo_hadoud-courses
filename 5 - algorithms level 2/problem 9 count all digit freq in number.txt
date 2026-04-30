@@ -1,0 +1,149 @@
+#include<iostream>
+#include<string>
+using namespace std;
+
+ 
+
+
+int ReadPositiveNumber(string message) {
+
+	int number;
+
+	do {
+		cout << message<<endl;
+		cin>>number;
+
+	} while (number < 0);
+		
+	return number;
+}
+
+
+
+int CountDigitFrequency(int number,int digit) {
+	
+	
+	int counter=0;
+	int remainder = 0;
+	
+
+	
+	while (number > 0) {
+		remainder = number % 10;
+		if (remainder == digit)
+			counter++;
+		number = number / 10;
+	}
+	
+	return counter;
+
+}
+
+void PrintAllDigitFreq(int number) {
+	int count = 0;
+	for (int i = 0; i <= 9; i++) {
+		count =CountDigitFrequency(number, i);
+
+		if (count != 0)
+			cout << "the frequency of number " << i << " is " << count << endl;
+	}
+}
+	
+	
+
+
+void main()
+{
+	
+
+
+	
+	int number = ReadPositiveNumber("enter number");
+	
+	PrintAllDigitFreq(number);
+	
+	
+
+	
+	
+}
+	
+
+
+
+
+
+
+-----------------------------------------------------------------
+
+kinda failed attempt , got the big idea but could do a good check which resulted in a not very formatted answer 
+
+
+#include<iostream>
+#include<string>
+using namespace std;
+
+ 
+
+
+int ReadPositiveNumber(string message) {
+
+	int number;
+
+	do {
+		cout << message<<endl;
+		cin>>number;
+
+	} while (number < 0);
+		
+	return number;
+}
+
+
+
+int CountDigitFrequency(int number,int digit) {
+	
+	
+	int counter=0;
+	int remainder = 0;
+	
+
+	
+	while (number > 0) {
+		remainder = number % 10;
+		if (remainder == digit)
+			counter++;
+		number = number / 10;
+	}
+	
+	return counter;
+
+}
+	
+	
+
+
+void main()
+{
+	
+
+
+	
+	int n = ReadPositiveNumber("enter number");
+	int remainder = 0;
+		int numberUnchanged = n;
+		int count=0;
+	
+		while (n > 0) {
+		remainder = n % 10;
+		count = CountDigitFrequency(numberUnchanged, remainder);
+		cout << "the number " << remainder << " is repeated " << count << " times\n";
+		n = n / 10;
+
+	}
+	
+
+	
+	
+}
+	

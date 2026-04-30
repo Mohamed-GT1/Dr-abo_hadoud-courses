@@ -1,0 +1,197 @@
+#include<iostream>
+#include<string>
+#include<cstdlib>
+using namespace std;
+
+
+enum randchar{
+	smallLetter,capitalLetter,specialCharacter,digit
+};
+
+int ReadPositiveNumber(string message) {
+
+	int number;
+
+	do {
+		cout << message << endl;
+		cin >> number;
+
+	} while (number < 0);
+
+	return number;
+}
+
+
+string ReadString(string message) {
+	string text;
+	cout << message;
+	getline(cin,text);
+	cout << endl;
+	return text;
+}
+
+int GenerateRandomNumber(int from, int to) {
+
+
+	return rand() % (to - from + 1) + from;
+}
+
+char GenerateRandChar(randchar rc) {
+
+
+	if (rc == randchar::capitalLetter) {
+		return char(GenerateRandomNumber(65, 90));
+	}
+	else if (rc == randchar::smallLetter) {
+		return char(GenerateRandomNumber(97, 122));
+	}else if (rc ==randchar::specialCharacter)
+		return char(GenerateRandomNumber(33, 47));
+	else if (rc == randchar::digit) {
+		return char(GenerateRandomNumber(48, 57));
+	}
+}
+
+string GenerateRandomWord(randchar character, int length) {
+	string word="";
+	for (int i = 1; i <= length; i++) {
+		word += GenerateRandChar(character);
+	}
+	return word;
+}
+
+string GenerateKey() {
+
+	
+	string key = "";
+	for (int i = 1; i <= 4; i++) {
+		key += GenerateRandomWord(randchar::capitalLetter,4);
+		if(i<4)
+		key += "-";
+		
+	}
+	return key;
+}
+
+void GenerateHowManyKeys(int number) {
+
+	for (int i = 1; i <= number; i++) {
+		cout << "key [" << i << "] : ";
+		cout << GenerateKey() << endl;
+	}
+}
+
+
+
+
+
+
+
+
+
+void main()
+{
+	srand((unsigned)time(NULL));
+	
+	GenerateHowManyKeys(ReadPositiveNumber("how many keys to generate ?"));
+	;
+}
+
+
+
+
+
+
+----------------------------------------
+#include<iostream>
+#include<string>
+#include<cstdlib>
+using namespace std;
+
+
+enum randchar{
+	smallLetter,capitalLetter,specialCharacter,digit
+};
+
+int ReadPositiveNumber(string message) {
+
+	int number;
+
+	do {
+		cout << message << endl;
+		cin >> number;
+
+	} while (number < 0);
+
+	return number;
+}
+
+
+string ReadString(string message) {
+	string text;
+	cout << message;
+	getline(cin,text);
+	cout << endl;
+	return text;
+}
+
+int GenerateRandomNumber(int from, int to) {
+
+
+	return rand() % (to - from + 1) + from;
+}
+
+char GenerateRandChar(randchar rc) {
+
+
+	if (rc == randchar::capitalLetter) {
+		return char(GenerateRandomNumber(65, 90));
+	}
+	else if (rc == randchar::smallLetter) {
+		return char(GenerateRandomNumber(97, 122));
+	}else if (rc ==randchar::specialCharacter)
+		return char(GenerateRandomNumber(33, 47));
+	else if (rc == randchar::digit) {
+		return char(GenerateRandomNumber(48, 57));
+	}
+}
+
+string GenerateKey() {
+
+	string word = "";
+	string key = "";
+	for (int i = 1; i <= 4; i++) {
+		for (int i = 1; i <= 4; i++) {
+			word += GenerateRandChar(randchar::capitalLetter);
+		}
+		key += word;
+		if(i<4)
+		key += "-";
+		word = "";
+	}
+	return key;
+}
+
+void GenerateHowManyKeys(int number) {
+
+	for (int i = 1; i <= number; i++) {
+		cout << GenerateKey() << endl;
+	}
+}
+
+
+
+
+
+
+
+
+
+void main()
+{
+	srand((unsigned)time(NULL));
+	
+	GenerateHowManyKeys(ReadPositiveNumber("how many keys to generate ?"));
+
+	
+}
+

@@ -1,0 +1,81 @@
+#include<iostream>
+#include<string>
+#include<cstdlib>
+using namespace std;
+
+
+enum randchar{
+	smallLetter,capitalLetter,specialCharacter,digit
+};
+
+int ReadPositiveNumber(string message) {
+
+	int number;
+
+	do {
+		cout << message << endl;
+		cin >> number;
+
+	} while (number < 0);
+
+	return number;
+}
+
+
+string ReadString(string message) {
+	string text;
+	cout << message;
+	getline(cin,text);
+	cout << endl;
+	return text;
+}
+
+int GenerateRandomNumber(int from, int to) {
+
+
+	return rand() % (to - from + 1) + from;
+}
+
+
+char GenerateRandChar(randchar rc) {
+
+
+	if (rc == randchar::capitalLetter) {
+		return char(GenerateRandomNumber(65, 90));
+	}
+	else if (rc == randchar::smallLetter) {
+		return char(GenerateRandomNumber(97, 122));
+	}else if (rc ==randchar::specialCharacter)
+		return char(GenerateRandomNumber(33, 47));
+	else if (rc == randchar::digit) {
+		return char(GenerateRandomNumber(48, 57));
+	}
+}
+
+
+
+
+
+
+
+
+
+void main()
+{
+	srand((unsigned)time(NULL));
+	
+	
+	cout << "random captial letter \n";
+	cout << GenerateRandChar(randchar::capitalLetter);
+
+	cout << "\nrandom small letter \n";
+	cout << GenerateRandChar(randchar::smallLetter);
+
+	cout << "\nrandom special character \n";
+	cout << GenerateRandChar(randchar::specialCharacter);
+
+	cout << "\nrandom digit \n";
+	cout << GenerateRandChar(randchar::digit);
+	
+}
+

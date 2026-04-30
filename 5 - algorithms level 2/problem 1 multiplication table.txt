@@ -1,0 +1,116 @@
+#include<iostream>
+using namespace std;
+
+
+
+void PrintRow() {
+	cout << "\t";
+	for (int i = 1; i <= 10; i++) {
+		cout << i << "\t";
+	}
+	cout << endl;
+	cout << "----------------------------------------------------------------------------------------------\n";
+
+}
+
+
+
+
+
+void MultiplicationTable() 
+{
+	
+	PrintRow();
+	for (int i = 1; i <= 10; i++) {
+
+		cout << i << "\t \b\b\b\b|\t";
+		for(int j = 1; j <= 10; j++)
+		{
+
+			cout <<j * i << "\t";
+
+
+		}
+
+
+		cout << endl;
+	}
+}
+
+
+
+void main()
+{
+
+	MultiplicationTable();
+}
+	
+
+
+
+
+
+
+
+-------------------------------------------------
+first attempt 
+
+
+#include<iostream>
+using namespace std;
+
+
+
+void PrintRow() {
+	for (int i = 1; i <= 12; i++) {
+		cout << i << "\t";
+	}
+	cout << endl;
+	cout << "----------------------------------------------------------------------------------------------\n";
+
+}
+
+void PrintColumn() {
+	for (int i = 1; i <= 12; i++) {
+		cout << i << "\t \b\b\b\b|" << endl;
+	}
+
+}
+
+void MultiplicationOfNumber(int number)
+{
+	
+	for (int i = 1; i <= 12; i++)
+	{
+		
+		cout << number * i << "\t" ;
+
+
+	}
+	
+
+}
+
+void MultiplicationTable() 
+{
+	//PrintColumn();
+	PrintRow();
+	
+	
+
+	for (int i = 1; i <= 12; i++) {
+		MultiplicationOfNumber(i);
+		cout << endl;
+	}
+}
+
+
+
+void main() 
+{
+	//cout << "hello world\n";
+	MultiplicationTable();
+	//MultiplicationOfNumber(1);
+
+	//PrintColumn();
+}

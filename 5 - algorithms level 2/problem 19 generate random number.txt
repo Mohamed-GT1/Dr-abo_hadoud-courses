@@ -1,0 +1,61 @@
+#include<iostream>
+#include<string>
+#include<cstdlib>
+using namespace std;
+
+
+
+
+int ReadPositiveNumber(string message) {
+
+	int number;
+
+	do {
+		cout << message << endl;
+		cin >> number;
+
+	} while (number < 0);
+
+	return number;
+}
+
+
+string ReadString(string message) {
+	string text;
+	cout << message;
+	getline(cin,text);
+	cout << endl;
+	return text;
+}
+
+int GenerateRandomNumber(int from, int to) {
+
+
+	return rand() % (to - from + 1) + from;
+}
+
+
+
+
+
+
+
+
+
+
+
+void main()
+{
+	srand((unsigned)time(NULL));  // have to be called once in the main function only 
+	
+	
+	
+		cout << "\nrandom number between 1 and 10\n";
+		cout << GenerateRandomNumber(1, 10);
+		cout << "\nrandom number between 20 and 40\n";
+		cout << GenerateRandomNumber(20, 40);
+		cout << "\nrandom number between 2 and 8\n";
+		cout << GenerateRandomNumber(2, 8);
+	
+}
+
