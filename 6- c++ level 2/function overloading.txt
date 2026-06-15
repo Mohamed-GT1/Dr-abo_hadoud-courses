@@ -5,7 +5,8 @@ using namespace std;
 
 
 int Sum(int num1 , int num2) {  //overloading look for : 1-number of parameters and 2- the type of the parameters
-								//one of them or both must be different and the name of the function stays the same
+								//one of them or both must be different and 
+							//the name of the function stays the same
 	return num1 + num2;			//the return and the body can be different or same
 }
 

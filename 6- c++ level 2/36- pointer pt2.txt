@@ -19,7 +19,7 @@ int main()
 	cout << "address of a : " << &a << endl;
 
 	cout << "value stored in ptr : " << ptr<<endl;
-	cout << "dereferencing the ptr : " << *ptr << endl;
+	cout << "dereferencing the ptr : " << *ptr << endl; //the value in the address stored in the pointer 
 
 	*ptr = 12;
 

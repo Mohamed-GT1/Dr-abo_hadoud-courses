@@ -14,7 +14,7 @@ int main()
 {
 	int a = 10;
 	int& x = a; //here we say address x equals the address of a , when we see & in declaration , its saying address
-
+		    //x is just as alias(o another name) for a , both x and a are different names for the same memory address 
 	cout << &a << endl;
 	cout << &x << endl;
 	

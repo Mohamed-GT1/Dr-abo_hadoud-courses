@@ -17,7 +17,7 @@ int main()
 	cout << "address of arr[o] :" << &arr[0]<<endl << endl;
 
 	cout << "address of 2nd element arr[1]               : " << &arr[1] << endl;
-	cout << "address of 2nd element arr[1] using pointer : " << ptr + 1 << endl << endl;
+	cout << "address of 2nd element arr[1] using pointer : " << ptr + 1 << endl << endl; //or ptr[1]
 
 	cout << "address of 3rd element arr[2]               : " << &arr[2] << endl;
 	cout << "address of 3rd element arr[2] using pointer : " << ptr + 2 << endl << endl;
