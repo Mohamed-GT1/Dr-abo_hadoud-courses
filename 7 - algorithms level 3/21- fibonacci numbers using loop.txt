@@ -1,0 +1,368 @@
+#pragma warning (disable : 4996)
+
+#include<iostream>
+#include"MyLib.h"
+#include<iomanip>
+#include<array>
+#include<string>
+
+using namespace std;
+
+void FillMatrixRandomly(int arr[3][3], int rows, int cols)
+{
+
+	for (int i = 0; i < rows; i++) {
+		for (int j = 0; j < cols; j++) {
+			arr[i][j] = MyLib::GenerateRandomNumber(1, 10);
+		}
+
+	}
+
+
+
+}
+
+void PrintMatrix(int arr[3][3], int rows, int cols) {
+
+	for (int i = 0; i < rows; i++) {
+		for (int j = 0; j < cols; j++) {
+			//cout << left << setw(3) << arr[i][j] << " ";
+
+			printf("%0*d  ", 2, arr[i][j]);
+		}
+		cout << endl;
+
+	}
+	cout << endl;
+
+}
+
+int RowSumInMatrix(int arr[3][3], int rowNumber, int col) {
+	int sum = 0;
+	for (int j = 0; j < col; j++) {
+
+		sum += arr[rowNumber][j];
+
+	}
+	return sum;
+
+
+}
+
+void PrintRowSumInMatrix(int arr[3][3], int row, int col) {
+
+	for (int i = 0; i < row; i++) {
+
+
+		cout << "the sum of row " << i + 1 << " is ";
+		cout << RowSumInMatrix(arr, i, col) << endl;
+
+
+	}
+
+}
+
+void SumRowsInMatrixIntoArray(int arr[3][3], int row, int col, int arrsum[3]) {
+
+	for (int i = 0; i < row; i++) {
+
+		arrsum[i] = RowSumInMatrix(arr, i, 3);
+
+	}
+
+
+}
+
+void PrintRowSumInMatrixUsingArray(int arrsum[3], int row) {
+
+	
+
+	for (int i = 0; i < row; i++) {
+
+
+		cout << "the sum of row " << i + 1 << " is ";
+		cout << arrsum[i] << endl;
+
+	}
+
+}
+
+int ColSumInMatrix(int arr[3][3], int row, int colNumber) {
+	int sum = 0;
+
+	for (int i = 0; i < row; i++) {
+
+		sum += arr[i][colNumber];
+	}
+
+	return sum;
+
+}
+
+void PrintColSumInMatrix(int arr[3][3], int row,int col) {
+
+	cout << "the following are the sum of each column in array \n";
+	for (int j = 0; j < col; j++) {
+		cout << "col no. " << j + 1 << " : "<<ColSumInMatrix(arr, row, j) << endl;
+	}
+}
+
+void SumColInMatrixIntoArray(int arr[3][3], int row, int col, int arrsum[3]) {
+
+	for (int j = 0; j < col; j++) {
+
+		arrsum[j] = ColSumInMatrix(arr,row,j);
+	}
+
+
+}
+
+void PrintColSumArrayOfMatrix(int arrsum[3], int col) {
+	cout << "the sum of columns in the matrix stored in array is : \n";
+
+	for (int j = 0; j < col; j++) {
+		cout << "the sum of col" << j + 1 << "is ";
+		cout << arrsum[j] << " \n";
+	}
+}
+
+void FillMatrixWithOrderedNumbers(int arr[3][3], int row, int col) {
+	int count = 1;
+	for (int i = 0; i < row; i++) {
+		for (int j = 0; j < col; j++) {
+
+			arr[i][j] = count;
+			count++;
+			
+
+		}
+	}
+
+}
+
+void TransposeMatrix(int arr[3][3], int row, int col, int transArr[3][3]) {
+
+	for (int i = 0; i < row; i++) {
+		for (int j = 0; j < col; j++) {
+
+			transArr[j][i] = arr[i][j];
+
+		}
+	}
+
+}
+
+void MultiplyMatrices(int arr[3][3], int arr2[3][3], int arrResult[3][3], int row, int col)
+{
+	for (int i = 0; i < row; i++) {
+		for (int j = 0; j < col; j++) {
+
+			arrResult[i][j] = arr[i][j] * arr2[i][j];
+
+		}
+	}
+}
+
+void PrintMiddleRowMatrix(int arr[3][3], int row, int col) {
+
+	int middleRow = row / 2;
+
+	for (int j = 0; j < col; j++) {
+		printf("%02d ",arr[middleRow][j]);
+	}
+}
+
+void PrintMiddleColMatrix(int arr[3][3], int row, int col) {
+	int middleCol = col / 2;
+
+	for (int i = 0; i < row; i++) {
+		printf("%02d ", arr[i][middleCol]);
+	}
+}
+
+int SumMatrix(int arr[3][3], int row, int col) {
+	int sum = 0;
+
+	for (int i = 0; i < row; i++) {
+		for (int j = 0; j < col; j++) {
+			sum += arr[i][j];
+		}
+	}
+
+	return sum;
+}
+
+bool AreMatricesSumEqual(int arr1[3][3], int arr2[3][3], int row, int col) {
+
+	int sum1 = SumMatrix(arr1, 3, 3);
+	int sum2 = SumMatrix(arr2, 3, 3);
+
+	return (sum1 == sum2);
+	
+	
+
+}
+
+bool AreMatricesTypical(int arr1[3][3], int arr2[3][3], int row, int col) {
+
+	for (int i = 0; i < row; i++) {
+		for (int j = 0; j < col; j++) {
+			if (arr1[i][j] != arr2[i][j])
+				return false;
+		}
+	}
+
+	return true;
+}
+
+bool IsMatrixIdentity(int arr[3][3], int row, int col) {
+
+	for (int i = 0; i < row; i++) {
+		for (int j = 0; j < col; j++) {
+			 
+			if (i == j && arr[i][j] != 1)
+				return false;
+			
+			if (i != j && arr[i][j] != 0)
+				return false;
+		}
+	}
+
+	return true;
+
+}
+
+bool IsMatrixScalar(int arr[3][3], int row, int col) {
+	int scalarNum = arr[0][0];
+
+	for (int i = 0; i < row; i++) {
+		for (int j = 0; j < col; j++) {
+			if (i == j && arr[i][j] != scalarNum)
+				return false;
+
+			if (i != j && arr[i][j] != 0)
+				return false;
+		}
+	}
+	return true;
+
+}
+
+int CountNumberFrequencyInMatrix(int arr[3][3], int row, int col, int number) {
+	int counter = 0;
+
+	for (int i = 0; i < row; i++) {
+		for (int j = 0; j < col; j++) {
+			if (arr[i][j] == number)
+				counter++;
+
+		
+		
+		}
+	}
+	return counter;
+
+}
+
+bool IsMatrixSparse(int arr[3][3], int row, int col) {
+	int halfsize = ceil((row * col) / 2.0);
+
+	return (CountNumberFrequencyInMatrix(arr, 3, 3, 0) >= halfsize);
+}
+
+bool IsNumberInMatrixSlow(int arr[3][3], int row, int col, int num) {
+	return (CountNumberFrequencyInMatrix(arr, row, col, num) > 0);
+}
+
+bool IsNumberInMatrix(int arr[3][3], int row, int col, int num) {
+	for (int i = 0; i < row; i++) {
+		for (int j = 0; j < col; j++) {
+			if (arr[i][j] == num)
+				return true;
+
+
+
+		}
+	}
+	return false;
+
+}
+
+void PrintIntersectedNumbersInMatrices(int arr[3][3], int row, int col, int arr2[3][3]) {
+	cout << "the intersected numbers in the two matrics are :\n";
+
+	for (int i = 0; i < row; i++) {
+		for (int j = 0; j < col; j++) {
+
+			if (IsNumberInMatrix(arr2,row,col,arr[i][j]))
+				cout << arr[i][j] << " ";
+
+		}
+	}
+
+}
+
+int GetMaxInMatrix(int arr[3][3], int row, int col) {
+	int max = arr[0][0];
+
+	for (int i = 0; i < row; i++) {
+		for (int j = 0; j < col; j++) {
+			if (arr[i][j] > max)
+				max = arr[i][j];
+		}
+	}
+
+	return max;
+}
+int GetMinInMatrix(int arr[3][3], int row, int col) {
+	int min = arr[0][0];
+
+	for (int i = 0; i < row; i++) {
+		for (int j = 0; j < col; j++) {
+			if (arr[i][j] < min)
+				min = arr[i][j];
+		}
+	}
+
+	return min;
+}
+
+bool IsMatrixPalindrome(int arr[3][3], int row, int col) {
+	for (int i = 0; i < row; i++) {
+		for (int j = 0; j < col / 2 ; j++) {
+			if (arr[i][j] != arr[i][col - 1-j])
+				return false;
+		}
+	}
+	return true;
+
+}
+
+void PrintFibonacciUsingLoop(int number) {
+	int num = 1,prev = 0,temp;
+	cout << prev << " "<<num<<" ";
+
+	for (int i = 1; i <=number-2 ; i++) {
+		temp = num;
+		num = num + prev;
+		prev = temp;
+		cout << num<<" ";
+
+	}
+
+}
+
+
+int main()
+{
+	srand((unsigned)time(NULL));
+
+	PrintFibonacciUsingLoop(10);
+
+
+	return 0;
+
+
+
+}
+
