@@ -1,0 +1,407 @@
+#pragma warning (disable : 4996)
+
+#include<iostream>
+#include"MyLib.h"
+#include<iomanip>
+#include<array>
+#include<string>
+#include<vector>
+
+using namespace std;
+
+
+
+void PrintFirstLetterOfEachWord(string text) {
+	cout << "the first letter of each word : \n";
+	cout << text[0] << endl;
+
+	for (int i = 0; i < text.size(); i++) {
+		if (text[i] == ' ' && text[i + 1] != ' ') {
+
+			cout << text[i + 1] << endl;
+			
+		}
+	}
+
+}
+
+void UpperCaseFirstLetterInEachWord(string text) {
+	text[0] = toupper(text[0]);
+
+	for (int i = 0; i < text.size(); i++) {
+		if(text[i] == ' ' && text[i+1] != ' ')
+			text[i + 1] = toupper(text[i + 1]);
+			
+	}
+
+	cout << text;
+
+}
+
+string LowerCaseFirstLetterInEachWord(string text) {
+	text[0] = tolower(text[0]);
+
+	for (int i = 0; i < text.size(); i++) {
+
+		if (text[i] == ' ' && text[i + 1] != ' ') {
+			text[i + 1] = tolower(text[i + 1]);
+		}
+	}
+
+	return text;
+}
+
+string StringToUpperCase(string text) {
+
+
+	for (int i = 0; i < text.size(); i++) {
+
+		
+			text[i] = toupper(text[i]);
+	}
+
+	return text;
+}
+
+string StringToLowerCase(string text) {
+
+
+	for (int i = 0; i < text.size(); i++) {
+
+		
+			text[i] = tolower(text[i]);
+	}
+
+	return text;
+}
+
+char InvertCharacter(char c) {
+	
+	c = (isupper(c)) ? tolower(c) : toupper(c);
+
+	return c;
+
+}
+string InvertString(string text) {
+
+	for (int i = 0; i < text.size(); i++) {
+		text[i] = InvertCharacter(text[i]);
+	}
+
+	return text;
+
+}
+
+int CountLowerLetters(string text) {
+	int count = 0;
+	for (int i = 0; i < text.size(); i++) {
+		if (islower(text[i]))
+			count++;
+	}
+	return count;
+
+}
+int CountUpperLetters(string text) {
+	int count = 0;
+	for (int i = 0; i < text.size(); i++) {
+		if (isupper(text[i]))
+			count++;
+	}
+	return count;
+
+}
+
+int CountCharacterFrequency(const string& text,char character) {
+	int count = 0;
+	
+	for (int i = 0; i < text.size(); i++) {
+		if (text[i] == character)
+			count++;
+	}
+
+	return count;
+
+}
+char ReadChar(string message) {
+	cout << message<<"\n";
+	char c;
+	cin >> c;
+	return c;
+}
+
+int CountCharacterFrequencyIgnoreCase(const string& text, char c) {
+
+	int count = 0;
+
+	count += CountCharacterFrequency(text, toupper(c));
+	count += CountCharacterFrequency(text, tolower(c));
+
+	return count;
+
+}
+
+int CountCharacterFrequency2(string text, char c, bool caseSensitive = true) {
+	int count = 0;
+
+	for (int i = 0; i < text.size(); i++) {
+
+		if (caseSensitive) {
+			if (text[i] == c)
+				count++;
+		}
+		else {
+				if (tolower(text[i]) == tolower(c))
+					count++;
+
+		}
+		
+	}
+	return count;
+
+}
+
+bool IsVowelLetter(char c) {
+	c = tolower(c);
+	
+	return (c == 'a') || (c == 'e') || (c == 'i') || (c == 'o') || (c == 'u');
+	
+	/*char vowelCharacters[5] = { 'a','e','o','u','i' };
+
+	for (char v : vowelCharacters) {
+		if (tolower(c) == v)
+			return true;
+	}
+
+	return false;*/
+
+}
+
+int CountVowel(string text) {
+
+	int count = 0;
+	for (const char c : text) {
+		if (IsVowelLetter(c))
+			count++;
+
+	}
+
+	return count;
+
+}
+
+void PrintVowelsInString(string text) {
+
+	for (const char& c : text) {
+		if (IsVowelLetter(c))
+			cout << c << " ";
+	}
+
+}
+
+void PrintEachWordInString(const string& text) {
+
+	for (int i = 0; i < text.length(); i++) {
+		if (text[i] != ' ')
+			cout << text[i];
+		
+		if(text[i]==' '&&text[i+1]!=' ')
+			cout << endl;
+		
+
+	}
+
+}
+
+void PrintEachWordInString2(string text) {
+	int pos = 0;
+	string delim = " ";
+	string word;
+	while ((pos = text.find(delim)) != string::npos) {
+
+		word = text.substr(0, pos);
+
+		if (word != "")
+			cout << word << endl;
+
+		text = text.erase(0, pos + 1);
+
+
+	}
+
+	if (text != "")
+		cout << text;
+
+
+
+}
+
+int CountEachWordInString(string text) {
+
+	int pos = 0;
+	string delim = " ";
+	int count=0;
+	while ((pos = text.find(delim)) != string::npos) {
+
+
+		if (pos > 0)
+			count++;
+
+		text = text.erase(0, pos + 1);
+
+	}
+
+	if (text != "")
+		count++;
+
+	return count;
+
+
+}
+
+vector<string> SplitString(string text,string delim) {
+	vector<string> words;
+	int pos;
+	string word;
+	
+
+	while ((pos = text.find(delim)) != string::npos) {
+
+		word = text.substr(0, pos);
+
+		if (word != "") 
+			words.push_back(word);
+
+		text.erase(0, pos + delim.length());
+
+		
+
+	}
+
+	if (text != "")
+		words.push_back(text);
+
+	return words;
+
+
+}
+
+string TrimLeft(string text) {
+
+	//works fine, just another implementation
+	/*while (text[0] == ' ') {
+
+			text.erase(0,1);
+	}
+	return text;*/
+
+	for (int i = 0; i < text.size(); i++) {
+		if (text[i] != ' ')
+			return text.substr(i, text.size() - i);
+
+	}
+
+}
+
+string TrimRight(string text) {
+
+	//works fine , just another implementation
+	/*int pos= text.size() - 1;
+
+	while (text[pos] == ' ') {
+		text.erase(pos, 1);
+		pos = text.size() - 1;
+
+	}
+
+	return text;*/
+
+	for (int i = text.length() - 1; i >= 0; i--)
+		if (text[i] != ' ')
+			return text.substr(0, i + 1);
+
+
+
+}
+
+string Trim(string text) {
+	text = TrimLeft(text);
+	text = TrimRight(text);
+
+	return text;
+}
+
+string JoinString(const vector<string> &words,string separator) {
+	string text;
+
+	for (const string& word : words) {
+		text += word + separator;
+	}
+
+	text.erase(text.size() - separator.size(), separator.size()); //for removing the last unneeded separator
+
+	return text;
+
+
+}
+
+string JoinString(string arr[], int length, string separator) {
+	string text = "";
+
+	for (int i = 0; i < length;i++) {
+
+		text += arr[i] + separator;
+
+	}
+
+	return text.substr(0, text.size() - separator.size());
+
+	
+}
+string ReverseString(string text) {
+
+	string reversedString;
+
+	vector<string> words = SplitString(text, " ");
+
+	for (int i = words.size() - 1; i >= 0; i--)
+		reversedString += words[i] + " ";
+
+		return reversedString.substr(0,reversedString.size() -1);
+
+		//the not very good one , but revises the iterator 
+
+	/*string sReversed;
+	vector<string> words = SplitString(text, " ");
+
+	vector<string> ::iterator iter = words.end();
+
+	while (iter != words.begin()) {
+
+		--iter;
+		sReversed += *iter + " ";
+
+	}
+
+	return sReversed.substr(0, sReversed.size() - 1);*/
+
+
+}
+
+
+int main()
+{
+
+
+	string text = MyLib::ReadString("enter your string ");
+
+	cout << ReverseString(text);
+	
+
+
+	
+	return 0;
+
+
+
+}
+
