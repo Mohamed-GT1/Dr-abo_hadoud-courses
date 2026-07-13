@@ -1,0 +1,77 @@
+#include <iostream>
+#include <string>
+#include"MyLib.h"
+using namespace std;
+
+
+
+bool IsLeapYear(int year) {
+
+	return (year % 400 == 0 || (year % 4 == 0 && year % 100 !=0));
+}
+
+int CountDaysInMonth(int month,int year) {
+
+	if (month < 1 || month > 12)
+		return 0;
+
+	int numberOfDaysInMonth[12] = { 31,28,31,30,31,30,31,31,30,31,30,31 };
+
+	return (month == 2) ? (IsLeapYear(year) ? 29 : 28) : numberOfDaysInMonth[month - 1];
+
+}
+
+string GetDateString(int year, int month, int day) {
+
+	string date = "";
+
+	date = to_string(day)+"/" + to_string(month) + "/" + to_string(year);
+
+	return date;
+
+}
+
+int GetDayOrder(int year, int month, int day) {
+
+	int a = (14 - month) / 12;
+	int y = year - a;
+	int m = month + 12 * a - 2;
+	
+	int d = (day + y + (y / 4) - (y / 100) + (y / 400) + ((31 * m) / 12) ) % 7;
+
+	return d;
+}
+
+string GetDayName(int dayorder) {
+
+	if (dayorder < 0 || dayorder > 6)
+	return "error";
+
+	string daysOfWeek[] = { "sunday","monday","tuesday","wednesday","thursday","firday","saturday" };
+
+	return daysOfWeek[dayorder];
+}
+
+
+int main()
+{
+	int year = MyLib::ReadNumber("enter year : ");
+	int month = MyLib::ReadNumber("\nenter month : ");
+	int day = MyLib::ReadNumber("\nenter day : ");
+
+	cout << endl;
+	string dateString = GetDateString(year, month, day);
+	int dayOrder = GetDayOrder(year, month, day);
+	string dayName = GetDayName(dayOrder);
+	cout <<"date string : "<< dateString;
+	cout <<"\nday order   : " << dayOrder;
+	cout << "\nday name    : " << dayName;
+
+
+
+	
+	
+
+	
+	return 0;
+}

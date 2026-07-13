@@ -1,0 +1,54 @@
+#include <iostream>
+#include <string>
+#include"MyLib.h"
+using namespace std;
+
+
+bool IsLeapYear(int year) {
+
+
+	if (year % 400 == 0)
+		return true;
+
+	if (year % 100 == 0)
+		return false;
+
+	if (year % 4 == 0)
+		return true;
+
+		
+}
+
+bool IsLeapYearOneLine(int year) {
+
+	return (year % 400 == 0 || (year % 4 == 0 && year % 100 !=0));
+}
+int CountDaysInYear(int year) {
+
+	return (IsLeapYearOneLine(year)) ? 366 : 365;
+
+}
+int CountHoursInYear(int year) {
+
+	return CountDaysInYear(year) * 24;
+}
+
+int CountMinutesInYear(int year) {
+
+	return CountHoursInYear(year) * 60;
+}
+
+int CountSecondsInYear(int year) {
+	return CountMinutesInYear(year) * 60;
+}
+int main()
+{
+	int year = MyLib::ReadNumber("enter year to count its parts : ");
+
+	cout << "\nthe number of days in the year : " << CountDaysInYear(year);
+	cout << "\nthe number of hours in the year : " << CountHoursInYear(year);
+	cout << "\nthe number of minutes in the year : " << CountMinutesInYear(year);
+	cout << "\nthe number of seconds in the year : " << CountSecondsInYear(year);
+	
+	return 0;
+}

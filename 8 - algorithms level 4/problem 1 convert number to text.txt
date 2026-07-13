@@ -1,0 +1,217 @@
+#include <iostream>
+#include <string>
+using namespace std;
+string NumberToText(int number)
+{
+
+	if (number == 0)
+		return "";
+
+	if (number > 0 && number <= 19) {
+		string arr[] = { "","one","two","three","four","five",
+		"six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen"
+		,"fifteen","sixteen","siventeen","eighteen","nineteen" };
+
+		return arr[number] + " ";
+	}
+
+	if (number >= 20 && number <= 99) {
+		string arr[] = { "","","twenty ","thirty ","fourty ","fifty ","sixty ","seventy",
+		"eighty ","ninety " };
+
+		return arr[number / 10] + NumberToText(number % 10);
+	}
+
+	if (number >= 100 && number <= 199) {
+		return "one hundered " + NumberToText(number % 100);
+	}
+
+	if (number >= 200 && number <= 999) {
+		return NumberToText(number / 100) + "hundereds " + NumberToText(number % 100);
+	}
+
+	if (number >= 1000 && number <= 1999) {
+
+		return "one thousand " + NumberToText(number % 1000);
+	}
+
+	if (number >= 2000 && number <= 999999) {
+		return NumberToText(number / 1000) + "thousands " + NumberToText(number % 1000);
+	}
+
+	if (number >= 1000000 && number <= 1999999) {
+		return "one million" + NumberToText(number / 1000000);
+	}
+
+	if (number >= 2000000 && number <= 999999999) {
+		return NumberToText(number / 1000000) + "million " + NumberToText(number % 1000000);
+	}
+
+	if (number >= 1000000000 && number <= 1999999999) {
+		return "one billion " + NumberToText(number % 1000000000);
+	}
+	else {
+		return NumberToText(number / 1000000000) + "millions " + NumberToText(number % 1000000000);
+	}
+}
+int ReadNumber()
+{
+	int Number;
+	cout << "\nEnter a Number? ";
+	cin >> Number;
+	return Number;
+}
+int main()
+{
+	int Number = ReadNumber();
+	cout << NumberToText(Number);
+	return 0;
+}
+
+
+
+
+
+-------------------------------------------------------
+first attempt,not very good 
+
+#pragma warning (disable : 4996)
+
+#include<iostream>
+#include"MyLib.h"
+
+
+using namespace std;
+
+void PrintSingleNumber(int number) {
+	switch (number) {
+		case 0:
+			break;
+	case 1:
+		cout << "one";
+		break;
+	case 2:
+		cout << "two";
+		break;
+	case 3:
+		cout << "three";
+		break;
+	case 4:
+		cout << "four";
+		break;
+	case 5:
+		cout << "five";
+		break;
+	case 6:
+		cout << "six";
+		break;
+	case 7:
+		cout << "seven";
+		break;
+	case 8:
+		cout << "eight";
+		break;
+	case 9:
+		cout << "nine";
+		break;
+	case 10:
+		cout << "ten";
+		break;
+	}
+
+	cout << " ";
+
+}
+void PrintTenNumbers(int number) {
+	switch (number) {
+	case 1:
+		cout << "one";
+		break;
+	case 2:
+		cout << "twenty";
+		break;
+	case 3:
+		cout << "thirty";
+		break;
+	case 4:
+		cout << "fourty";
+		break;
+	case 5:
+		cout << "fifty";
+		break;
+	case 6:
+		cout << "sixty";
+		break;
+	case 7:
+		cout << "seventy";
+		break;
+	case 8:
+		cout << "eightiy";
+		break;
+	case 9:
+		cout << "ninety";
+		break;
+	case 10:
+		cout << "ten";
+		break;
+	}
+
+	cout << " ";
+}
+
+void PrintNumberInText(int number,int counter=1) {
+	if (number == 0)
+		return;
+	
+	int m = number % 10;
+	
+	number /= 10;
+	
+
+	
+	
+	switch (counter)
+	{
+	case 1:PrintNumberInText(number, counter + 1);
+		PrintSingleNumber(m);
+		break;
+	case 2:PrintNumberInText(number, counter + 1);
+		PrintTenNumbers(m);
+		break;
+	case 3:PrintNumberInText(number, counter + 1);
+		PrintSingleNumber(m);
+		cout << " hundereds ";
+		break;
+	case 4:PrintNumberInText(number, counter + 1);
+		PrintSingleNumber(m);
+		cout << " thousands ";
+		break;
+	case 5 :PrintNumberInText(number, counter + 1);
+		PrintTenNumbers(m);
+		cout << " thousands ";
+		break;
+	case 6:PrintNumberInText(number, counter + 1);
+		PrintSingleNumber(m);
+		cout << " hundered thousands ";
+		break;
+	case 7 :PrintNumberInText(number, counter + 1);
+		PrintSingleNumber(m);
+		cout << " million ";
+		break;
+
+	}
+	
+
+}
+
+int main()
+{
+	int number;
+	cin >> number;
+
+	PrintNumberInText(number);
+	
+	return 0;
+
+}
+

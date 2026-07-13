@@ -1,0 +1,36 @@
+#include <iostream>
+#include <string>
+#include"MyLib.h"
+using namespace std;
+
+
+
+bool IsLeapYear(int year) {
+
+	return (year % 400 == 0 || (year % 4 == 0 && year % 100 !=0));
+}
+
+int CountDaysInMonth(int month,int year) {
+
+	if (month < 1 || month > 12)
+		return 0;
+
+	int numberOfDaysInMonth[12] = { 31,28,31,30,31,30,31,31,30,31,30,31 };
+
+	return (month == 2) ? (IsLeapYear(year) ? 29 : 28) : numberOfDaysInMonth[month - 1];
+
+}
+
+
+int main()
+{
+	int year = MyLib::ReadNumber("enter year : ");
+	int month = MyLib::ReadNumber("\nenter month : ");
+
+
+	cout << "\nthe number of days in the month : " << CountDaysInMonth(month,year);
+	
+
+	
+	return 0;
+}

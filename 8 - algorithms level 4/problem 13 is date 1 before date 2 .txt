@@ -1,0 +1,248 @@
+#include <iostream>
+#include <string>
+#include"MyLib.h"
+#include<iomanip>
+using namespace std;
+
+struct Date {
+	int year;
+	int month;
+	int day;
+
+};
+
+
+
+bool IsLeapYear(int year) {
+
+	return (year % 400 == 0 || (year % 4 == 0 && year % 100 !=0));
+}
+
+int CountDaysInMonth(int month,int year) {
+
+	if (month < 1 || month > 12)
+		return 0;
+
+	int numberOfDaysInMonth[12] = { 31,28,31,30,31,30,31,31,30,31,30,31 };
+
+	return (month == 2) ? (IsLeapYear(year) ? 29 : 28) : numberOfDaysInMonth[month - 1];
+
+}
+
+string GetDateString(int year, int month, int day) {
+
+	string date = "";
+
+	date = to_string(day)+"/" + to_string(month) + "/" + to_string(year);
+
+	return date;
+
+}
+
+int GetDayOrder(int year, int month, int day) {
+
+	int a = (14 - month) / 12;
+	int y = year - a;
+	int m = month + 12 * a - 2;
+	
+	int d = (day + y + (y / 4) - (y / 100) + (y / 400) + ((31 * m) / 12) ) % 7;
+
+	return d;
+}
+
+string GetDayName(int dayorder) {
+
+	if (dayorder < 0 || dayorder > 6)
+	return "error";
+
+	string daysOfWeek[] = { "sun","mon","tue","wed","thu","fri","sat" };
+
+	return daysOfWeek[dayorder];
+}
+
+string GetMonthName(int monthIndex) {
+
+	if (monthIndex < 1 || monthIndex > 12)
+		return "error";
+
+	string monthNames[] = { "Jan","Feb", "Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec" };
+	return monthNames[monthIndex - 1];
+}
+
+void PrintMonthCalender(int year ,int monthIndex) {
+
+	string month = GetMonthName(monthIndex);
+
+	string daysOfWeek[] = { "sun","mon","tue","wed","thu","fri","sat" };
+	int dayOrderOfDayOne = GetDayOrder(year, monthIndex, 1);
+	int numOfDaysInMonth = CountDaysInMonth(monthIndex, year);
+
+	cout << "===============" << month << "=====================\n";
+	cout << left << setw(6) << daysOfWeek[0] << setw(6) << daysOfWeek[1] << setw(6) << daysOfWeek[2] << setw(6) << daysOfWeek[3] << setw(6) << daysOfWeek[4]
+		<< setw(6)<< daysOfWeek[5] << setw(6) << daysOfWeek[6] << endl;
+
+	
+
+	int i = 0;
+	
+	for (;i < dayOrderOfDayOne; i++)
+		cout << left << setw(6) << "";
+
+	for (int j = 1; j <= numOfDaysInMonth; j++) {
+		
+		
+		cout << left << setw(6) << j;
+
+		
+
+		if (++i == 7 || j == numOfDaysInMonth) {
+			i = 0;
+			cout << endl;
+		}
+
+	}
+
+
+
+	cout << "=======================================\n";
+
+}
+
+void PrintYearCalender(int year) {
+
+	cout << "=======================================\n";
+	cout << "\t   calender - " << year;
+	cout << "\n=======================================\n";
+
+
+
+	cout << "\n";
+	for (int i = 1; i <= 12; i++) {
+		PrintMonthCalender(year, i);
+		cout << "\n";
+	}
+
+
+}
+
+int CountDaysFromBeginningOfYear(int day,int month ,int year) {
+
+	int sum = 0;
+	/*if (month == 1)
+		return day;*/
+
+
+	for (int i = 1; i < month; i++) {
+
+		sum += CountDaysInMonth(i, year);
+	}
+	sum += day;
+
+	return sum;
+
+
+
+}
+
+Date GetDateFromOrderOfDayInYear(int dayOrder,int year) {
+	Date date;
+	short RemainingDays = dayOrder;
+	short MonthDays = 0;
+	date.year = year;
+	date.month = 1;
+	while (true)
+	{
+		MonthDays = CountDaysInMonth(date.month, year);
+		if (RemainingDays > MonthDays)
+		{
+			RemainingDays -= MonthDays;
+			date.month++;
+		}
+		else
+		{
+			date.day = RemainingDays;
+			break;
+		}
+	}
+	return date;
+
+}
+
+Date AddDaysToDate(Date date, int daysToAdd) {
+
+	int dayOrder = CountDaysFromBeginningOfYear(date.day, date.month, date.year);
+	int remainingDays = daysToAdd + dayOrder;
+	date.month = 1;
+	int daysInMonth = CountDaysInMonth(date.month,date.year);
+	
+		while (remainingDays > daysInMonth) {
+			remainingDays -= daysInMonth;
+			date.month++;
+			if (date.month == 13) {
+				date.month = 1;
+				date.year++;
+			}
+			daysInMonth = CountDaysInMonth(date.month, date.year);
+		}
+
+		date.day = remainingDays;
+
+		return date;
+}
+
+Date ReadDate() {
+
+	Date date;
+	date.day = MyLib::ReadNumber("enter the day : ");
+	date.month = MyLib::ReadNumber("enter the month : ");
+	date.year = MyLib::ReadNumber("enter the year : ");
+
+	return date;
+}
+
+bool IsDate1LessThanDate2(Date date1, Date date2) {
+
+
+	/*if (date1.year < date2.year)
+		return true;
+	else if (date1.year > date2.year)
+		return false;
+
+	return CountDaysFromBeginningOfYear(date1.day, date1.month, date1.year) < CountDaysFromBeginningOfYear(date2.day, date2.month, date2.year);
+	*/
+
+//this is a better implementation 
+if(date1.year !=- date2.year)
+return date1.year < date2.year;
+
+if (date1.month != date2.month)
+	return date1.month < date2.month;
+
+return date1.day < date2.day;   	
+
+
+}
+
+void PrintDate(Date date) {
+
+	cout << "date : " << date.day << "/" << date.month << "/" << date.year << endl;
+
+}
+
+int main()
+{
+	Date date1,date2;
+	date1 = ReadDate();
+	date2 = ReadDate();
+	cout << endl;
+	PrintDate(date1);
+	PrintDate(date2);
+
+	if (IsDate1LessThanDate2(date1, date2))
+		cout << "\nyes date 1 is less than date 2 ";
+	else
+		cout << "\n no date 1 is not less than date 2 , date2 is less than date 1 ";
+
+
+	return 0;
+}

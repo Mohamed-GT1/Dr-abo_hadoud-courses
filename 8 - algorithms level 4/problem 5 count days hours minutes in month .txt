@@ -1,0 +1,87 @@
+#include <iostream>
+#include <string>
+#include"MyLib.h"
+using namespace std;
+
+
+
+bool IsLeapYear(int year) {
+
+	return (year % 400 == 0 || (year % 4 == 0 && year % 100 !=0));
+}
+int CountDaysInYear(int year) {
+
+	return (IsLeapYear(year)) ? 366 : 365;
+
+}
+int CountHoursInYear(int year) {
+
+	return CountDaysInYear(year) * 24;
+}
+
+int CountMinutesInYear(int year) {
+
+	return CountHoursInYear(year) * 60;
+}
+
+int CountSecondsInYear(int year) {
+	return CountMinutesInYear(year) * 60;
+}
+
+int CountDaysInMonth(int month,int year) {
+
+	if (month < 1 || month > 12)
+		return 0;
+
+	if (month == 2) {
+		return IsLeapYear(year) ? 29 : 28;
+	}
+
+
+	if (month == 1 || month == 3 || month == 5 || month == 7 || month == 8 || month == 10 || month == 12)
+		return 31;
+	else
+		return 30;
+
+/*
+short arr31Days[7] = { 1,3,5,7,8,10,12 };
+for (short i = 1; i <= 7; i++)
+{
+if (arr31Days[i - 1] == Month)
+return 31;
+}
+//if you reach here then its 30 days.
+return 30;
+
+*/
+
+
+}
+
+int CountHoursInMonth(int month,int year) {
+
+	return CountDaysInMonth(month,year) * 24;
+}
+int CountMinutesInMonth(int month,int year) {
+
+	return CountHoursInMonth(month,year) * 60;
+}
+int CountSecondsInMonth(int month,int year) {
+
+	return CountMinutesInMonth(month,year) * 60;
+}
+
+
+int main()
+{
+	int year = MyLib::ReadNumber("enter year : ");
+	int month = MyLib::ReadNumber("\nenter month : ");
+
+
+	cout << "\nthe number of days in the month : " << CountDaysInMonth(month,year);
+	cout << "\nthe number of hours in the month : " << CountHoursInMonth(month,year);
+	cout << "\nthe number of minutes in the month : " << CountMinutesInMonth(month,year);
+	cout << "\nthe number of seconds in the month : " << CountSecondsInMonth(month,year);
+	
+	return 0;
+}
