@@ -1,0 +1,905 @@
+#include <iostream>
+#include <string>
+#include"MyLib.h"
+#include<iomanip>
+using namespace std;
+
+struct Date {
+	int year;
+	int month;
+	int day;
+
+};
+enum CompareResult{ Before =-1, Equal =0, After =1 };
+
+struct Period {
+	Date startDate;
+	Date endDate;
+};
+
+
+bool IsLeapYear(int year) {
+
+	return (year % 400 == 0 || (year % 4 == 0 && year % 100 !=0));
+}
+
+int CountDaysInMonth(int month,int year) {
+
+	if (month < 1 || month > 12)
+		return 0;
+
+	int numberOfDaysInMonth[12] = { 31,28,31,30,31,30,31,31,30,31,30,31 };
+
+	return (month == 2) ? (IsLeapYear(year) ? 29 : 28) : numberOfDaysInMonth[month - 1];
+
+}
+
+string GetDateString(int year, int month, int day) {
+
+	string date = "";
+
+	date = to_string(day)+"/" + to_string(month) + "/" + to_string(year);
+
+	return date;
+
+}
+
+int GetDayOrder(int year, int month, int day) {
+
+	int a = (14 - month) / 12;
+	int y = year - a;
+	int m = month + 12 * a - 2;
+	
+	int d = (day + y + (y / 4) - (y / 100) + (y / 400) + ((31 * m) / 12) ) % 7;
+
+	return d;
+}
+
+int GetDayOrder(Date date) {
+
+	return GetDayOrder(date.year,date.month,date.day);
+
+}
+
+string GetDayName(int dayorder) {
+
+	if (dayorder < 0 || dayorder > 6)
+	return "error";
+
+	string daysOfWeek[] = { "sun","mon","tue","wed","thu","fri","sat" };
+
+	return daysOfWeek[dayorder];
+}
+
+string GetMonthName(int monthIndex) {
+
+	if (monthIndex < 1 || monthIndex > 12)
+		return "error";
+
+	string monthNames[] = { "Jan","Feb", "Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec" };
+	return monthNames[monthIndex - 1];
+}
+
+void PrintMonthCalender(int year ,int monthIndex) {
+
+	string month = GetMonthName(monthIndex);
+
+	string daysOfWeek[] = { "sun","mon","tue","wed","thu","fri","sat" };
+	int dayOrderOfDayOne = GetDayOrder(year, monthIndex, 1);
+	int numOfDaysInMonth = CountDaysInMonth(monthIndex, year);
+
+	cout << "===============" << month << "=====================\n";
+	cout << left << setw(6) << daysOfWeek[0] << setw(6) << daysOfWeek[1] << setw(6) << daysOfWeek[2] << setw(6) << daysOfWeek[3] << setw(6) << daysOfWeek[4]
+		<< setw(6)<< daysOfWeek[5] << setw(6) << daysOfWeek[6] << endl;
+
+	
+
+	int i = 0;
+	
+	for (;i < dayOrderOfDayOne; i++)
+		cout << left << setw(6) << "";
+
+	for (int j = 1; j <= numOfDaysInMonth; j++) {
+		
+		
+		cout << left << setw(6) << j;
+
+		
+
+		if (++i == 7 || j == numOfDaysInMonth) {
+			i = 0;
+			cout << endl;
+		}
+
+	}
+
+
+
+	cout << "=======================================\n";
+
+}
+
+void PrintYearCalender(int year) {
+
+	cout << "=======================================\n";
+	cout << "\t   calender - " << year;
+	cout << "\n=======================================\n";
+
+
+
+	cout << "\n";
+	for (int i = 1; i <= 12; i++) {
+		PrintMonthCalender(year, i);
+		cout << "\n";
+	}
+
+
+}
+
+int CountDaysFromBeginningOfYear(int day,int month ,int year) {
+
+	int sum = 0;
+	/*if (month == 1)
+		return day;*/
+
+
+	for (int i = 1; i < month; i++) {
+
+		sum += CountDaysInMonth(i, year);
+	}
+	sum += day;
+
+	return sum;
+
+
+
+}
+
+Date GetDateFromOrderOfDayInYear(int dayOrder,int year) {
+	Date date;
+	short RemainingDays = dayOrder;
+	short MonthDays = 0;
+	date.year = year;
+	date.month = 1;
+	while (true)
+	{
+		MonthDays = CountDaysInMonth(date.month, year);
+		if (RemainingDays > MonthDays)
+		{
+			RemainingDays -= MonthDays;
+			date.month++;
+		}
+		else
+		{
+			date.day = RemainingDays;
+			break;
+		}
+	}
+	return date;
+
+}
+
+Date AddDaysToDate(Date date, int daysToAdd) {
+
+	int dayOrder = CountDaysFromBeginningOfYear(date.day, date.month, date.year);
+	int remainingDays = daysToAdd + dayOrder;
+	date.month = 1;
+	int daysInMonth = CountDaysInMonth(date.month,date.year);
+	
+		while (remainingDays > daysInMonth) {
+			remainingDays -= daysInMonth;
+			date.month++;
+			if (date.month == 13) {
+				date.month = 1;
+				date.year++;
+			}
+			daysInMonth = CountDaysInMonth(date.month, date.year);
+		}
+
+		date.day = remainingDays;
+
+		return date;
+}
+
+Date ReadDate() {
+
+	Date date;
+	date.day = MyLib::ReadNumber("enter the day : ");
+	date.month = MyLib::ReadNumber("enter the month : ");
+	date.year = MyLib::ReadNumber("enter the year : ");
+
+	return date;
+}
+
+bool IsDate1BeforeDate2(Date date1, Date date2) {
+
+	if(date1.year != date2.year)
+	return date1.year < date2.year;
+	
+	if (date1.month != date2.month)
+		return date1.month < date2.month;
+
+	return date1.day < date2.day;
+
+
+}
+
+bool IsDate1EqualDate2(Date date1, Date date2) {
+
+
+	return (date1.year == date2.year && date1.month == date2.month && date1.day == date2.day);
+
+}
+
+void PrintDate(Date date) {
+
+	cout << date.day << "/" << date.month << "/" << date.year << endl;
+
+}
+bool IsLastMonthInYear(Date date) {
+
+	return date.month == 12;
+}
+
+bool IsLastDayInMonth(Date date) {
+
+	return date.day == CountDaysInMonth(date.month, date.year);
+
+
+}
+
+Date IncreaseDateByOneDay(Date date) {
+
+	//this is the better approach 
+	/*if (IsLastDayInMonth(date) && IsLastMonthInYear(date))
+	{
+		date.day = 1;
+		date.month=1;
+		date.year++;
+		return date;
+	}
+
+	if (IsLastDayInMonth(date))
+	{
+		date.day = 1;
+		date.month++;
+		return date;
+	}
+
+	date.day++;
+	return date;*/
+
+
+	if (IsLastDayInMonth(date)) {
+		if (IsLastMonthInYear(date)) {
+			date.day = 1;
+			date.month = 1;
+			date.year++;
+
+		}
+		else {
+			date.day = 1;
+			date.month++;
+		}
+
+
+
+	}
+	else {
+		date.day++;
+		
+	}
+
+	return date;
+
+}
+
+int GetDateDifferenceInDays(Date date1, Date date2,bool includeEndDay = false) {
+
+
+	if (IsDate1BeforeDate2(date2, date1))
+		return -GetDateDifferenceInDays(date2, date1,includeEndDay);
+	
+	int dayOrder1 = CountDaysFromBeginningOfYear(date1.day, date1.month, date1.year);
+	int dayOrder2 = CountDaysFromBeginningOfYear(date2.day, date2.month, date2.year);
+	int diff;
+
+	diff = dayOrder2 - dayOrder1;
+	
+	
+
+	while (date1.year < date2.year) {
+		diff = (IsLeapYear(date1.year)) ? diff + 366 : diff + 365;
+		date1.year++;
+	}
+
+
+	if (includeEndDay)
+		return diff+1;
+	else 
+		return diff
+	
+	
+	
+	
+	//the above code simplfy this way better 
+	/*int dayOrder1 = CountDaysFromBeginningOfYear(date1.day, date1.month, date1.year);
+	int dayOrder2 = CountDaysFromBeginningOfYear(date2.day, date2.month, date2.year);
+	int diff;
+
+		diff = dayOrder2 - dayOrder1;
+		if (date1.year < date2.year)
+		{
+			if (includeEndDay)
+				diff++;
+		}
+		else if(date1.year > date2.year) {
+			if (includeEndDay)
+				(diff)--;
+		}
+
+	while (date1.year < date2.year) {
+		diff = (IsLeapYear(date1.year)) ? diff+366 : diff+365;
+		date1.year++;
+	}
+
+	while (date1.year > date2.year) {
+		diff = (IsLeapYear(date1.year-1)) ? diff - 366 : diff - 365;
+		date1.year--;
+	}
+
+		return (diff)*/;
+
+
+}
+Date GetSystemDate() {
+
+	time_t t = time(0);
+
+	tm now;
+	
+	localtime_s(&now,&t);
+
+	Date date;
+
+	date.year = now.tm_year + 1900;
+	date.month = now.tm_mon + 1;
+	date.day = now.tm_mday;
+
+	return date;
+
+
+}
+
+int GetAgeInDays(Date date) {
+
+	Date currentDate = GetSystemDate();
+	
+
+	return GetDateDifferenceInDays(date, currentDate);
+
+}
+
+void SwapDates(Date& date1, Date& date2) {
+	Date datetemp = date1;
+	date1 = date2;
+	date2 = datetemp;
+
+}
+
+int GetDateDifferenceInDays2(Date date1,Date date2,bool includeEndDay = false) {
+
+	int days = 0;
+	bool swapped = false;
+
+	if (IsDate1BeforeDate2(date2, date1)) {
+		swapped = true;
+		SwapDates(date1, date2);
+	}
+
+	while (IsDate1BeforeDate2(date1, date2)) {
+		date1 = IncreaseDateByOneDay(date1);
+		days++;
+	}
+
+	if (swapped)
+		return (includeEndDay) ? ((days * -1) - 1) : days * -1;
+
+	return (includeEndDay) ? ++days : days;
+
+
+}
+
+Date IncreaseDateByXDays(Date date, int daysToAdd) {
+	
+	for (int i = 1; i <= daysToAdd; i++) {
+		date = IncreaseDateByOneDay(date);
+	}
+	return date;
+}
+
+Date IncreaseDateByOneWeek(Date date) {
+ 
+	return IncreaseDateByXDays(date, 7);
+}
+
+Date IncreaseDateByXWeeks(Date date, int weeksToAdd) {
+
+	for (int i = 1; i <= weeksToAdd; i++) {
+		date = IncreaseDateByOneWeek(date);
+	}
+	return date;
+
+}
+Date IncreaseDateByOneMonth(Date date) {
+	//appearntlly not standard so shouldnt be used
+	/*int numberOfDays = CountDaysInMonth(date.month,date.year);
+	date = IncreaseDateByXDays(date, numberOfDays);*/
+
+	if (date.month == 12) {
+		date.month = 1;
+		date.year++;
+	}
+	else {
+		date.month++;
+	}
+		int maxDays = CountDaysInMonth(date.month, date.year);
+		if (date.day > maxDays)
+			date.day = maxDays;
+	
+
+
+	return date;
+
+}
+Date IncreaseDateByXMonths(Date date,int monthsToAdd) {
+
+	for (int i = 1; i <= monthsToAdd; i++) {
+		date = IncreaseDateByOneMonth(date);
+	}
+	return date;
+}
+
+Date IncreaseDateByOneYear(Date date) {
+
+	//return IncreaseDateByXMonths(date, 12);
+
+
+	// below is the standard way and should be used , the above is for the assignment
+	date.year++;
+
+    int maxDays = CountDaysInMonth(date.month, date.year);
+
+    if (date.day > maxDays)
+        date.day = maxDays;
+
+    return date;
+
+
+}
+Date IncreaseDateByXYears(Date date,int yearsToAdd) {
+
+	for (int i = 1; i <= yearsToAdd; i++) {
+		date = IncreaseDateByOneYear(date);
+	}
+	return date;
+}
+Date IncreaseDateByXYearsFast(Date date,int yearsToAdd) {
+
+	date.year += yearsToAdd;
+
+	int maxDays = CountDaysInMonth(date.month, date.year);
+
+	if (date.day > maxDays)
+		date.day = maxDays;
+
+	return date;
+}
+Date IncreaseDateByOneDecade(Date date) {
+
+	//date = IncreaseDateByXYears(date,10);
+
+
+	//the correct way and fast way , the above also works when increasebyxyears works correctly
+	date.year += 10;
+	int maxDays = CountDaysInMonth(date.month, date.year);
+
+	if (date.day > maxDays)
+		date.day = maxDays;
+
+
+	return date;
+}
+Date IncreaseDateByXDecades(Date date,int decadesToAdd) {
+
+	for (int i = 1; i <= decadesToAdd; i++) {
+		date = IncreaseDateByOneDecade(date);
+	}
+
+	return date;
+}
+Date IncreaseDateByXDecadesFast(Date date,int decadesToAdd) {
+
+	date.year += (decadesToAdd * 10);
+
+
+	int maxDays = CountDaysInMonth(date.month, date.year);
+
+	if (date.day > maxDays)
+		date.day = maxDays;
+	return date;
+}
+
+Date IncreaseDateByOneCentury(Date date) {
+
+	date.year += 100;
+
+	int maxDays = CountDaysInMonth(date.month, date.year);
+
+	if (date.day > maxDays)
+		date.day = maxDays;
+	return date;
+
+}
+Date IncreaseDateByOneMillennium(Date date) {
+
+	date.year += 1000;
+
+	int maxDays = CountDaysInMonth(date.month, date.year);
+
+	if (date.day > maxDays)
+		date.day = maxDays;
+	return date;
+
+}
+Date DecreaseDateByOneDay(Date date) {
+
+	if (date.day == 1) {
+		if (date.month == 1) {
+			date.year--;
+			date.month = 12;
+			date.day = 31;
+		}else {
+			date.month--;
+			date.day = CountDaysInMonth(date.month, date.year);
+		}
+	}
+	else {
+		date.day--;
+	}
+
+	return date;
+
+}
+
+Date DecreaseDateByXDays(Date date,int days ) {
+	for (int i = 1; i <= days; i++) {
+		date = DecreaseDateByOneDay(date);
+	}
+
+	return date;
+
+}
+
+Date DecreaseDateByOneWeek(Date date) {
+	return DecreaseDateByXDays(date, 7);
+}
+
+Date DecreaseDateByXWeeks(Date date,int weeks) {
+	for (int i = 1; i <= weeks; i++) {
+		date = DecreaseDateByOneWeek(date);
+	}
+	return date;
+}
+
+Date DecreaseDateByOneMonth(Date date) {
+
+	if (date.month == 1) {
+		date.month = 12;
+		date.year--;
+	}
+	else {
+		date.month--;
+	}
+
+	int maxDays = CountDaysInMonth(date.month, date.year);
+	if (date.day > maxDays)
+		date.day = maxDays;
+
+	return date;
+
+}
+
+Date DecreaseDateByXMonths(Date date, int months) {
+
+	for (int i = 1; i <= months; i++) {
+		date = DecreaseDateByOneMonth(date);
+	}
+	return date;
+
+}
+
+Date DecreaseDateByOneYear(Date date) {
+
+	date.year--;
+
+	int maxDays = CountDaysInMonth(date.month, date.year);
+	if (date.day > maxDays)
+		date.day = maxDays;
+
+	return date;
+
+}
+
+Date DecreaseDateByXYears(Date date, int years) {
+	for (int i = 1; i <= years; i++) {
+		date = DecreaseDateByOneYear(date);
+	}
+	return date;
+
+}
+
+Date DecreaseDateByXYearsFaster(Date date, int years) {
+	date.year -= years;
+
+	int maxDays = CountDaysInMonth(date.month, date.year);
+	if (date.day > maxDays)
+		date.day = maxDays;
+	return date;
+
+}
+
+Date DecreaseDateByOneDecade(Date date) {
+	//return DecreaseDateByXYears(date, 10);
+
+	date.year -= 10;
+
+	int maxDays = CountDaysInMonth(date.month, date.year);
+	if (date.day > maxDays)
+		date.day = maxDays;
+
+	return date;
+
+}
+
+Date DecreaseDateByXDecades(Date date, int decades) {
+
+	for (int i = 1; i <= decades; i++) {
+		date = DecreaseDateByOneDecade(date);
+	}
+	return date;
+
+}
+Date DecreaseDateByXDecadesFaster(Date date, int decades) {
+
+	date.year -= decades * 10;
+
+	int maxDays = CountDaysInMonth(date.month, date.year);
+	if (date.day > maxDays)
+		date.day = maxDays;
+	
+	return date;
+
+}
+Date DecreaseDateByOneCentury(Date date) {
+	date.year -= 100;
+
+	int maxDays = CountDaysInMonth(date.month, date.year);
+	if (date.day > maxDays)
+		date.day = maxDays;
+	return date;
+
+}
+
+Date DecreaseDateByOneMillennium(Date date) {
+
+	date.year -= 1000;
+
+	int maxDays = CountDaysInMonth(date.month, date.year);
+	if (date.day > maxDays)
+		date.day = maxDays;
+	return date;
+
+
+}
+bool IsEndOfWeek(Date date) {
+
+	int dayOrderInWeek = GetDayOrder(date);
+
+	return dayOrderInWeek == 6;
+
+
+}
+
+bool IsWeekend(Date date) {
+	int dayOrderInWeek = GetDayOrder(date);
+
+	return (dayOrderInWeek == 5 || dayOrderInWeek == 6);
+}
+
+bool IsBusinessDay(Date date) {
+
+	/*int dayOrderInWeek = GetDayOrder(date);
+
+	return (dayOrderInWeek < 5 && dayOrderInWeek >= 0);*/
+
+	return !IsWeekend(date);
+
+}
+
+int DaysUntilEndOfWeek(Date date) {
+
+	int dayOrder = GetDayOrder(date);
+
+	return 6 - dayOrder;
+}
+int DaysUntilEndOfMonth(Date date) {
+
+	return CountDaysInMonth(date.month,date.year) - date.day;
+}
+int DaysUntilEndOfYear(Date date) {
+	int dayOrderInYear = CountDaysFromBeginningOfYear(date.day, date.month, date.year);
+	int daysInYear = (IsLeapYear(date.year)) ? 366 : 365;
+
+	return daysInYear - dayOrderInYear;
+}
+
+int CalculateVacationDays(Date startDate, Date endDate) {
+
+	int counter = 0;
+	
+	Date tempDate;
+	tempDate = startDate;  //here we included the start date and excluded the end date , the standard is including both the 
+						   //start and end dates 
+	
+	while (IsDate1BeforeDate2(tempDate, endDate)) {
+
+		if (!IsWeekend(tempDate)) {
+			counter++;
+		}
+		tempDate = IncreaseDateByOneDay(tempDate);
+	}
+
+	return counter;
+
+
+}
+
+Date CalculateReturnDateFromVacation(Date startDate, int vacationDays) {
+
+	Date tempDate = startDate;
+
+	while (vacationDays > 0) {
+
+		if (IsBusinessDay(tempDate))
+			vacationDays--;
+
+		tempDate = IncreaseDateByOneDay(tempDate);
+
+	}
+
+	//incase we ended on a weekend, we start on business day 
+	while (IsWeekend(tempDate)) {
+		tempDate = IncreaseDateByOneDay(tempDate);
+	}
+	
+	return tempDate;
+
+
+}
+
+bool IsDate1AfterDate2(Date date1, Date date2) {
+
+	return (!IsDate1BeforeDate2(date1, date2) && !IsDate1EqualDate2(date1, date2));
+}
+
+CompareResult CompareDate1WithDate2(Date date1, Date date2) {
+
+	if (IsDate1EqualDate2(date1, date2))
+		return CompareResult::Equal;
+
+	if (IsDate1BeforeDate2(date1, date2))
+		return CompareResult::Before;
+
+
+		return CompareResult::After;
+	
+	
+
+}
+void SwapPeriods(Period &p1, Period &p2) {
+	SwapDates(p1.startDate, p2.startDate);
+	SwapDates(p1.endDate, p2.endDate);
+
+}
+
+bool DoesPeriodsOverlap(Period p1, Period p2) {
+
+	//two periods cannot overlap if the first period ends before the second one starts 
+	if (IsDate1BeforeDate2(p1.endDate, p2.startDate))
+		return false;
+	
+	//we assumed in the above line that p1 is before p2 , but what if p2 is the one before ? here we do the same check again
+	if (IsDate1BeforeDate2(p2.endDate, p1.startDate))
+		return false;
+
+	//if it turns out that the first come period didnt terminate before the seconds starts , means 100% they overlap
+	return true;
+
+
+
+}
+
+int CalculatePeriodLengthInDays(Period period,bool includeEndDay = false) {
+
+
+	return GetDateDifferenceInDays(period.startDate, period.endDate,includeEndDay);
+}
+bool IsDateInPeriod(Period period, Date date) {
+
+	//return !(IsDate1BeforeDate2(date, period.startDate) || IsDate1AfterDate2(date, period.endDate));
+
+	return !(CompareDate1WithDate2(date, period.startDate) == CompareResult::Before
+			||
+			CompareDate1WithDate2(date, period.endDate) == CompareResult::After);
+}
+
+Period ReadPeriod() {
+	Period period;
+	cout << "enter start date :  \n";
+	period.startDate = ReadDate();
+	cout << "\nenter end date :  \n";
+	period.endDate = ReadDate();
+
+	return period;
+
+}
+
+int CountOverlappedDaysBetweenPeriods(Period period1, Period period2) {
+
+	if (!DoesPeriodsOverlap(period1, period2))
+		return 0;
+
+	if (IsDate1BeforeDate2(period2.startDate, period1.startDate))  //make the first come period the first period
+		SwapPeriods(period1, period2);			      //in case period 2 was the one who came fisrt
+	
+	Date tempDateStart = period2.startDate; //takes the later start date 
+	Date tempDateEnd;
+	int counter = 0;
+	
+	if (IsDate1BeforeDate2(period1.endDate, period2.endDate))
+		tempDateEnd = period1.endDate;  //and here take the early end date
+	else
+		tempDateEnd = period2.endDate;
+
+	//this is a way faster method than looping 
+	return GetDateDifferenceInDays2(tempDateStart, tempDateEnd, true);
+
+	
+	//this is instead of the above ^ return statement 
+	/*while (IsDate1BeforeDate2(tempDateStart, tempDateEnd)) {
+		counter++;
+		tempDateStart = IncreaseDateByOneDay(tempDateStart);
+	}
+	return ++counter;*/  //increment here to include the end day 
+
+
+
+}
+int main()
+{
+	Period period,period2;
+	Date date;
+	
+
+	cout << "enter Period 1 , \n";
+	period = ReadPeriod();
+	cout << "enter Period 2 , \n";
+	period2 = ReadPeriod();
+
+	
+	
+	cout << "the overlapped dates between the two periods is : " << CountOverlappedDaysBetweenPeriods(period, period2);
+	
+	return 0;
+}

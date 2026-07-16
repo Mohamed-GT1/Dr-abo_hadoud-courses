@@ -212,7 +212,7 @@ bool IsDate1LessThanDate2(Date date1, Date date2) {
 	*/
 
 //this is a better implementation 
-if(date1.year !=- date2.year)
+if(date1.year != date2.year)
 return date1.year < date2.year;
 
 if (date1.month != date2.month)

@@ -1,0 +1,8 @@
+for most date calculations , we exclude the start day and include the end date(date difference), might differ when 
+calculating thevacation dates others include both the start and end and others not , but the convention is exclude
+today include end
+
+but looks like in porgramming , we use include today and exclude end day 
+
+it wont matter much in the numbers if we include one and exclude the other , but it would matter if we included both,
+for difference between two dates we include first exclude last  
