@@ -1,0 +1,47 @@
+for a set of permissions we give each one a number of power of 2, as each permission will hold a bit 
+
+enum permissionOptions{
+show = 1  //0001
+add = 2   //0010
+delete =4 //0100
+update =8 //1000
+}
+
+and to give permission we assign either with + or with | (OR operator)
+
+
+int per=0;
+per = per | show;
+per |=add;
+per +=delete; 
+
+//per now has 7 in it 
+
+its better to use OR
+
+to check if one has permission , we use AND operator &, any non-zero value means true 
+
+if(per & show)  //the result will be the reslt of AND between Per(7) and Show (1)
+Perceed()	// 0111
+		// 0001 Doing AND , result will be 0001 , which is 1 ( any non-zero is true , also 1 is the number of show)
+		// so the if conclude to true 
+
+
+
+
+//another way to check 
+if((per & add) == add) 
+Perceed()
+
+
+//if we want to check if has two permissions 
+int PermissionsWeChecking = show | add ;
+
+if((per & PermissionWeChecking ) == PermissionWeChecking)  //will return false if onyl has one of the two or non 
+Perceed()
+
+
+//to give all permissions , we either add all the above permissions to per or make another value AllPermissions =-1
+//and assgin per = AllPermissions
+
+-1 in binary is all 1s (1111 1111 1111 ) so if you tried checking for any permission , it will always result in true
