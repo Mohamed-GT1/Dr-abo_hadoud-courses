@@ -1,0 +1,42 @@
+#include <iostream>
+#include"MyLib.h"
+using namespace std;
+
+class Person
+{
+private: //private means accessible only within the class , no outside
+	int var1=5;
+
+	int func1()
+	{
+		return 10;
+	}
+
+
+protected: //protected means accessible only within the class and the classes that inherits from this class , no outside 
+	int var2 = 20;	
+
+	double func2()
+	{
+		return 45.7;
+	}
+
+public: //public means accessible within the class and the classes that inherits from this class and accessible from outside
+	int var3 = 100; //anyone who creates an object from the class will only see the members declared public and only public
+	int func3()
+	{
+		return 10000;
+	}
+
+
+};
+
+int main()
+{
+	Person person;
+	person.var3 = 2;
+
+	cout << person.func3();
+
+	return 0;
+}

@@ -1,0 +1,45 @@
+#include <iostream>
+#include"MyLib.h"
+using namespace std;
+
+//two very important rules :
+//1. DO NOT MAKE PUBLIC VARIABLES, EVER, always make them private and use public getters and setters 
+//2. for private members , start the name with leading underscore ex: int _age
+
+class Person
+{
+private :
+	string _firstName;
+	string _lastName;
+
+public:
+
+	string GetFirstName() {
+		return _firstName;
+	}
+
+	void SetFirstName(string firstName) {
+		_firstName = firstName;
+	}
+
+	string GetLastName() {
+		return _lastName;
+	}
+
+	void SetLastName(string lastName) {
+		_lastName = lastName;
+	}
+
+
+};
+
+int main()
+{
+	Person person;
+	person.SetFirstName("mohamed");
+	person.SetLastName("gamal");
+
+	cout << person.GetFirstName() << " " << person.GetLastName();
+
+	return 0;
+}

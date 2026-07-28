@@ -1,0 +1,46 @@
+each instance of a class have its own space in memory , except for member functions , which is shared among all
+instances of the same class , as its unified so no need for reserving a space for the functions for every object
+while they are all the same
+
+details : 
+
+
+
+When you instantiate a C++ class, memory allocation splits cleanly between data and logic:
+
+### 1. Object Memory (Unique per Instance)
+
+Every instance gets its own dedicated memory block in the stack or heap to store its **member variables** (data fields). If Class `A` has an `int x`, then object `a1` and object `a2` will each have their own distinct memory address for `x`. Modifying `a1.x` will never alter `a2.x`.
+
+### 2. Member Function Memory (Shared globally)
+
+Member functions live in the **Code Segment (Text Segment)** of compiled memory. There is only **one copy** of each function's machine code, regardless of whether you create 0, 1, or 10,000 instances of the class.
+
+---
+
+### How do shared functions know which instance called them?
+
+When you execute `a1.myFunction()`, the compiler implicitly passes the address of the specific instance (`&a1`) to the function as a hidden first parameter: the **`this` pointer**.
+
+Under the hood, the compiler essentially transforms this:
+
+```cpp
+// What you write:
+a1.myFunction(42);
+
+// How the compiler executes it:
+Class_myFunction(&a1, 42);
+
+```
+
+Inside the function, any access to member variables is implicitly routed through `this->variableName`, ensuring the shared code operates on the correct instance's unique memory space.
+
+---
+
+### Key Exceptions & Nuances
+
+While the general rule holds, keep these specific cases in mind:
+
+* **Static Member Variables:** Static data members are *not* stored inside instances. Like functions, only one copy exists in memory (in the Data Segment), shared across all instances.
+* **Virtual Functions & `vptr`:** If a class contains `virtual` functions, each object instance carries a hidden pointer (usually called `vptr`) pointing to a shared Virtual Method Table (`vtable`). This adds the size of a pointer (typically 8 bytes on 64-bit systems) to each instance's memory footprint.
+* **Empty Classes:** In C++, an empty class instance still occupies at least **1 byte** of memory. This ensures every distinct object has a unique memory address (`&a1 != &a2`).

@@ -1,0 +1,48 @@
+#include <iostream>
+#include"MyLib.h"
+using namespace std;
+
+class Person
+{
+private :
+	string _firstName;
+	string _lastName;
+	int _ID = 155342; //i want to make the id to be readonly, how do i do that ? by only making a get property and no set property
+
+public:
+
+	int GetID() {
+		return _ID;
+	}
+
+
+	string GetFirstName() {
+		return _firstName;
+	}
+
+	void SetFirstName(string firstName) {
+		_firstName = firstName;
+	}
+
+	string GetLastName() {
+		return _lastName;
+	}
+
+	void SetLastName(string lastName) {
+		_lastName = lastName;
+	}
+
+
+};
+
+int main()
+{
+	Person person;
+	person.SetFirstName("mohamed");
+	person.SetLastName("gamal");
+
+	cout << person.GetFirstName() << " " << person.GetLastName();
+	cout << endl << "the ID : " << person.GetID();
+
+	return 0;
+}

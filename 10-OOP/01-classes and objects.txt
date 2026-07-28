@@ -1,0 +1,35 @@
+#include <iostream>
+#include"MyLib.h"
+using namespace std;
+
+class Person
+{
+	//the default access modifier for the members is private, which means it cannot be accessed outside the class 
+	int x;
+
+	//or you can explicitly write its private 
+private :
+	int y;
+
+public:
+	string firstName;
+	string lastName;
+
+	
+	string GetFullName() {
+		return firstName + " " + lastName;
+	}
+
+
+};
+
+int main()
+{
+	Person person;
+	person.firstName = "Mohamed";
+	person.lastName = "Gamal";
+	
+	cout<<person.GetFullName();
+
+	return 0;
+}

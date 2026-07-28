@@ -1,0 +1,55 @@
+Here's my take: **Encapsulation is the practice of bundling data and the methods that operate on that data into a single unit (a class) while restricting direct access to the internal state using getters and setters.**
+
+It is often described as the **"data hiding"** principle of Object-Oriented Programming (OOP).
+
+---
+
+## The Core Concept
+
+Think of an object as a **capsule** (like a pill). Inside the capsule are the object's **state** (private data fields) and **behavior** (methods). The outside world cannot reach directly into the capsule to touch the data; it can only interact with the object through a public interface.
+
+```
+       +------------------------------------+
+       |               CLASS                |
+       |  +------------------------------+  |
+       |  |     PUBLIC INTERFACE         |  |
+       |  |  (Methods / Properties)      |  |
+       |  +--------------+---------------+  |
+       |                 |                  |
+       |                 v                  |
+       |  +------------------------------+  |
+       |  |       PRIVATE STATE          |  |
+       |  |      (Fields / Variables)    |  |
+       |  +------------------------------+  |
+       +------------------------------------+
+
+```
+
+---
+
+## Why Use Encapsulation?
+
+### 1. Invariant Protection & Validation
+
+If fields are public, anyone can set them to illegal values. Encapsulation lets you enforce rules via accessors (setters or properties).
+
+
+
+### 2. Implementation Hiding & Flexibility
+
+You can change *how* data is stored or calculated internally without breaking any external code that uses your class.
+
+If you start with storing `_firstName` and `_lastName` separately, but later decide to store a single string or compute full names dynamically, the calling code doesn't need to change:
+
+
+
+### 3. Reduced System Complexity
+
+By exposing only necessary public methods and hiding low-level details, you reduce cognitive load. A developer calling your class only needs to know *what* methods to call, not *how* they work under the hood.
+
+---
+
+## Encapsulation Across Access Modifiers
+
+Encapsulation is enforced using access modifiers.
+
