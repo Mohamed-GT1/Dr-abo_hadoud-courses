@@ -1,0 +1,21 @@
+A **GUID** (**G**lobally **U**nique **I**dentifier) is a 128-bit reference number used in software to uniquely identify data across systems without needing a central authority to keep track of generated IDs.
+
+You’ll often see it represented as a string of 32 hexadecimal characters divided by hyphens into five groups (in an 8-4-4-4-12 format):
+
+`c9bf9e57-1685-4c89-bafb-ff5d630ba05a`
+
+---
+
+### Key Properties
+
+* **Uniqueness without Coordination:** Because of how they are generated, two systems can independently create GUIDs at the exact same millisecond without checking with each other, and the odds of them generating the same value are practically zero.
+* **Massive Value Space:** A 128-bit number allows for $2^{128}$ (around $3.4 \times 10^{38}$) unique combinations. To put that in perspective, you could generate billions of GUIDs every second for centuries before facing a realistic chance of a collision.
+* **GUID vs. UUID:** The terms are effectively interchangeable. Microsoft popularized **GUID**, while the broader industry standard (RFC 4122) refers to it as a **UUID** (Universally Unique Identifier).
+
+---
+
+### Common Uses
+
+* **Database Primary Keys:** Useful when records are created across multiple distributed servers or on client devices before being synced to a central database.
+* **Session & Token Tracking:** Tracking user sessions, file uploads, or API requests securely.
+* **Component Identifiers:** Used extensively under the hood in operating systems (like Windows registry entries) and frameworks (like .NET or COM) to identify interfaces and components.

@@ -1,0 +1,53 @@
+**XML** (Extensible Markup Language) is a simple, text-based format designed to store and transport structured data in a way that is readable by both humans and computers.
+
+Think of it as a custom blueprint for describing information: unlike HTML, which uses pre-defined tags to tell a browser *how data should look* (like `<h1>` for a heading), XML lets developers define their own tags to describe *what data actually is*.
+
+---
+
+### Basic Structure of XML
+
+XML organizes data hierarchically using opening and closing tags, similar to a tree structure:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<user>
+    <id>108</id>
+    <username>alex99</username>
+    <email>alex@example.com</email>
+    <roles>
+        <role>Developer</role>
+        <role>Admin</role>
+    </roles>
+</user>
+
+```
+
+#### Core Syntax Rules
+
+* **Custom Tags:** You define tags based on your domain needs (`<user>`, `<email>`, `<order>`).
+* **Strict Closing Tags:** Every opening tag (e.g., `<user>`) must have a matching closing tag (`</user>`).
+* **Case Sensitivity:** Tags like `<User>` and `<user>` are treated as completely different tags.
+* **Single Root Element:** All content must be enclosed within one overarching top-level element (in the example above, `<user>`).
+* **Attributes:** Elements can also hold metadata via key-value attributes inside the tag: `<user id="108" status="active">`.
+
+---
+
+### XML vs. JSON
+
+While JSON is the primary data format used in modern web APIs, XML was the dominant standard for years and remains heavily used across enterprise systems.
+
+Here is how the same user object looks in both formats:
+
+| Format | Syntax Example | Key Characteristics |
+| --- | --- | --- |
+| **XML** | `<user><name>Alex</name></user>` | Verbose, supports schemas/validation (XSD), supports comments and attributes. |
+| **JSON** | `{"user": {"name": "Alex"}}` | Lightweight, native to JavaScript, simpler to parse for modern web/mobile apps. |
+
+---
+
+### Where XML Is Used Today
+
+* **Enterprise & Legacy APIs:** Older web service protocols like **SOAP** (Simple Object Access Protocol) exclusively use XML for messaging contracts.
+* **Configuration Files:** Frameworks and software suites frequently use XML for system configuration (e.g., C# `.csproj` or `App.config` files, Java `pom.xml`, or Android layout XML files).
+* **Document Formats:** Modern office files (`.docx`, `.xlsx`, `.pptx`) are actually zipped archives containing XML documents under the hood (Office Open XML format).
+* **RSS Feeds & Web Sitemaps:** Search engines read XML sitemaps (`sitemap.xml`) to crawl website URLs and index pages efficiently.
