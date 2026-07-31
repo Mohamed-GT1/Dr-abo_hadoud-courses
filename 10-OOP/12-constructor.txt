@@ -1,0 +1,35 @@
+#include <iostream>
+#include"MyLib.h"
+using namespace std;
+
+class Employee {
+private:
+	string _name;
+	int _age;
+	int _salary;
+	string _ID;
+public:
+
+	Employee(string name,string id,int age,int salary) {
+
+		_name = name;
+		_ID = id;
+		_salary = salary;
+		_age = age;
+	}
+
+	void PrintDetails() {
+		cout << "name : " << _name << endl;
+		cout << "ID : " << _ID << endl;
+		cout << "age : " << _age << endl;
+		cout << "salary : " << _salary << endl;
+	}
+};
+
+int main()
+{
+	Employee employee("mohamed","122342",21,35000);
+	employee.PrintDetails();
+
+	return 0;
+}

@@ -1,0 +1,141 @@
+#include <iostream>
+#include"MyLib.h"
+using namespace std;
+
+class Employee {
+private:
+	string _firstName,_lastName,_fullName,_phoneNumber,_email,_title,_department;
+	int _ID,_salary;
+
+	string GetFullName() {
+		return _firstName + " " + _lastName;
+	}
+
+public:
+
+	void SetFirstName(string firstName) {
+		_firstName = firstName;
+	}
+
+	string GetFirstName() {
+		return _firstName;
+	}
+	__declspec(property(get = GetFirstName, put = SetFirstName)) string FirstName;
+
+	void SetTitle(string title) {
+		_title = title;
+	}
+
+	string GeTitle() {
+		return _title;
+	}
+	__declspec(property(get = GetTitle, put = SetTitle)) string Title;
+
+	void SetDepartment(string department) {
+		_department = department;
+	}
+
+	string GetDepartment() {
+		return _department;
+	}
+	__declspec(property(get = GetDepartment, put = SetDepartment)) string Department;
+
+	void SetSalary(int salary ) {
+		_salary = salary;
+	}
+
+	int GetSalary() {
+		return _salary;
+	}
+	__declspec(property(get = GetSalary, put = SetSalary)) int Salary;
+
+	void SetLastName(string LastName) {
+		_firstName = LastName;
+	}
+
+	string GetLastName() {
+		return _lastName;
+	}
+
+	__declspec(property(get = GetLastName, put = SetLastName)) string LastName;
+
+	void SetEmail(string email) {
+		_email = email;
+	}
+
+	string GetEmail() {
+		return _email;
+	}
+
+	__declspec(property(get = GetEmail, put = SetEmail)) string Email;
+
+	void SetphoneNumber(string phoneNumber) {
+		_phoneNumber = phoneNumber;
+	}
+
+	string GetphoneNumber() {
+		return _phoneNumber;
+	}
+
+	__declspec(property(get = GetphoneNumber, put = SetphoneNumber)) string phoneNumber;
+
+	int GetID() {
+		return _ID;
+	}
+	__declspec(property(get = GetID)) int ID;
+
+	string GetFullNamed() {
+		return _fullName;
+	}
+	__declspec(property(get = GetFullNamed)) string FullName;
+
+	Employee(int ID, string firstName, string lastName, string phoneNumber, string email,string title,string department,int salary) {
+		_ID = ID;
+		_firstName = firstName;
+		_lastName = lastName;
+		_phoneNumber = phoneNumber;
+		_email = email;
+		_fullName = GetFullName();
+		_department = department;
+		_title = title;
+		_salary = salary;
+	}
+
+	void SendEmail(string subject, string body) {
+		cout << "the following message is sent to the email : " << _email << endl;
+		cout << "subject : " << subject << endl;
+		cout << "body : " << body << endl;
+	}
+
+	void SendSms(string message) {
+		cout << "the following message is sent to the phone number : " << _phoneNumber<<endl;
+		cout << "message : " << message<<endl;
+
+	}
+
+	void PrintDetails() {
+		cout << "==========================\n";
+		cout << "first name : " << _firstName<<endl;
+		cout << "last name : " << _lastName<<endl;
+		cout << "full name : " << _fullName<<endl;
+		cout << "phone number : " << _phoneNumber<<endl;
+		cout << "email : " << _email<<endl;
+		cout << "ID : " << _ID<<endl;
+		cout << "salary : " << _salary<<endl;
+		cout << "title : " << _title<<endl;
+		cout << "department : " << _department<<endl;
+		cout << "==========================\n";
+	}
+
+
+};
+
+int main()
+{
+
+	Employee person(7786,"mohamed","gamal","01148386634","mohamed@gmail.com","backend developer","development",12000);
+	person.PrintDetails();
+
+
+	return 0;
+}

@@ -1,0 +1,100 @@
+#include <iostream>
+#include"MyLib.h"
+using namespace std;
+
+class Calculator {
+private:
+	int _number = 0;
+	int _result = 0;
+	string _op = "";
+	int _numRe=0;
+
+public:
+	void PrintResult() {
+		cout << "the result after " << _op << " ";
+
+		if (_op != "clear" && _op != "canceling last operation")
+			cout << _number;
+
+		cout<< " : " << _result << endl;;
+	}
+
+	void Add(int num) {
+		_numRe = _result;
+		_op = "adding";
+		_result += num;
+
+		_number = num;
+	}
+
+	void Subtract(int num) {
+		_numRe = _result;
+		_op = "subtracting";
+		_result -= num;
+
+		_number = num;
+	}
+
+	void Divide(int num) {
+		_numRe = _result;
+
+		if (num == 0)
+			num = 1;
+
+		_op = "dividing";
+
+		_result /= num;
+
+		_number = num;
+	}
+
+	void multiply(int num) {
+		_numRe = _result;
+
+		_op = "multiply";
+
+		_result *= num;
+
+		_number = num;
+	}
+
+	void Clear() {
+		_numRe = _result;
+
+		_op = "clear";
+
+		_result = 0;
+	}
+
+	void CancelLastOperation() {
+
+		_op = "canceling last operation";
+		_result = _numRe;
+
+	}
+};
+
+int main()
+{
+	Calculator calculator;
+
+	calculator.Add(10);
+	calculator.PrintResult();
+
+	calculator.multiply(50);
+	calculator.PrintResult();
+
+	calculator.Divide(2);
+	calculator.PrintResult();
+
+	calculator.Subtract(5);
+	calculator.PrintResult();
+
+	calculator.Clear();
+	calculator.PrintResult();
+
+	calculator.CancelLastOperation();
+	calculator.PrintResult();
+
+	return 0;
+}

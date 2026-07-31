@@ -1,0 +1,66 @@
+#include <iostream>
+#include"MyLib.h"
+using namespace std;
+
+
+
+class something {
+
+public:
+	//below is static function , its a class-level function which means its tied to the class itself and shared among
+	//all objects. you do not need an object to call it , you can call it through the class name directly
+	
+	//VERY IMPORTANT : static methods can only acess static members , it cannot access any member that is not static inside it
+	// BUT non-static/object-related methods can acess both static and non-static members
+	
+	
+	static int function1() {
+		return 10;
+	}
+
+	int function2() {
+		return 20;
+	}
+
+
+	int y = 8;
+
+	//below will give error
+	/*static int function3() {
+		return y; 
+	}*/
+
+	static const int x = 8;
+
+	static int function3() {
+		return x;
+	}
+	
+	int function4() {
+		return x;
+	}
+
+	
+};
+
+
+int main()
+{
+	cout<<something::function1()<<endl;
+
+	//or you can call it though an object
+	something a;
+	cout<<a.function1()<<endl;
+
+
+
+	//will give error bec function2 is not static , thus it needs an object to access it
+	//cout<<something::function2()
+
+
+	cout << something::function3() << endl;
+	cout << a.function4() << endl;
+
+
+	return 0;
+}

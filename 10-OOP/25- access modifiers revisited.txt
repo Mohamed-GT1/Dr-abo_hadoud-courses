@@ -1,0 +1,54 @@
+#include <iostream>
+#include"MyLib.h"
+using namespace std;
+class something {
+private : 
+	int private_var1 = 5;
+	string private_func1() {
+		return "hi";
+	}
+
+protected:
+	int protected_var2 = 10;
+	string protected_func2() {
+		return "rich";
+	}
+
+public :
+	int public_var3 = 90;
+	string public_func3() {
+		return "SYBAU";
+	}
+
+};
+
+class Thing : public something {
+
+	void function5() {
+		//can access the public members of the superclass 
+		cout << something::public_var3 << endl;
+		cout << something::public_func3() << endl;
+		cout << "==============\n";
+
+		//and can access the protected members of the superclass
+		cout << something::protected_var2 << endl;
+		cout << something::protected_func2() << endl;
+
+		//but cant access the private members of the super class , but i have memory allocated for them tho because
+		// i inherited them ! but cant access them here in this code segment
+		//cout<<something::private_var1
+	}
+};
+
+int main()
+{
+	//but here , outside the class code segment,using an object of a class, i can only acess the public members only,
+	//but what if i want to acess something that is private or public ?? 
+	//you make a public method that you access the private or protected inside it and call the public method outside
+
+	Thing a;
+	a.public_func3();
+	cout << a.public_var3 << endl;
+
+	return 0;
+}

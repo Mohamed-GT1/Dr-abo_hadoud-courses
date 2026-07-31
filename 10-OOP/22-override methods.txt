@@ -1,0 +1,183 @@
+#include <iostream>
+#include"MyLib.h"
+using namespace std;
+
+class Person {
+private:
+	string _firstName,_lastName,_fullName,_phoneNumber,_email;
+	int _ID;
+
+	string GetFullName() {
+		return _firstName + " " + _lastName;
+	}
+
+public:
+
+	Person() {
+
+	}
+
+	Person(int ID, string firstName, string lastName, string phoneNumber, string email) {
+		_ID = ID;
+		_firstName = firstName;
+		_lastName = lastName;
+		_phoneNumber = phoneNumber;
+		_email = email;
+		_fullName = GetFullName();
+	}
+
+
+	void SetFirstName(string firstName) {
+		_firstName = firstName;
+	}
+
+	string GetFirstName() {
+		return _firstName;
+	}
+	__declspec(property(get = GetFirstName, put = SetFirstName)) string FirstName;
+
+	void SetLastName(string LastName) {
+		_lastName = LastName;
+	}
+
+	string GetLastName() {
+		return _lastName;
+	}
+
+	__declspec(property(get = GetLastName, put = SetLastName)) string LastName;
+
+	void SetEmail(string email) {
+		_email = email;
+	}
+
+	string GetEmail() {
+		return _email;
+	}
+
+	__declspec(property(get = GetEmail, put = SetEmail)) string Email;
+
+	void SetphoneNumber(string phoneNumber) {
+		_phoneNumber = phoneNumber;
+	}
+
+	string GetphoneNumber() {
+		return _phoneNumber;
+	}
+
+	__declspec(property(get = GetphoneNumber, put = SetphoneNumber)) string phoneNumber;
+
+	int GetID() {
+		return _ID;
+	}
+	__declspec(property(get = GetID)) int ID;
+
+	string GetFullNamed() {
+		return _fullName;
+	}
+	__declspec(property(get = GetFullNamed)) string FullName;
+
+
+	void SendEmail(string subject, string body) {
+		cout << "the following message is sent to the email : " << _email << endl;
+		cout << "subject : " << subject << endl;
+		cout << "body : " << body << endl;
+	}
+
+	void SendSms(string message) {
+		cout << "the following message is sent to the phone number : " << _phoneNumber<<endl;
+		cout << "message : " << message<<endl;
+
+	}
+
+	void PrintDetails() {
+		cout << "=====================\n";
+		cout << "first name : " << _firstName<<endl;
+		cout << "last name : " << _lastName<<endl;
+		cout << "full name : " << _fullName<<endl;
+		cout << "phone number : " << _phoneNumber<<endl;
+		cout << "email : " << _email<<endl;
+		cout << "ID : " << _ID<<endl;
+		cout << "=====================\n";
+	}
+
+
+};
+ //have to write public here ,
+class Employee : public Person {
+private:
+	string _title, _department;
+	int _salary;
+
+public:
+	//we call the base class constructor and pass it the values we take from the subclass constructor to initiate the 
+	//inherited data members
+	Employee(int id ,string firstName,string lastName,string phoneNumber,string email,string title, string department, int salary)
+		: Person(id,firstName,lastName,phoneNumber,email)
+	{
+		_department = department;
+		_title = title;
+		_salary = salary;
+	}
+
+	void SetDepartment(string depart) {
+		_department = depart;
+	}
+
+	string GetDepartment() {
+		return _department;
+	}
+	void SetTitle(string title) {
+		_title = title;
+	}
+
+	string GetTitle() {
+		return _title;
+	}
+	void SetSalary(int salary) {
+		_salary = salary;
+	}
+
+	int GetSalary() {
+		return _salary;
+	}
+
+	//to override a method from the base class , just re-implement it again with the same signature
+	void PrintDetails() {
+
+		cout << "hi , i have overridden the PrintDetails() function of the base class\n";
+
+		//you can call the base class orignal non-overridden method like this , if you wish to call it first and do other things
+		//Person::PrintDetails();
+
+		//here i will just do the code all over again , notice we used getters because the orignal variables are 
+		//private meaning only the superclass(person) can access it while the getters are public 
+
+		cout << "=====================\n";
+		cout << "first name   : " << Person::GetFirstName() << endl;
+		cout << "last name    : " << Person::GetLastName() << endl;
+		cout << "full name    : " << Person::GetFullNamed() << endl;
+		cout << "phone number : " << Person::GetphoneNumber() << endl;
+		cout << "email        : " << Person::GetEmail() << endl;
+		cout << "ID           : " << Person::GetID() << endl;
+		cout << "title        : " << _title << endl;
+		cout << "department   : " << _department << endl;
+		cout << "salary       : " << _salary << endl;
+		cout << "=====================\n";
+
+
+	}
+
+};
+int main()
+{
+
+	Employee emp(10, "mohamed", "gamal", "0103563728", "mohamed@gmail.com", "backend dev", "development", 12000);
+
+	emp.PrintDetails();
+	cout << endl;
+
+
+	
+
+	return 0;
+}

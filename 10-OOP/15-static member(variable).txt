@@ -1,0 +1,45 @@
+#include <iostream>
+#include"MyLib.h"
+using namespace std;
+
+
+
+class something {
+
+public:
+	int var;
+
+	//static variable is shared among all objects of same class, if one change its value then all sees the change
+	// and only one created ,unlike var variable above , if 5 objects created , there will be 5 var amd 1 counter
+	//also belongs to the class , if all objects destroyed , it wont be destroyed, it lasts the program's life
+	static int counter;
+
+	something() {
+		counter++;
+		
+	}
+
+	void Print() {
+		cout << "var : " << var << endl;
+		cout << "counter : " << counter << endl;
+	}
+};
+int something::counter = 0; //a mandatory line outside the class, you have to initialize the static member before any function 
+
+
+int main()
+{
+	something a, b, c;
+
+	a.var = 5;
+	b.var = 10;
+	c.var = 15;
+
+	a.Print();
+	b.Print();
+	c.Print();
+	//can also access variable from the class name directly without object 
+	//something::counter = 7;
+
+	return 0;
+}

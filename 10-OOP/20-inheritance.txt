@@ -1,0 +1,159 @@
+#include <iostream>
+#include"MyLib.h"
+using namespace std;
+
+class Person {
+private:
+	string _firstName,_lastName,_fullName,_phoneNumber,_email;
+	int _ID;
+
+	string GetFullName() {
+		return _firstName + " " + _lastName;
+	}
+
+public:
+
+	Person() {
+
+	}
+
+	Person(int ID, string firstName, string lastName, string phoneNumber, string email) {
+		_ID = ID;
+		_firstName = firstName;
+		_lastName = lastName;
+		_phoneNumber = phoneNumber;
+		_email = email;
+		_fullName = GetFullName();
+	}
+
+
+	void SetFirstName(string firstName) {
+		_firstName = firstName;
+	}
+
+	string GetFirstName() {
+		return _firstName;
+	}
+	__declspec(property(get = GetFirstName, put = SetFirstName)) string FirstName;
+
+	void SetLastName(string LastName) {
+		_lastName = LastName;
+	}
+
+	string GetLastName() {
+		return _lastName;
+	}
+
+	__declspec(property(get = GetLastName, put = SetLastName)) string LastName;
+
+	void SetEmail(string email) {
+		_email = email;
+	}
+
+	string GetEmail() {
+		return _email;
+	}
+
+	__declspec(property(get = GetEmail, put = SetEmail)) string Email;
+
+	void SetphoneNumber(string phoneNumber) {
+		_phoneNumber = phoneNumber;
+	}
+
+	string GetphoneNumber() {
+		return _phoneNumber;
+	}
+
+	__declspec(property(get = GetphoneNumber, put = SetphoneNumber)) string phoneNumber;
+
+	int GetID() {
+		return _ID;
+	}
+	__declspec(property(get = GetID)) int ID;
+
+	string GetFullNamed() {
+		return _fullName;
+	}
+	__declspec(property(get = GetFullNamed)) string FullName;
+
+
+	void SendEmail(string subject, string body) {
+		cout << "the following message is sent to the email : " << _email << endl;
+		cout << "subject : " << subject << endl;
+		cout << "body : " << body << endl;
+	}
+
+	void SendSms(string message) {
+		cout << "the following message is sent to the phone number : " << _phoneNumber<<endl;
+		cout << "message : " << message<<endl;
+
+	}
+
+	void PrintDetails() {
+		cout << "=====================\n";
+		cout << "first name : " << _firstName<<endl;
+		cout << "last name : " << _lastName<<endl;
+		cout << "full name : " << _fullName<<endl;
+		cout << "phone number : " << _phoneNumber<<endl;
+		cout << "email : " << _email<<endl;
+		cout << "ID : " << _ID<<endl;
+		cout << "=====================\n";
+	}
+
+
+};
+//employee will inherit everything from the base class it inherits from which is person, getting all the data and function //members of the base class 
+ //have to write public here , and have to make a second paramterless constructor in the base class (will solve this later)
+class Employee : public Person {
+private:
+	string _title, _department;
+	int _salary;
+
+public:
+
+	void SetDepartment(string depart) {
+		_department = depart;
+	}
+
+	string GetDepartment() {
+		return _department;
+	}
+	void SetTitle(string title) {
+		_title = title;
+	}
+
+	string GetTitle() {
+		return _title;
+	}
+	void SetSalary(int salary) {
+		_salary = salary;
+	}
+
+	int GetSalary() {
+		return _salary;
+	}
+
+
+
+};
+int main()
+{
+
+	Employee emp;
+
+	emp.FirstName = "omar";
+	emp.LastName = "khaled";
+	emp.phoneNumber = "016453654627";
+	emp.SetTitle("manager");
+	emp.SetSalary(9000);
+	emp.SetDepartment("managment");
+
+	emp.PrintDetails();
+	cout << endl;
+
+	cout << "the department of the employee : "<<emp.GetTitle()<<endl;
+	cout << "the salary of the employee : "<<emp.GetSalary()<<endl;
+	
+
+	return 0;
+}

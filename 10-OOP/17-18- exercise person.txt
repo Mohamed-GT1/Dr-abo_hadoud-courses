@@ -1,0 +1,115 @@
+#include <iostream>
+#include"MyLib.h"
+using namespace std;
+
+class Person {
+private:
+	string _firstName,_lastName,_fullName,_phoneNumber,_email;
+	int _ID;
+
+	string GetFullName() {
+		return _firstName + " " + _lastName;
+	}
+
+public:
+
+	void SetFirstName(string firstName) {
+		_firstName = firstName;
+	}
+
+	string GetFirstName() {
+		return _firstName;
+	}
+	__declspec(property(get = GetFirstName, put = SetFirstName)) string FirstName;
+
+	void SetLastName(string LastName) {
+		_firstName = LastName;
+	}
+
+	string GetLastName() {
+		return _lastName;
+	}
+
+	__declspec(property(get = GetLastName, put = SetLastName)) string LastName;
+
+	void SetEmail(string email) {
+		_email = email;
+	}
+
+	string GetEmail() {
+		return _email;
+	}
+
+	__declspec(property(get = GetEmail, put = SetEmail)) string Email;
+
+	void SetphoneNumber(string phoneNumber) {
+		_phoneNumber = phoneNumber;
+	}
+
+	string GetphoneNumber() {
+		return _phoneNumber;
+	}
+
+	__declspec(property(get = GetphoneNumber, put = SetphoneNumber)) string phoneNumber;
+
+	int GetID() {
+		return _ID;
+	}
+	__declspec(property(get = GetID)) int ID;
+
+	string GetFullNamed() {
+		return _fullName;
+	}
+	__declspec(property(get = GetFullNamed)) string FullName;
+
+	Person(int ID, string firstName, string lastName, string phoneNumber, string email) {
+		_ID = ID;
+		_firstName = firstName;
+		_lastName = lastName;
+		_phoneNumber = phoneNumber;
+		_email = email;
+		_fullName = GetFullName();
+	}
+
+	void SendEmail(string subject, string body) {
+		cout << "the following message is sent to the email : " << _email << endl;
+		cout << "subject : " << subject << endl;
+		cout << "body : " << body << endl;
+	}
+
+	void SendSms(string message) {
+		cout << "the following message is sent to the phone number : " << _phoneNumber<<endl;
+		cout << "message : " << message<<endl;
+
+	}
+
+	void PrintDetails() {
+		cout << "=====================\n";
+		cout << "first name : " << _firstName<<endl;
+		cout << "last name : " << _lastName<<endl;
+		cout << "full name : " << _fullName<<endl;
+		cout << "phone number : " << _phoneNumber<<endl;
+		cout << "email : " << _email<<endl;
+		cout << "ID : " << _ID<<endl;
+		cout << "=====================\n";
+	}
+
+
+};
+
+int main()
+{
+
+	Person person(7786,"mohamed","gamal","01148386634","mohamed@gmail.com");
+	person.PrintDetails();
+
+
+	person.SendEmail("money","where is my money you fuckin bitch");
+
+	cout<<endl;
+	person.SendSms("please answer your phone before i touch you");
+
+	
+
+	return 0;
+}
