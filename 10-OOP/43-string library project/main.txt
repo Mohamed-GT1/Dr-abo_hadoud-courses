@@ -1,0 +1,22 @@
+#pragma warning (disable : 4996)
+#include <iostream>
+#include"MyLib.h"
+#include"clsString.h"
+
+using namespace std;
+int main()
+{
+
+
+	clsString s("mohamed gamal");
+
+	
+	cout<<clsString::CountVowel("what is up ya niggas ");
+
+
+	return 0;
+
+
+
+}
+

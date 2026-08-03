@@ -1,0 +1,30 @@
+#include <iostream>
+#include"MyLib.h"
+#include"Person.h"
+#include<vector>
+using namespace std;
+class Number {
+public:
+	int x ;
+	Number(int x) {
+		this->x = x;
+	}
+	void print() {
+		cout << x << endl;
+	}
+};
+
+
+int main()
+{
+	vector<Number> numbers;
+	for (int i = 1; i <= 5; i++) {
+		numbers.push_back(Number(i)); // Number number(i) first object creation , then doing number = Number(i) for re-assigning a new object , Number(i) creates an object and then gets passed the variable "number" using "="  , but here we stored it in the vector instead 
+	}
+
+	for (Number n : numbers) {
+		n.print();
+	}
+	
+	return 0;
+}

@@ -1,0 +1,48 @@
+#include <iostream>
+#include"MyLib.h"
+using namespace std;
+class Person {
+public:
+	void virtual Print() {
+		cout << "hi im a person \n";
+	}
+
+};
+
+class student : public Person {
+public:
+	void Print() override{
+		cout << "hi im a student\n";
+	}
+};
+class employee : public Person {
+public:
+	void Print() override {
+		cout << "hi im an employee\n";
+	}
+};
+int main()
+{
+	employee emp1;
+	student st1;
+	//this is called static-early binding,faster and done at compile time 
+	emp1.Print();
+	st1.Print();
+
+	Person* person1 = &emp1;  
+	Person* person2 = &st1;  
+	//this is called dynamic-late binding , slower in a very small margin and done at runtime  
+	person1->Print();
+	person2->Print();
+
+	//dynamic-binding requies both virtual keyword and using a pointer 
+	
+	//only virtual and no pointer -> static, as it looks at the type of the variable directly and knows the function address
+	//pointer and no virtual ->static, looks at the type of variable and jumps straight to the function address 
+	//of the type of the variable poiner even though we meant another address , its still static  
+
+	//while using both pointer and virtual requires the compiler to make a table to look at runtime which object gets assigned
+	//to the pointer to then goes to the object function address
+	
+	return 0;
+}

@@ -1,0 +1,31 @@
+#include <iostream>
+#include"MyLib.h"
+#include"Person.h"
+#include<vector>
+using namespace std;
+class Number {
+public:
+	int x ;
+	Number(int x) {
+		this->x = x;
+	}
+	void print() {
+		cout << x << endl;
+	}
+
+	Number() {
+
+	}
+};
+
+
+int main()
+{
+	Number numbers[] = { Number(10),Number(20),Number(30) };
+
+	for (Number n : numbers) {
+		n.print();
+	}
+	
+	return 0;
+}

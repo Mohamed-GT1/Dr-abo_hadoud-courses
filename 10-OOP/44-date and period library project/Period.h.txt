@@ -1,0 +1,117 @@
+#pragma once
+#include<iostream>
+#include<string>
+#include<iomanip>
+#include"MyLib.h"
+#include"clsString.h"
+#include<vector>
+#include"Date.h"
+class Period
+{
+private:
+	Date startDate;
+	Date endDate;
+
+public:
+	Period() {
+		startDate = Date::GetSystemDate();
+		endDate = Date::GetSystemDate();
+	}
+	Period(Date start,Date end) {
+		startDate = start;
+		endDate = end;
+	}
+	Period(string start, string end) {
+		startDate = Date::StringToDate(start);
+		endDate = Date::StringToDate(end);
+	}
+
+
+	static void SwapPeriods(Period& p1, Period& p2) {
+		Date::SwapDates(p1.startDate, p2.startDate);
+		Date::SwapDates(p1.endDate, p2.endDate);
+
+	}
+
+	static bool DoesPeriodsOverlap(Period p1, Period p2) {
+
+		//two periods cannot overlap if the first period ends before the second one starts 
+		if (Date::IsDate1BeforeDate2(p1.endDate, p2.startDate))
+			return false;
+
+		//we assumed in the above line that p1 is before p2 , but what if p2 is the one before ? here we do the same check again
+		if (Date::IsDate1BeforeDate2(p2.endDate, p1.startDate))
+			return false;
+
+		//if it turns out that the first come period didnt terminate before the seconds starts , means 100% they overlap
+		return true;
+
+
+
+	}
+
+	static int CalculatePeriodLengthInDays(Period period, bool includeEndDay = false) {
+
+
+		return Date::GetDateDifferenceInDays(period.startDate, period.endDate, includeEndDay);
+	}
+
+	static bool IsDateInPeriod(Period period, Date date) {
+
+		//return !(IsDate1BeforeDate2(date, period.startDate) || IsDate1AfterDate2(date, period.endDate));
+
+		return !(Date::CompareDate1WithDate2(date, period.startDate) == Date::CompareResult::Before
+			||
+			Date::CompareDate1WithDate2(date, period.endDate) == Date::CompareResult::After);
+	}
+
+	bool IsDateInPeriod(Date date) {
+		return Period::IsDateInPeriod(*this,date);
+	}
+
+	static Period ReadPeriod() {
+		Period period;
+		cout << "enter start date :  \n";
+		period.startDate = Date::ReadDate();
+		cout << "\nenter end date :  \n";
+		period.endDate = Date::ReadDate();
+
+		return period;
+
+	}
+
+	static int CountOverlappedDaysBetweenPeriods(Period period1, Period period2) {
+
+		if (!DoesPeriodsOverlap(period1, period2))
+			return 0;
+
+		if (Date::IsDate1BeforeDate2(period2.startDate, period1.startDate))  //make the first come period the first period
+			SwapPeriods(period1, period2);							   //in case period 2 was the one who came fisrt
+
+		Date tempDateStart = period2.startDate; //takes the later start date 
+		Date tempDateEnd;
+		int counter = 0;
+
+		if (Date::IsDate1BeforeDate2(period1.endDate, period2.endDate))
+			tempDateEnd = period1.endDate;  //and here take the early end date
+		else
+			tempDateEnd = period2.endDate;
+
+		//this is a way faster method than looping 
+		return Date::GetDateDifferenceInDays2(tempDateStart, tempDateEnd, true);
+
+
+		//this is instead of the above ^ return statement 
+		/*while (IsDate1BeforeDate2(tempDateStart, tempDateEnd)) {
+			counter++;
+			tempDateStart = IncreaseDateByOneDay(tempDateStart);
+		}
+		return ++counter;*/  //increment here to include the end day 
+
+
+
+	}
+
+
+};
+

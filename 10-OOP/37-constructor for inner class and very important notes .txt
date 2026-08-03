@@ -1,0 +1,74 @@
+#include <iostream>
+#include"MyLib.h"
+using namespace std;
+
+class Person {
+
+	class Address {
+	public:
+		string street;
+		string building;
+		string apartment;
+
+		void PrintAddress() {
+			cout << street << endl;
+			cout << building << endl;
+			cout << apartment << endl;
+		}
+		Address() {
+
+		}
+
+		Address(string street_, string building_, string apartment_) {
+			street = street_;
+			building = building_;
+			apartment = apartment_;
+
+		}
+	};
+
+private:
+	string _name;
+	
+
+public:
+	
+	//Address* address
+	
+	Address address; //i was able to do this because i created a second parameterless constructor 
+
+	Person(string name,string street,string building ,string apartment) {
+		
+		address = Address(street, building, apartment); //creates temporarily object , assigns to address , then gets deleted
+		
+		_name = name;
+
+		//address = new Address(street, building, apartment);
+	
+	}
+
+	/*~Person() {
+		delete address;
+	}*/
+	
+};
+
+int main()
+{
+	
+	Person person("mohamed", "adnan street", "building 10", "apart 14");
+	
+	person.address.PrintAddress();
+	
+	return 0;
+}
+
+//IMPORTANT NOTES : 
+//if you created a class using a pointer and the "new" keyword YOU MUST write the destructor explicitly yourself and 
+//put "delete object_name" inside destructor of the class who has "new" keyword created inside it !! in this example its address
+
+//new keyword here is not the same as in c#, to assign a new class object to a variable , use this synatx :
+// address = Address(street, building, apartment); , this is equivalent to address = new Address(street, building, apartment) in c#
+//but only do this when we are assinging a new object to an already defined variable , if the variable is created 
+//for the first time , we write it like this:   Address address(street, building, apartment);
+//using new keyword create things on the heap and risks memory leak and have to use delete and stuff , so be careful with "new"  

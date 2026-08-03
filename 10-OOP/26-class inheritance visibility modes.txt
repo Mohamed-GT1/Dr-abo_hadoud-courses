@@ -1,0 +1,165 @@
+#include <iostream>
+#include <string>
+
+//in short , the visibility mode changes the access modifier of incoming memmers from the base class.the public leaves
+//every membder access modifier as is , the priavte converts every member into a private member inside the derived class
+//and the protected converts them into protected
+
+
+// ============================================================================
+// BASE CLASS
+// ============================================================================
+class Base {
+public:
+    void PublicMethod() {
+        std::cout << "  [Base] PublicMethod called\n";
+    }
+
+protected:
+    void ProtectedMethod() {
+        std::cout << "  [Base] ProtectedMethod called\n";
+    }
+
+private:
+    void PrivateMethod() {
+        std::cout << "  [Base] PrivateMethod called (Only Base can see this)\n";
+    }
+};
+
+
+// ============================================================================
+// 1. PUBLIC INHERITANCE ("is-a" relationship)
+// ============================================================================
+// - Public members of Base    --> Stay PUBLIC in PublicDerived
+// - Protected members of Base --> Stay PROTECTED in PublicDerived
+// - Private members of Base   --> Hidden / Inaccessible directly
+//
+// USE THIS: 99% of the time in C++!
+// ============================================================================
+class PublicDerived : public Base {
+public:
+    void DemonstrateAccess() {
+        std::cout << "\n--- Inside PublicDerived Methods ---\n";
+        PublicMethod();     // OK: Accessible (remains Public)
+        ProtectedMethod();  // OK: Accessible inside subclass (remains Protected)
+        // PrivateMethod(); // ERROR: Base's private members are hidden!
+    }
+};
+
+
+// ============================================================================
+// 2. PROTECTED INHERITANCE (Rare)
+// ============================================================================
+// - Public members of Base    --> Demoted to PROTECTED in ProtectedDerived
+// - Protected members of Base --> Stay PROTECTED in ProtectedDerived
+// - Private members of Base   --> Hidden / Inaccessible directly
+// ============================================================================
+class ProtectedDerived : protected Base {
+public:
+    void DemonstrateAccess() {
+        std::cout << "\n--- Inside ProtectedDerived Methods ---\n";
+        PublicMethod();     // OK: Demoted to Protected, but accessible inside class
+        ProtectedMethod();  // OK: Accessible inside class
+    }
+};
+
+// Demonstrating multi-level access under Protected Inheritance
+class GrandChildOfProtected : public ProtectedDerived {
+public:
+    void TestGrandChild() {
+        // Because Base::PublicMethod became 'protected' inside ProtectedDerived,
+        // child classes of ProtectedDerived CAN still access it!
+        PublicMethod(); // OK!
+    }
+};
+
+
+// ============================================================================
+// 3. PRIVATE INHERITANCE ("implemented-in-terms-of")
+// ============================================================================
+// - Public members of Base    --> Demoted to PRIVATE in PrivateDerived
+// - Protected members of Base --> Demoted to PRIVATE in PrivateDerived
+// - Private members of Base   --> Hidden / Inaccessible directly
+//
+// NOTE: This is the DEFAULT if you forget to write 'public' on a class:
+//       'class PrivateDerived : Base' is identical to writing 'private Base'.
+// ============================================================================
+class PrivateDerived : private Base {
+public:
+    void DemonstrateAccess() {
+        std::cout << "\n--- Inside PrivateDerived Methods ---\n";
+        PublicMethod();     // OK: Accessible inside PrivateDerived
+        ProtectedMethod();  // OK: Accessible inside PrivateDerived
+    }
+};
+
+class GrandChildOfPrivate : public PrivateDerived {
+public:
+    void TestGrandChild() {
+        // PublicMethod(); // ERROR! It was turned into PRIVATE by PrivateDerived.
+                           // Grandchildren can no longer access it!
+    }
+};
+
+
+// ============================================================================
+// 4. COMPOSITION (The Modern Preferred Alternative to Private Inheritance)
+// ============================================================================
+// Instead of privately inheriting Base, just hold an instance of Base as 
+// a private member variable. It's cleaner, easier to maintain, and safer.
+// ============================================================================
+class CompositionExample {
+private:
+    Base baseObj; // Composition: "has-a" relationship
+
+public:
+    void DemonstrateAccess() {
+        std::cout << "\n--- Inside CompositionExample Methods ---\n";
+        baseObj.PublicMethod(); // OK: Uses the public interface of Base
+        // baseObj.ProtectedMethod(); // ERROR: Outside caller can't touch protected
+    }
+};
+
+
+// ============================================================================
+// MAIN FUNCTION: EXTERNAL CALLER TEST
+// ============================================================================
+int main() {
+    std::cout << "==========================================";
+    std::cout << "\n   C++ INHERITANCE VISIBILITY MODES DEMO  ";
+    std::cout << "\n==========================================\n";
+
+    // 1. Testing PUBLIC Inheritance
+    PublicDerived pub;
+    pub.DemonstrateAccess();
+    std::cout << "External Call to PublicDerived:\n";
+    pub.PublicMethod(); // OK: PublicMethod remains Public to external code!
+    // pub.ProtectedMethod(); // ERROR: Protected from external callers!
+
+    // Polymorphism check:
+    Base* ptr = &pub; // OK: A PublicDerived "is-a" Base. Polymorphism works!
+
+
+    // 2. Testing PROTECTED Inheritance
+    ProtectedDerived prot;
+    prot.DemonstrateAccess();
+    std::cout << "External Call to ProtectedDerived:\n";
+    // prot.PublicMethod(); // ERROR: Demoted to protected, external callers blocked!
+    // Base* ptr2 = &prot;  // ERROR: Cannot cast to Base* externally!
+
+
+    // 3. Testing PRIVATE Inheritance
+    PrivateDerived priv;
+    priv.DemonstrateAccess();
+    std::cout << "External Call to PrivateDerived:\n";
+    // priv.PublicMethod(); // ERROR: Demoted to private, external callers blocked!
+    // Base* ptr3 = &priv;  // ERROR: "is-a" relationship is broken!
+
+
+    // 4. Testing COMPOSITION
+    CompositionExample comp;
+    comp.DemonstrateAccess();
+
+    std::cout << "\n==========================================\n";
+    return 0;
+}

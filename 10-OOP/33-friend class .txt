@@ -1,0 +1,35 @@
+#include <iostream>
+#include"MyLib.h"
+using namespace std;
+class A {
+private:
+	int var1 = 10;
+
+public:
+	int var2 = 998;
+
+	friend class B; //making class B a friend to A, meaning it can see and access its private and protected members
+};
+
+class B  {
+public:
+	void Display(A a) {
+		cout << "var 2 which is public : " << a.var2;
+		cout << "\n var 1 which is private : " << a.var1;
+		//without the friend class line i wouldnt be able to access the private var1 in superclass A in the derived class B
+		//only accessible inside the inherited class , outside (through object) it is not accessible
+
+	}
+};
+
+int main()
+{
+	A a;
+	B b;
+	b.Display(a);
+
+	//not accessible from the outside
+	//b.var1 
+
+	return 0;
+}

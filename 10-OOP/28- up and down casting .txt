@@ -1,0 +1,42 @@
+#include <iostream>
+#include"MyLib.h"
+using namespace std;
+class Person {
+public:
+	string name="mohamed";
+
+};
+
+class student : public Person {
+public:
+	string ID = "123421";
+};
+int main()
+{
+	//up casting is casting from derived class to the base class, and it allowed and good 
+	//while down casting is casting from base class to the derived class and its forbidden and cant do it
+
+	//we do the casting with the help of pointers , the pointer of type superclass can be assigned (casted) to an object 
+	//of derived class , we can do this because the derived class have everything the superclass have so no problems 
+	//when we try to access anything later , while the opposite cant do(from super to sub) because the the sub
+	//have addtional stuff not in the super , so we will have problems trying to access stuff
+
+	student student1;
+	cout << student1.name<<endl;
+	cout << student1.ID << endl;
+
+
+	Person* person1 = &student1;
+
+	cout << person1->name << endl;
+	//person1->ID   //invalid line because person does not have an id member in the first place , lost in casting
+
+	Person person2;
+
+	student *student2;
+
+	//student2 = &person2; //error , invalid casting , cant cast derived to base , as student have more information                              //whichthe derived lacks 
+
+	
+	return 0;
+}

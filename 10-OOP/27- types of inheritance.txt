@@ -1,0 +1,8 @@
+Single inheritance
+Multi-level inheritance
+Multiple inheritance
+Hybrid inheritance
+Hierarchical inheritance
+All of the above
+
+the last three should be avoided as it have lots of problems and are complex 

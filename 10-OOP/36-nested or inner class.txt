@@ -1,0 +1,45 @@
+#include <iostream>
+#include"MyLib.h"
+using namespace std;
+
+class Person {
+
+	class Address {
+	public:
+		string street;
+		string building;
+		string apartment;
+
+		void PrintAddress() {
+			cout << street << endl;
+			cout << building << endl;
+			cout << apartment << endl;
+		}
+	};
+
+private:
+	string _name;
+	
+
+public:
+	Address address;
+
+	Person(string name,string street,string building ,string apartment) {
+		_name = name;
+		address.street = street;
+		address.building = building;
+		address.apartment = apartment;
+	}
+	
+};
+
+
+int main()
+{
+	
+	Person person("mohamed", "adnan street", "building 10", "apart 14");
+	
+	person.address.PrintAddress();
+	
+	return 0;
+}

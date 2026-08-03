@@ -1,0 +1,36 @@
+#include <iostream>
+#include"MyLib.h"
+#include"Person.h"
+#include<vector>
+using namespace std;
+class Number {
+public:
+	int x ;
+	Number(int x) {
+		this->x = x;
+	}
+	void print() {
+		cout << x << endl;
+	}
+
+	Number() {
+
+	}
+};
+
+
+int main()
+{
+	int numberOfObjects = 5;
+	Number* numbers;
+	numbers = new Number[numberOfObjects]; //without the default constructor , this wouldnt work 
+
+	for (int i = 0; i < numberOfObjects; i++) {
+		numbers[i] = Number(i);  //re-assigning new objects
+		numbers[i].print();
+	}
+
+	delete[] numbers;
+	
+	return 0;
+}

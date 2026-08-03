@@ -1,0 +1,15 @@
+'practice_course_cpp.exe' (Win32): Loaded 'C:\Users\DELL\source\repos\practice_course_cpp\x64\Debug\practice_course_cpp.exe'. Symbols loaded.
+'practice_course_cpp.exe' (Win32): Loaded 'C:\Windows\System32\ntdll.dll'. Symbol loading disabled by Include/Exclude setting.
+'practice_course_cpp.exe' (Win32): Loaded 'C:\Windows\System32\kernel32.dll'. Symbol loading disabled by Include/Exclude setting.
+'practice_course_cpp.exe' (Win32): Loaded 'C:\Windows\System32\KernelBase.dll'. Symbol loading disabled by Include/Exclude setting.
+'practice_course_cpp.exe' (Win32): Loaded 'C:\Windows\System32\msvcp140d.dll'. Symbol loading disabled by Include/Exclude setting.
+'practice_course_cpp.exe' (Win32): Loaded 'C:\Windows\System32\vcruntime140d.dll'. Symbol loading disabled by Include/Exclude setting.
+'practice_course_cpp.exe' (Win32): Loaded 'C:\Windows\System32\vcruntime140_1d.dll'. Symbol loading disabled by Include/Exclude setting.
+'practice_course_cpp.exe' (Win32): Loaded 'C:\Windows\System32\ucrtbased.dll'. Symbol loading disabled by Include/Exclude setting.
+The thread 19808 has exited with code 0 (0x0).
+'practice_course_cpp.exe' (Win32): Loaded 'C:\Windows\System32\kernel.appcore.dll'. Symbol loading disabled by Include/Exclude setting.
+'practice_course_cpp.exe' (Win32): Loaded 'C:\Windows\System32\msvcrt.dll'. Symbol loading disabled by Include/Exclude setting.
+'practice_course_cpp.exe' (Win32): Loaded 'C:\Windows\System32\rpcrt4.dll'. Symbol loading disabled by Include/Exclude setting.
+The thread 17228 has exited with code 0 (0x0).
+The thread 7908 has exited with code 0 (0x0).
+The program '[14576] practice_course_cpp.exe' has exited with code 0 (0x0).

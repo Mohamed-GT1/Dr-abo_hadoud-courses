@@ -1,0 +1,58 @@
+#include <iostream>
+#include"MyLib.h"
+using namespace std;
+
+class Person {
+public:
+
+	void virtual GetName() = 0; //this is called pure virtual function (having virtual keyword and =0)
+
+	//pure virtual functions have no body
+	//if a class have at least a single pure virtual function the class turns into abtract class/interface/contract
+	//meaning it wont allow an object creation from it and any class that inherits it must implement/override
+	//its virtual functions or the file wont compile
+	 
+	void virtual GetAge() = 0;
+	
+	void SayHi() {
+		cout << "hi im a person ";
+	}
+
+	//abstract classes can have a non pure virtual functions
+};
+
+class student : public Person {
+public:
+	void GetName() override {
+		cout << "the name is student somehowe\n";
+	}
+
+	void GetAge() override {
+		cout << "the age is probably less than 21\n";
+	}
+	
+};
+class employee : public Person {
+public:
+	
+	void GetName() override {
+		cout << "the name is employee somehowe\n";
+	}
+
+	void GetAge() override {
+		cout << "the age is probably more than 21\n";
+	}
+};
+int main()
+{
+	employee emp;
+	student st;
+
+	emp.GetName();
+	st.GetName();
+
+	st.SayHi();
+	
+	
+	return 0;
+}

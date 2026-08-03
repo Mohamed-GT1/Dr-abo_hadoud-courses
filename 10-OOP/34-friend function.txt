@@ -1,0 +1,30 @@
+#include <iostream>
+#include"MyLib.h"
+using namespace std;
+class A {
+private :
+	int var1 = 10;
+
+protected:
+	int Y = 7;
+
+public :
+	int var2=998;
+
+	friend void get(A a); //marking A friend function, can see any member regardless of its access modifer in class A 
+};
+
+
+void get(A a) {
+	cout << a.var1 << " " << a.Y;
+
+}
+
+
+int main()
+{
+	A a;
+	get(a);
+	
+	return 0;
+}

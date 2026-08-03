@@ -1,0 +1,52 @@
+#include <iostream>
+#include"MyLib.h"
+#include"Person.h"
+using namespace std;
+class employee {
+private :
+	string name;
+	string id;
+	int salary;
+public:
+	//"this" keyword is just a pointer pointing to the current object of the class 
+	//useful for accessing the object members when names are confusing 
+	//or wish to pass the current object to a function 
+	//the compiler automatically (under the hood) attaches this pointer to every member when we use them inside the class
+	//important note : static methods cannot use "this" pointer
+	employee(string name, string id, int salary) {
+		this->id = id;
+		this->name = name;
+		this->salary = salary;
+	}
+	employee() {
+
+	}
+
+	void Print() {
+		cout << "the name : " << name << endl;
+		cout << "the id : " << id << endl;
+		cout << "the salary : " << salary << endl;
+	}
+
+	static void PrintDetails(employee emp) {
+		emp.Print();
+		
+
+	}
+
+	void GetDetails() {
+		PrintDetails(*this); //here i passed the current object instance of the class to printdetails static method 
+	}
+};
+
+
+int main()
+{
+	
+	employee emp("mohamed","66542",1000);
+
+	emp.GetDetails();
+
+	
+	return 0;
+}

@@ -1,0 +1,29 @@
+#include <iostream>
+#include"MyLib.h"
+#include"Person.h"
+using namespace std;
+class A {
+public:
+	int x = 1;
+
+};
+
+void Increment(A a) {
+	a.x++;
+}
+void Increment2(A &a) {
+	a.x++;
+}
+int main()
+{
+	A a;
+	cout << a.x<<endl;
+	Increment(a);
+	cout << a.x << endl;
+
+	Increment2(a); //x increased inside a 
+	cout << a.x << endl;
+
+	
+	return 0;
+}

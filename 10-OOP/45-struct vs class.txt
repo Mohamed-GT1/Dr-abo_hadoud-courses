@@ -1,0 +1,85 @@
+In C++, **`struct`** and **`class`** are almost **99% identical**. Unlike C# (where `struct` is a value type on the stack and `class` is a reference type on the heap), in C++ both `struct` and `class` create object types that can live on either the stack or the heap.
+
+The **ONLY** real difference between them in C++ comes down to **default access controls**.
+
+---
+
+## The Core Difference: Default Visibility
+
+| Feature | `struct` | `class` |
+| --- | --- | --- |
+| **Default Member Access** | **`public`** | **`private`** |
+| **Default Inheritance** | **`public`** | **`private`** |
+
+### 1. Default Member Visibility
+
+```cpp
+struct PersonStruct {
+    string name; // PUBLIC by default! Anyone can access this.
+};
+
+class PersonClass {
+    string name; // PRIVATE by default! Hidden from the outside world.
+};
+
+int main() {
+    PersonStruct s;
+    s.name = "Mohamed"; // ✅ Works fine!
+
+    PersonClass c;
+    // c.name = "Mohamed"; // ❌ COMPILER ERROR! 'name' is private.
+}
+
+```
+
+---
+
+### 2. Default Inheritance Visibility
+
+When deriving from a base type without explicitly writing `public` or `private`:
+
+```cpp
+class Base { public: int x; };
+
+// Struct inherits publicly by default:
+struct DerivedStruct : Base { 
+    // 'x' remains PUBLIC here
+};
+
+// Class inherits privately by default:
+class DerivedClass : Base { 
+    // 'x' becomes PRIVATE here
+};
+
+```
+
+---
+
+## C++ vs. C# Comparison
+
+Since you come from C#, this is a huge mental shift:
+
+* **In C#:**
+* `struct` = Value Type (Stack-allocated by default, passed by value, no inheritance).
+* `class` = Reference Type (Heap-allocated, managed by GC, passed by reference).
+
+
+* **In C++:**
+* `struct` and `class` can **both** have constructors, destructors, methods, inheritance, virtual functions, and template parameters.
+* `struct` and `class` can **both** be created on the Stack (`Number n;`) or on the Heap (`Number* n = new Number();`).
+
+
+
+---
+
+## Idiomatic C++ Conventions (When to use which?)
+
+Even though C++ treats them almost identically, C++ developers follow standard conventions:
+
+1. **Use `struct` for Plain Old Data (POD):**
+* Passive data containers with little to no logic (e.g., `Point2D { int x, y; }`, `Vector3`, `Node` for linked lists).
+* When all fields are meant to be publicly accessible data.
+
+
+2. **Use `class` for True OOP Encapsulation:**
+* When hiding data behind `private` variables with getter/setter logic or strict internal invariants (e.g., `BankSystem`, `ImageProcessor`, `AtmMachine`).

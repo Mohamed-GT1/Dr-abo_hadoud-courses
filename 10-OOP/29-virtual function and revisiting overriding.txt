@@ -1,0 +1,46 @@
+#include <iostream>
+#include"MyLib.h"
+using namespace std;
+class Person {
+public:
+	void virtual Print() {
+		cout << "hi im a person \n";
+	}
+
+};
+
+class student : public Person {
+public:
+	void Print() override{
+		cout << "hi im a student\n";
+	}
+};
+class employee : public Person {
+public:
+	void Print() override {
+		cout << "hi im an employee\n";
+	}
+};
+int main()
+{
+	//if i wish to override i have to put virtual in the method in the superclass to be overridden,
+	//and its a good practice but not mandatory to put override in the override method in the subclass .
+	//if i didnt put any virtual, this means there is no overriding and just method hiding
+
+	//the virtual ensures the compiler to look at the object assigned to the pointer and not the pointer type(incase of using pointers)
+	employee emp1;
+	student st1;
+
+	emp1.Print();
+	st1.Print();
+
+	Person* person1 = &emp1;  //here if we used method hiding and not overriding it will output hi im a person
+	Person* person2 = &st1;  //but with overriding it will output the methods in employee and student normally
+
+	person1->Print();
+	person2->Print();
+
+
+	
+	return 0;
+}
