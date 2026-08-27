@@ -1,0 +1,142 @@
+#pragma once
+#include<iostream>
+#include"Screen.h"
+#include"clsInputValidate.h"
+#include"Client.h"
+#include"ClientListScreen.h"
+#include"AddNewClientScreen.h"
+#include"DeleteClientScreen.h"
+#include"UpdateClientScreen.h"
+#include"FindClientScreen.h"
+#include"TransactionsScreen.h"
+using namespace std;
+
+class MainScreen : Screen 
+{
+	enum MainMenuOptions {
+		ShowAllClients = 1,
+		AddNewClient,
+		DeleteClient,
+		UpdateClient,
+		FindClient,
+		TransactionsMenu,
+		ManageUsersMenu,
+		Logout
+
+	};
+
+	static void ClearScreen() {
+		system("cls");
+	}
+
+	static MainMenuOptions ReadMainMenuOption(int from , int to) {
+		int number = clsInputValidate::ReadIntNumberBetween(from, to);
+		
+
+		return (MainMenuOptions)number;
+	}
+
+	static void ShowAllClientsScreen() {
+		ClientListScreen::ShowAllCLientsScreen();
+	}
+	static void ShowAddNewClientScreen() {
+		AddNewClientScreen::ShowAddNewClientScreen();
+	}
+	static void ShowDeleteClientScreen() {
+		DeleteClientScreen::ShowDeleteClientScreen();
+	}
+	static void ShowUpdateClientScreen() {
+		UpdateClientScreen::ShowUpdateClientScreen();
+	}
+	static void ShowFindClientScreen() {
+		FindClientScreen::ShowFindClientScreen();
+	}
+	static void ShowTransactionsMenuScreen() {
+		TransactionsScreen::ShowTransactionMenuScreen();
+	}
+	static void ShowManageUsersScreen() {
+		cout << "the manage users screen will be here soon ";
+	}
+	static void LogUserOut() {
+		cout << "logging out the user screen will be here soon ";
+	}
+	
+
+
+	static void PerformMainMenuOption(MainMenuOptions option) {
+
+		ClearScreen();
+
+		switch (option) {
+
+		case MainMenuOptions::ShowAllClients:
+			ShowAllClientsScreen();
+			break;
+
+		case MainMenuOptions::AddNewClient:
+			ShowAddNewClientScreen();
+			break;
+		case MainMenuOptions::DeleteClient:
+			ShowDeleteClientScreen();
+			break;
+		case MainMenuOptions::UpdateClient:
+			ShowUpdateClientScreen();
+			break;
+		case MainMenuOptions::FindClient:
+			ShowFindClientScreen();
+			break;
+		case MainMenuOptions::TransactionsMenu:
+			ShowTransactionsMenuScreen();
+			return;
+		case MainMenuOptions::ManageUsersMenu:
+			ShowManageUsersScreen();
+			break;
+
+		case MainMenuOptions::Logout:
+			LogUserOut();
+			break;
+
+		}
+
+		cout << "\npress any key to go back . . . ";
+		system("pause>nul");
+
+	}
+
+public:
+
+	
+
+	
+	static void ShowMainMenu() {
+		
+		MainMenuOptions option;
+
+		do {
+
+			ClearScreen();
+			DrawHeader("Bank System");
+
+			cout << "=======================================\n";
+			cout << "\tMAIN MENU \n";
+			cout << "=======================================\n";
+			cout << "\t" << "[1] Show all clients.\n";
+			cout << "\t" << "[2] Add new client.\n";
+			cout << "\t" << "[3] Delete client.\n";
+			cout << "\t" << "[4] Update client.\n";
+			cout << "\t" << "[5] Find client.\n";
+			cout << "\t" << "[6] Transactions.\n";
+			cout << "\t" << "[7] Manage Users.\n";
+			cout << "\t" << "[8] Logout.\n";
+			cout << "=======================================\n";
+
+			 option = ReadMainMenuOption(1,8);
+
+			PerformMainMenuOption(option);
+
+		} while (option !=MainMenuOptions::Logout);
+
+
+	}
+};
+

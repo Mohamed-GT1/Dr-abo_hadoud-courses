@@ -166,22 +166,27 @@ private:
 	bool _Delete() {
 
 
-		vector<Client> clients = _LoadClientsFromFile();
+	vector<Client> clients = _LoadClientsFromFile();
+	bool found = false;
 
-		for (Client& c : clients) {
-			if (c.AccountNumber == this->AccountNumber) {
-				c._markForDeletion = true;
-			}
+	for (Client& c : clients) {
+		if (c.AccountNumber == this->AccountNumber) {
+			c._markForDeletion = true;
+			found = true;
 		}
-
-		_UpdateClientsDataInFile(clients);
-
-		*this = GetEmptyClient();
-
-		return true;
-
-
 	}
+
+	if (found == false)
+		return false;
+
+	_UpdateClientsDataInFile(clients);
+
+	*this = GetEmptyClient();
+
+	return true;
+
+
+}
 
 	//==============================================================================
 	//==============================================================================
