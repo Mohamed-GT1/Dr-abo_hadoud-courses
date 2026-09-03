@@ -1,0 +1,18 @@
+#pragma warning (disable : 4996)
+#include <iostream>
+using namespace std;
+
+template <typename t> t GetMax(t var1, t var2) {
+	return (var1 > var2) ? var1 : var2;
+}
+
+int main()
+{
+	cout << GetMax(5, 10)<<endl;
+	cout << GetMax('C', 'A') << endl;
+	cout << GetMax(12.1, 22.7) << endl;
+	
+	return 0;
+
+}
+

@@ -1,0 +1,50 @@
+#pragma warning (disable : 4996)
+#include <iostream>
+using namespace std;
+
+template <class t> 
+class calculator {
+private:
+	t num1;
+	t num2;
+public:
+	calculator(t n1, t n2) {
+		num1 = n1;
+		num2 = n2;
+	}
+
+	t Add() {
+		return num1 + num2;
+	}
+
+	t subtract() {
+		return num1 - num2;
+	}
+
+	t multiply() {
+		return num1 * num2;
+	}
+
+	void PrintResults() {
+		cout << "the addition       " << Add()<<endl;
+		cout << "the subtraction    " << subtract()<<endl;
+		cout << "the multiplication " << multiply();
+		cout << endl;
+	}
+};
+
+int main()
+{
+
+	calculator <int> intCalculator(15, 8);
+
+	calculator <double> doubleCalculator(3.5, 7.9);
+
+	intCalculator.PrintResults();
+	doubleCalculator.PrintResults();
+
+	
+	return 0;
+
+}
+
