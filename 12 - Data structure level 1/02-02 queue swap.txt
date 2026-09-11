@@ -1,0 +1,49 @@
+#pragma warning (disable : 4996)
+#include <iostream>
+#include<queue>
+using namespace std;
+
+
+int main()
+{
+	queue<int> myqueue;
+
+	myqueue.push(10);
+	myqueue.push(20);
+	myqueue.push(30);
+	myqueue.push(40);
+
+	cout << "the size of the queue " << myqueue.size()<<endl;
+	cout << "the front " << myqueue.front()<<endl;
+	cout << "the back " << myqueue.back() << endl;
+
+	
+	/*while (!myqueue.empty()) {
+		cout << myqueue.front() << " ";
+		myqueue.pop();
+	}*/
+	cout << endl;
+
+	queue<int> queue2;
+
+	queue2.push(1);
+	queue2.push(2);
+	queue2.push(3);
+	queue2.push(4);
+
+	queue2.swap(myqueue);
+	cout << "\n queue 1 \n";
+	while (!myqueue.empty()) {
+		cout << myqueue.front() << " ";
+		myqueue.pop();
+	}
+	cout << "\n queue 2 \n";
+	while (!queue2.empty()) {
+		cout << queue2.front() << " ";
+		queue2.pop();
+	}
+
+	return 0;
+
+}
+

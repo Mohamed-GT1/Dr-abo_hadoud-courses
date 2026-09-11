@@ -1,0 +1,135 @@
+#pragma warning (disable : 4996)
+#include <iostream>
+#include<queue>
+using namespace std;
+class Node {
+public:
+	int data;
+	Node* next;
+};
+
+void InsertAtBeginningOfList(Node*& head, int value) {
+	Node* node = new Node;
+	node->data = value;
+	node->next = head;
+	head = node;
+}
+
+void PrintLinkedList(Node* head) {
+	Node* temp = head;
+	while (temp != NULL) {
+		cout << temp->data << " " ;
+		temp = temp->next;
+	}
+}
+
+Node *find(Node* head, int value) {
+	Node* temp = head;
+	while (temp != NULL) {
+		if (temp->data == value) {
+			return temp;
+		}
+		temp = temp->next;
+	}
+	return NULL;
+}
+
+void InsertAfter(Node* prevNode, int value) {
+	if (prevNode == NULL) {
+		cout << "prev node cannot be null";
+		return;
+	}
+
+	Node* newNode = new Node;
+	newNode->data = value;
+	newNode->next = prevNode->next;
+	prevNode->next = newNode;
+}
+
+void InsertAtEnd(Node* &head, int value) {
+	Node* temp = head;
+
+	Node* newnode = new Node;
+	newnode->data = value;
+	newnode->next = NULL;
+
+	if (head == NULL) {
+		head = newnode;
+		return;
+	}
+
+	while (temp->next != NULL) {
+		temp = temp->next;
+	}
+
+	temp->next = newnode;
+
+
+}
+
+void DeleteNode(Node* &head, int value) {
+	Node* prev, * current;
+
+	current = head;
+	prev = head;
+
+	if (current->data == value) {
+		head = current->next;
+		delete current;
+		return;
+	}
+
+	while (current != NULL && current->data != value) {
+		prev = current;
+		current = current->next;
+	}
+
+	if (current == NULL)
+	{
+		cout << "\nnode not found\n";
+		return;
+	}
+
+	prev->next = current->next;
+	current->next = NULL;
+	delete current;
+}
+
+void DeleteFirstNode(Node* &head) {
+	if (head == NULL)
+		return;
+
+	Node* temp = head;
+	head = head->next;
+	delete temp;
+}
+
+int main()
+{
+	
+	Node *node = new Node;
+
+	node->data = 90;
+	node->next = NULL;
+
+	Node* head = node;
+
+
+	
+	InsertAtEnd(head,1);
+	InsertAtEnd(head,2);
+	InsertAtEnd(head,3);
+	InsertAtEnd(head,4);
+
+	PrintLinkedList(head);
+	
+	DeleteFirstNode(head);
+	cout << endl;
+	PrintLinkedList(head);
+
+	
+
+	return 0;
+
+}
+

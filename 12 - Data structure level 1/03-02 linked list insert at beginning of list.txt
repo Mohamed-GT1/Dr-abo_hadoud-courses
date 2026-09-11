@@ -1,0 +1,49 @@
+#pragma warning (disable : 4996)
+#include <iostream>
+#include<queue>
+using namespace std;
+class Node {
+public:
+	int data;
+	Node* next;
+};
+
+void InsertAtBeginningOfList(Node*& head, int value) {
+	Node* node = new Node;
+	node->data = value;
+	node->next = head;
+	head = node;
+}
+
+void PrintLinkedList(Node* head) {
+	Node* temp = head;
+	while (temp != NULL) {
+		cout << temp->data << endl;
+		temp = temp->next;
+	}
+}
+
+int main()
+{
+	Node* node1, *node2, *node3;
+	node1 = new Node;
+	node2 = new Node;
+	node3 = new Node;
+	node1->data = 10;
+	node2->data = 20;
+	node3->data = 30;
+
+	Node* head = node1;
+	node1->next = node2;
+	node2->next = node3;
+	node3->next = NULL;
+
+	InsertAtBeginningOfList(head, 50);
+	PrintLinkedList(head);
+
+	
+
+	return 0;
+
+}
+

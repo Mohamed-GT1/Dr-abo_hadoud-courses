@@ -1,0 +1,95 @@
+#pragma warning (disable : 4996)
+#include <iostream>
+#include<queue>
+using namespace std;
+class Node {
+public:
+	int data;
+	Node* next;
+	Node* prev;
+};
+
+void PrintLinkedList(Node* head) {
+	Node* temp = head;
+	while (temp != NULL) {
+		cout << temp->data << " ";
+		temp = temp->next;
+	}
+}
+
+void InsertAtBeginning(Node*& head, int value) {
+
+	Node* node = new Node;
+	node->data = value;
+	node->next = head;
+	node->prev = NULL;
+
+	if (head != NULL) {
+		head->prev = node;
+	}
+	head = node;
+}
+
+void PrintNodeDetails(Node* head)
+{
+
+	if (head->prev != NULL)
+		cout << head->prev->data;
+	else
+		cout << "NULL";
+
+	cout << " <--> " << head->data << " <--> ";
+
+	if (head->next != NULL)
+		cout << head->next->data << "\n";
+	else
+		cout << "NULL";
+
+}
+
+// Print the linked list
+void PrintListDetails(Node* head)
+
+{
+	cout << "\n\n";
+	while (head != NULL) {
+		PrintNodeDetails(head);
+		head = head->next;
+	}
+}
+
+int main()
+{
+	Node* node1, *node2, *node3;
+
+	node1 = new Node;
+	node2 = new Node;
+	node3 = new Node;
+	
+	node1->data = 1;
+	node2->data = 2;
+	node3->data = 3;
+
+	node1->next = node2;
+	node1->prev = NULL;
+
+	node2->next = node3;
+	node2->prev = node1;
+
+	node3->next = NULL;
+	node3->prev = node2;
+
+	Node* head = node1;
+	
+	InsertAtBeginning(head, 10);
+
+	PrintLinkedList(head);
+	cout << endl;
+	PrintListDetails(head);
+
+	
+
+	return 0;
+
+}
+

@@ -1,0 +1,42 @@
+#pragma warning (disable : 4996)
+#include <iostream>
+#include<stack>
+using namespace std;
+
+
+int main()
+{
+	stack<int> stack1;
+
+	stack1.push(10);
+	stack1.push(20);
+	stack1.push(30);
+	stack1.push(40);
+	stack1.push(50);
+
+	
+	stack<int> stack2;
+
+	stack2.push(1);
+	stack2.push(2);
+	stack2.push(3);
+	stack2.push(4);
+	stack2.push(5);
+
+	
+	stack1.swap(stack2);
+	cout << "\n\n stack 1 after swapping \nsize : " << stack1.size() << endl;
+	while (!stack1.empty()) {
+		cout << stack1.top() << endl;
+		stack1.pop();
+	}
+	cout << "\n\n stack 2 after swapping \nsize : " << stack2.size() << endl;
+	while (!stack2.empty()) {
+		cout << stack2.top() << endl;
+		stack2.pop();
+	}
+
+	return 0;
+
+}
+

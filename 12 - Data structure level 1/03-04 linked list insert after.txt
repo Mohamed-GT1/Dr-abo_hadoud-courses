@@ -1,0 +1,75 @@
+#pragma warning (disable : 4996)
+#include <iostream>
+#include<queue>
+using namespace std;
+class Node {
+public:
+	int data;
+	Node* next;
+};
+
+void InsertAtBeginningOfList(Node*& head, int value) {
+	Node* node = new Node;
+	node->data = value;
+	node->next = head;
+	head = node;
+}
+
+void PrintLinkedList(Node* head) {
+	Node* temp = head;
+	while (temp != NULL) {
+		cout << temp->data << " " ;
+		temp = temp->next;
+	}
+}
+
+Node *find(Node* head, int value) {
+	Node* temp = head;
+	while (temp != NULL) {
+		if (temp->data == value) {
+			return temp;
+		}
+		temp = temp->next;
+	}
+	return NULL;
+}
+
+void InsertAfter(Node* prevNode, int value) {
+	if (prevNode == NULL) {
+		cout << "prev node cannot be null";
+		return;
+	}
+
+	Node* newNode = new Node;
+	newNode->data = value;
+	newNode->next = prevNode->next;
+	prevNode->next = newNode;
+}
+
+int main()
+{
+	Node* node1, *node2, *node3;
+	node1 = new Node;
+	node2 = new Node;
+	node3 = new Node;
+	node1->data = 10;
+	node2->data = 20;
+	node3->data = 30;
+
+	Node* head = node1;
+	node1->next = node2;
+	node2->next = node3;
+	node3->next = NULL;
+
+	Node* nodetemp = find(head, 20);
+
+	InsertAfter(nodetemp, 50000);
+
+	PrintLinkedList(head);
+
+	
+
+	return 0;
+
+}
+
