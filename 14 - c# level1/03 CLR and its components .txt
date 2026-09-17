@@ -1,0 +1,12 @@
+The **Common Language Runtime (CLR)** is the execution engine of the .NET platform. It is a collection of background software systems that manages the execution of your application, handles memory, and translates Intermediate Language (IL) into native CPU machine code.
+
+---
+
+### The Core Components of the CLR
+
+* **Just-In-Time (JIT) Compiler:** Translates platform-independent IL bytecode into native machine code (x64, ARM) on demand as your program executes.
+* **Garbage Collector (GC):** Manages RAM automatically by allocating heap memory for new objects and clearing out unreferenced objects to prevent memory leaks.
+* **Exception Manager:** Intercepts runtime failures (like null references or missing files), builds exception objects, and routes execution to the correct `try/catch` block.
+* **Type Safety & Security Verifier:** Inspects IL code before execution to ensure variables adhere to type rules and don't perform invalid memory access.
+* **Execution Engine & Thread Manager:** Handles OS thread allocation, coordinates parallel tasks, and manages synchronization locks.
+* **Metadata Reader:** Parses the structural blueprint of your app (classes, methods, attributes) at runtime to enable features like reflection and dependency injection.

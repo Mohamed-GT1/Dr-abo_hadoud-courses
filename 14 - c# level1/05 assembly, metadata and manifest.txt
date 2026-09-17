@@ -1,0 +1,52 @@
+Assembly: The compiled output of your C# project (.dll or .exe). It is a self-contained unit holding your application's compiled IL code, resources, and metadata.
+
+Metadata & Manifest: The embedded "blueprint" inside an assembly. Metadata describes all types, classes, methods, and attributes defined in your code, while the Manifest is the header portion containing assembly identity (name, version, culture) and external package dependencies.
+
+**Metadata** and the **Manifest** are physically embedded inside the **Assembly file** itself (`.dll` or `.exe`).
+
+They live within a specific binary header section of the **PE/COFF (Portable Executable)** file format, which is the standard file structure used by Windows executables and .NET assemblies.
+
+---
+
+### Internal Structure of a `.dll` or `.exe` File
+
+If you were to split open a compiled C# binary file, it is structured into these distinct binary tables:
+
+```
++-------------------------------------------------------+
+|  PE/COFF Headers & CLR Header                         |
++-------------------------------------------------------+
+|  ASSEMBLY MANIFEST                                    |
+|  - Assembly Name, Version, Culture                    |
+|  - List of files in the assembly                      |
+|  - External package dependencies & public keys        |
++-------------------------------------------------------+
+|  METADATA TABLES                                      |
+|  - TypeDef (Classes, Structs, Interfaces)             |
+|  - MethodDef (Method names, signatures, return types) |
+|  - ParamDef & FieldDef (Parameters & Fields)          |
++-------------------------------------------------------+
+|  IL CODE (CIL Bytecode)                               |
+|  - The actual instruction set for your methods        |
++-------------------------------------------------------+
+|  EMBEDDED RESOURCES                                   |
+|  - Images, JSON files, localized string tables        |
++-------------------------------------------------------+
+
+```
+
+---
+
+### Manifest vs. Metadata Location
+
+* **Manifest Location:** Lives in the **Assembly Metadata Header**. It acts as the "cover page" or "table of contents" for the entire assembly, specifying what external `.dll` files are required to run it and its exact versioning identity.
+* **Metadata Location:** Lives in the **Metadata Streams** (`#~`, `#Strings`, `#US`, `#GUID`, `#Blob`) right alongside the Manifest. It acts as the internal structural blueprint for every single class, method, property, and field you wrote.
+
+---
+
+### How to See Them Yourself
+
+You can inspect the exact metadata and manifest inside any compiled C# `.dll` or `.exe` using standard developer tools:
+
+1. **ILSpy / JetBrains dotPeek:** Open any `.dll` file in these decompilers and click on the **Manifest** node at the top of the tree view.
+2. **`ildasm` (IL Disassembler):** A tool built into Visual Studio. Running `ildasm MyApp.dll` opens a visual window displaying the raw Metadata tables and Manifest header directly.

@@ -1,0 +1,49 @@
+The C# compilation process is a **two-step compilation model**. Instead of translating C# directly into machine code all at once, .NET breaks it into two distinct stages: **Build Time** (Compile Time) and **Run Time** (Execution).
+
+```
+[ C# Source Code (.cs) ]
+           │
+           │  1. Roslyn Compiler (csc)
+           ▼
+[ Intermediate Language (IL) + Metadata ]  <-- Stored in .dll / .exe
+           │
+           │  2. JIT Compiler (CLR Engine)
+           ▼
+[ Machine Code (x64 / ARM) ]               <-- Executed directly by CPU
+
+```
+
+---
+
+### Step 1: Build Time (Source Code $\rightarrow$ Intermediate Language)
+
+When you run `dotnet build` or hit Compile in Visual Studio, the **Roslyn C# Compiler** transforms your human-readable C# code into a platform-agnostic binary format.
+
+1. **Parsing & Syntax Checking:** Roslyn scans your code for syntax errors, checks variable types, and enforces language rules.
+2. **Generating Intermediate Language (IL):** The compiler translates high-level C# constructs (like `foreach` loops, LINQ, or `async/await`) into a lower-level, CPU-independent instruction set called **Common Intermediate Language (CIL or IL)**.
+3. **Generating Metadata:** Roslyn creates a metadata table describing every class, method, property, and type defined in your program, along with external dependencies.
+4. **Packaging Assemblies:** The IL code and metadata are bundled together into an **Assembly**—either a `.dll` library or an `.exe` executable file.
+
+> **Key Detail:** The output of Step 1 (`.dll`/`.exe`) cannot be run directly by your CPU. It is an abstract set of instructions that requires the CLR to run.
+
+---
+
+### Step 2: Run Time (Intermediate Language $\rightarrow$ Machine Code)
+
+When you launch the application (`dotnet run`), the operating system hands control over to the **Common Language Runtime (CLR)**.
+
+1. **Assembly Loading:** The CLR loads the assembly file, reads its metadata, and initializes the managed environment (setting up memory, garbage collector, and thread pools).
+2. **JIT Compilation (Just-In-Time):**
+* As your program runs, the **JIT Compiler** inside the CLR compiles IL methods into native machine code (CPU instructions like x64 or ARM64) **on demand**.
+* When a method is called for the *first time*, the JIT converts its IL into raw machine instructions and caches it in memory.
+* On subsequent calls to that same method, the cached native code executes directly at full CPU speed without needing re-compilation.
+
+
+3. **CPU Execution:** The computer's CPU executes the compiled native machine instructions directly, while the CLR continues managing memory, type safety, and garbage collection in the background.
+
+---
+
+### Why Use a Two-Step Process?
+
+* **Portability:** You can compile a C# app on a Windows machine into IL code, and that exact same `.dll` can run on Linux or macOS because the host machine's CLR JIT-compiles it for that specific platform at runtime.
+* **Platform-Specific Optimization:** The JIT compiler optimizes native machine code tailored specifically for the CPU running the app (utilizing modern hardware features like AVX or SIMD instruction sets if present).

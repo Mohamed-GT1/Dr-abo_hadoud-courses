@@ -1,0 +1,60 @@
+https://share.gemini.google/WeAsT4nmtRCX
+
+**C# & .NET Execution Model: Complete Reference Guide**
+
+---
+
+### 1. Architectural Roles: Library vs. Framework vs. Platform
+
+* **Library:** Reusable classes and methods for specific utility tasks. **You** call the code (e.g., `Newtonsoft.Json`, `Dapper`).
+* **Framework:** An architectural blueprint providing an application lifecycle. The **Framework** calls your code via *Inversion of Control* (e.g., `ASP.NET Core`, `EF Core`).
+* **Platform:** The overarching infrastructure, execution runtime, standard libraries, and compilers (e.g., `.NET`).
+
+---
+
+### 2. .NET Platform Evolution
+
+* **.NET Framework (2002–2019):** Legacy, Windows-only implementation (final version 4.8.1).
+* **.NET Core (2016–2019):** Cross-platform, open-source, modular rewrite designed for cloud applications.
+* **.NET (5, 6, 7, 8, 9+):** The unified modern platform moving forward. Microsoft dropped the word "Core" to signify it as the standard.
+
+---
+
+### 3. What is Inside the .NET Platform?
+
+* **Common Language Runtime (CLR):** The execution engine containing the JIT Compiler, Garbage Collector, Exception Handler, and Thread Manager.
+* **Base Class Library (BCL):** Core APIs for collections, file I/O, networking, and LINQ (`System.*`).
+* **Compilers & Tooling:** Roslyn C# Compiler, MSBuild, and the `dotnet` CLI.
+
+---
+
+### 4. Managed Code & Two-Step Compilation (JIT)
+
+C# is a **managed language** running inside the CLR runtime environment, which handles memory allocation and garbage collection automatically.
+
+1. **Build Time:** The **Roslyn Compiler** compiles C# source code into platform-agnostic **Intermediate Language (IL)** and metadata, bundled inside `.dll` or `.exe` assemblies.
+2. **Run Time:** The **JIT (Just-In-Time) Compiler** inside the CLR translates IL instructions into native machine code (CPU instructions) on demand right before execution.
+
+---
+
+### 5. Native AOT (Ahead-Of-Time) Compilation
+
+* **How it works:** Translates C# directly into native machine code at build time, skipping IL generation and the JIT compiler entirely.
+* **Runtime Subsystems:** Statically links/bundles essential CLR components (Garbage Collector, Exception Handler) directly inside the native binary.
+* **Trade-offs:** Faster startup and lower memory usage, but loses "build once, run anywhere" portability across operating systems.
+
+---
+
+### 6. Assemblies: `.dll` vs. `.exe`
+
+* **`.exe` (Executable):** Contains an application entry point (`Main`) to start execution.
+* **`.dll` (Dynamic Link Library):** A collection of code without an entry point, used by other applications.
+* **Modern .NET Executables:** Generating a runnable app creates both a `.dll` (holding your IL logic) and a lightweight native app host `.exe` that boots the CLR runtime.
+
+---
+
+### 7. Errors: Compiler vs. JIT vs. CLR Runtime
+
+* **Roslyn Compiler Error:** Syntax or type mismatches caught before or during build.
+* **JIT Engine Error:** Extremely rare; occurs only if IL is corrupted or dependencies are physically missing.
+* **CLR Runtime Error (App Crash):** Happens when valid machine code executes an illegal operation at runtime (e.g., `NullReferenceException`, missing database connection). The logic crashed inside the running app—neither the compiler nor the JIT failed.
