@@ -1,0 +1,15 @@
+use DB1;
+
+--backing up database 
+backup database db1
+to disk ='c:\db1thirdBackup.bak';
+
+--backup with differential 
+backup database db1 
+to disk = 'c:\db1thirdBackup.bak'
+with differential;
+
+
+--restoring database 
+restore database DB1
+from disk ='c:/db1ThirdBackup.bak';

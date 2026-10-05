@@ -1,0 +1,22 @@
+use HR_DB;
+
+select * from employees;
+
+select Employees.* from Employees; 
+
+select ID,FirstName,lastname from employees;
+
+select ID,FirstNAme , monthlysalary from employees;
+
+----------------------------------------------------------------------------------
+
+select departmentID from employees;
+
+--distinct keyword removes duplication of viewed items 
+select distinct DepartmentID from employees;
+
+
+--distinct here works on both (firstname , departmentID) at the same time , making sure those two columns do not repeat at the same time 
+select distinct firstName , DepartmentID from employees;
+
+

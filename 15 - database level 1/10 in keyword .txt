@@ -1,0 +1,43 @@
+
+
+
+select * from employees 
+where departmentID in (1,2,3);
+
+
+--the above acts the same as using "or"
+select * from employees 
+where departmentID = 1 or departmentId =2 or departmentID = 3;
+
+
+
+--this means literally "not in" , which means every department except 1 and 2 , converts to departmentid != 1 AND departmentid != 2 
+select * from employees 
+where departmentID not in (1,2)
+
+
+
+--gets the names of the departments which it have employees where their salary is less than or equal 210
+--the subquery return every departmentid which have employees with salary <=210  
+select Departments.Name from departments 
+where departments.ID in (select employees.departmentId from employees where monthlysalary <=210)
+
+
+
+--every department , where its employees , does not include anyone with salary less than 210 or equal 
+select Departments.Name from departments 
+where departments.ID not in (select employees.departmentId from employees where monthlysalary <=210)
+
+
+
+
+--its a good practice to include and not nul at the end because if there a null inside in keyword (ex," in (values , values , null)" ) 
+--the whole statment breaks 
+select Departments.Name from departments 
+where departments.ID in (select employees.departmentId from employees where monthlysalary <=210 and departmentid is not null)
+
+
+
+
+
+

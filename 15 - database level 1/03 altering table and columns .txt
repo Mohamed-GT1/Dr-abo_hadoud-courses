@@ -1,0 +1,36 @@
+use DB1;
+
+--adding columns 
+alter table students
+add gender char(1) not null;
+
+
+
+--renaming columns 
+
+--this works in most databases but not sql server 
+--alter table students 
+--rename column Gendor to gender 
+
+exec sp_rename 'students.Gendor' , 'Gender','column';
+
+
+--renaming tables 
+
+--this works in most databases but not sql server 
+--alter table students 
+--rename to employees
+
+exec sp_rename 'Students','employees'
+
+
+
+--modifying column 
+
+alter table employees
+alter column Name nvarchar(30) not null;
+
+
+--deleting a column 
+alter table employees 
+drop column gender;

@@ -1,0 +1,102 @@
+--first method of declaring 
+
+create table customers 
+(
+ID int identity (1,1) not null,
+name nvarchar(50) not null,
+phone nvarchar(15) null,
+primary key(ID)
+)
+
+select * from customers;
+
+
+insert into customers 
+values 
+('mohamed','01143232');
+
+create table orders
+(
+ID int identity(1,1) not null,
+name nvarchar(50) not null,
+price int,
+customer_Id int references customers(ID)
+primary key(ID)
+)
+
+select * from orders;
+
+insert into orders 
+values ('iphone',700,1);
+
+
+
+
+--second method of declaring 
+
+create table customers 
+(
+ID int identity (1,1) not null,
+name nvarchar(50) not null,
+phone nvarchar(15) null,
+primary key(ID)
+)
+
+
+create table orders
+(
+ID int identity(1,1) not null,
+title nvarchar(50) not null,
+price int,
+customer_Id int
+primary key (ID)
+foreign key(customer_Id) references customers(ID) 
+)
+
+insert into customers 
+values ('mohamed','4256252')
+
+select * from customers;
+
+
+insert into orders 
+values ('samsung',900,1);
+
+select * from orders;
+
+
+--third method 
+
+create table customers 
+(
+ID int identity (1,1) not null,
+name nvarchar(50) not null,
+phone nvarchar(15) null,
+primary key(ID)
+)
+
+
+create table orders
+(
+ID int identity(1,1) not null,
+title nvarchar(50) not null,
+price int,
+customer_Id int
+primary key (ID)
+)
+
+alter table orders 
+add foreign key(customer_Id) references customers(ID)
+
+insert into customers 
+values ('mohamed','4256252')
+
+select * from customers;
+
+
+insert into orders 
+values ('samsung',900,1);
+
+select * from orders;
+
+

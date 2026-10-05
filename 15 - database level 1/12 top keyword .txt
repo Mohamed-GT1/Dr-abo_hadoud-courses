@@ -1,0 +1,53 @@
+
+
+--top 5 in table 
+select top 5 * from employees;
+
+
+--orders by salary then gets top 5 
+select top 5 * from employees 
+order by monthlysalary desc;
+
+
+select top 10 percent * from employees 
+order by monthlysalary;
+
+
+
+--gets top 5 salaries desc , but have duplicaes salaries 
+select top 5 monthlySalary from employees
+order by monthlysalary desc;
+
+
+
+--gets the top 5 salaries desc but no duplicates 
+select distinct top 5 monthlySalary from employees 
+order by monthlysalary desc;
+
+
+
+--gets all employees who take salary in the top 5 descendingly monthly salaries
+select * from employees 
+where monthlysalary in 
+(
+select distinct top 5 monthlysalary from employees
+order by monthlysalary desc
+)
+order by monthlysalary desc;
+
+
+
+--gets all employees who takes salaries in the lowest 5 monthly salaries 
+select * from employees 
+where monthlysalary in 
+(
+select distinct top 5 monthlysalary from employees
+order by monthlysalary asc
+)
+order by monthlysalary asc;
+
+
+
+--then gets the top 5 first then sorts them 
+select * from (select top 5 * from employees) as topemp
+order by monthlysalary;

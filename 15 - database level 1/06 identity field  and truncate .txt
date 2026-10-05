@@ -1,0 +1,48 @@
+create table departments
+(
+id int identity(1,1) not null,
+name nvarchar(100) not null,
+primary key (id)
+);
+
+select * from departments 
+
+insert into departments (name)
+values 
+('finance'),
+('marketing'),
+('managment')
+
+
+--delete will not reset the identity counter 
+delete from departments 
+where id = 4;
+
+
+
+print @@identity 
+
+
+select * from courses;
+
+insert into courses 
+values ('simulation',3)
+
+
+--truncate acts like delete from without a condition , but it differs in that it will reset the identity counter unlike delete from 
+--truncate doesnt use 'where' and it acts as a "reset"
+
+truncate table departments 
+
+select * from departments 
+
+insert into departments (name)
+values 
+('finance'),
+('marketing')
+
+
+
+
+
+

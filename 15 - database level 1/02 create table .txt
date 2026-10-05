@@ -1,0 +1,12 @@
+use DB1;
+
+create table Students(
+ID int not null,
+name nvarchar(40) not null,
+phoneNumber nvarchar(14) not null,
+salary smallmoney null
+primary key (ID)
+);
+
+
+drop table students;

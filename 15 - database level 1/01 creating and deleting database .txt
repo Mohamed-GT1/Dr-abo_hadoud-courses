@@ -1,0 +1,15 @@
+--select * from sys.databases where name='DB1';
+
+use db1;
+
+if not exists(select * from sys.databases where name = 'db3')
+begin 
+create database DB3;
+end 
+
+drop database DB3;
+
+if exists (select * from sys.databases where name = 'DB3')
+begin 
+drop database DB3;
+end 

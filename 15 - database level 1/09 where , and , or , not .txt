@@ -1,0 +1,43 @@
+
+
+select * from employees
+where monthlySalary > 500;
+
+
+select * from employees 
+where monthlysalary >=1000 and gendor ='M';
+
+select * from employees 
+where departmentId = 1 or departmentID = 2 ;
+
+
+
+select * from employees 
+where not Gendor ='M';
+
+--same as above 
+select * from employees 
+where gendor <> 'M';
+
+
+--also same as above 
+select * from employees 
+where gendor != 'M';
+
+
+select firstName, LastName, DepartmentID, exitdate from employees
+where exitdate is null;
+
+
+select * from employees 
+where exitdate is not null;
+
+
+select * from employees 
+where monthlysalary > 1000 and gendor = 'm' and  countryID = 1;
+
+
+select * from employees 
+where (monthlysalary > 1000 and gendor = 'm') or (monthlysalary > 500 and Gendor = 'f')
+
+

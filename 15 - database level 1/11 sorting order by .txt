@@ -1,0 +1,35 @@
+
+--the default of ordering is acscendingly 
+select firstname , lastname , monthlysalary from employees
+order by monthlysalary;
+
+
+--above same as this
+select firstname , lastname , monthlysalary from employees
+order by monthlysalary asc;
+
+
+--descendingly 
+select firstname , lastname , monthlysalary from employees
+order by monthlysalary desc;
+
+
+
+select firstname , lastname , monthlysalary from employees
+where departmentid = 1
+order by firstName;
+
+
+
+--sorts by firstname first then based on it sorts based on monthly salary second ,
+--means sorts names with leading A first, then lowest salaries of A names first, then B names first and lowest salaries of b etc 
+select firstname , lastname , monthlysalary from employees
+where departmentID = 1
+order by firstname , monthlysalary;
+
+
+select firstname , lastname , monthlysalary from employees
+where departmentID = 1
+order by firstname asc , monthlysalary desc;
+
+

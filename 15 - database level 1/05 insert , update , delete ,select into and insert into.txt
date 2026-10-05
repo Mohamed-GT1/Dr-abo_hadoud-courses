@@ -1,0 +1,115 @@
+use db1;
+
+
+select * from employees;
+
+insert into employees
+values 
+(5,'khaled','01145676634',9000,'beni seif');
+
+insert into employees
+values 
+(1,'mohamed','01145876634',10000,'minya');
+
+
+insert into employees
+values 
+(2,'ahmed','01286754463',3400,null),
+(3,'omar','01286754463',2300,'cairo')
+
+insert into employees (ID,name,phonenumber)
+values
+(4,'ali','012534334')
+
+
+update employees 
+set name = 'mohamed gamal'
+where id = 1;
+
+update employees 
+set name = 'ali ibrahim' , salary = 1000
+where id = 4;
+
+
+insert into employees 
+values 
+(6,'niggas','433343434',null,null)
+
+
+delete from employees
+where salary =3400 and address is null
+
+
+--this will delete all the records , be careful 
+delete from employees;
+
+
+
+
+--the table have to be not created before for "select into" to work 
+
+--copies whole table with records into employeescopy1
+select * into employeesCopy1
+from employees;
+
+select * from employeesCopy1;
+
+
+--copies name and salary table with records into employeescopy2
+select name , salary into employeesCopy2
+from employees
+
+select * from employeesCopy2;
+
+
+--copies only the columns into new the new table 
+select * into employeesCopy3
+from employees
+where 2=3;
+
+select * from employeesCopy3
+
+
+select * into employeesCopy4 
+from employees
+where salary > 5000
+
+select * from employeesCopy4
+
+
+
+
+
+
+--insert into..select from 
+--for it to work , the table must have been already created 
+
+insert into Persons 
+values 
+(1,'mohamed',22),
+(2,'khaled',28),
+(3,'majed',36),
+(4,'yousef',44);
+
+
+select * from persons 
+
+--creating empty table old persons which is a copy of persons 
+select * into oldPersons
+from persons 
+where 6=7;
+
+select * from oldPersons
+
+
+insert into oldpersons
+select * from persons
+
+
+insert into oldpersons
+select * from persons
+where age > 28
+
+delete from oldpersons 
+
+
