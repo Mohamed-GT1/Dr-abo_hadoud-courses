@@ -1,0 +1,34 @@
+
+
+select departmentID,count(ID) as numberOfEmployees,
+sum(monthlysalary) as sumOfSalaries ,
+avg(monthlysalary) as avgSalaries ,
+max(monthlysalary) as max ,
+min(monthlysalary) as min
+from employees 
+group by departmentID
+order by departmentID;
+
+
+
+--group by divides the entire table into smaller distinct buckets based on the "group by bucket_separator"  , here this separator is 
+--departmentid , so there will be 7 distinct buckets for each department id , and every row inside a bucket have the same departmentID 
+--and the select columns are performed on each bucket
+
+--but whenever you use GROUP BY, every column listed in your SELECT statement must meet one of two criteria:
+--It appears explicitly in the GROUP BY clause (e.g., departmentID).
+--It is wrapped inside an aggregate function (e.g., COUNT(), SUM(), AVG()).
+
+--the main idea is that the columns must have single value , aggregate functions always returns single value and 
+--if you state the column in the group by,then the buckets will be more specific and 
+--then the rows in the bucket will have the same value for that column
+
+--and the main point of group by is providing a summary row for each bucket 
+
+--every unique combination of the departmentid  and salary will be displayed , and every one with the same combination will be only represented 
+--by one row 
+select departmentId,monthlysalary from employees
+group by departmentID,monthlysalary;
+
+
+

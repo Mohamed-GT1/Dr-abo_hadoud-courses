@@ -1,0 +1,36 @@
+
+
+select * from employees;
+
+
+--created a view which have only the employees whose exitdate is null
+create view ActiveEmployees as 
+select * from employees 
+where exitdate is null;
+
+
+
+--now it kinda acts like a separate table
+select * from ActiveEmployees;
+
+
+
+select * from activeEmployees
+where monthlySalary >1000;
+
+
+create view summarizedEmployees as 
+select employees.Id,"full name " = employees.firstname +' '+employees.lastname ,employees.monthlysalary,age = datediff(year,employees.DateOfBirth,getdate()),departments.name
+from employees inner join departments on employees.departmentID = Departments.ID
+
+
+select * from summarizedEmployees;
+
+
+--updating a value in a row results in this row getting updated in all views 
+update employees 
+set MonthlySalary = 1200
+where id = 285;
+
+select * from summarizedEmployees;
+

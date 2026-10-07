@@ -1,0 +1,20 @@
+--all rows in orders will show up
+select customers.CustomerID,customers.Name , orders.amount 
+from customers right outer join orders on customers.CustomerID = orders.CustomerID;
+
+--all rows in customers and orders will show up
+select customers.CustomerID,customers.Name , orders.amount 
+from customers full outer join orders on customers.CustomerID = orders.CustomerID;
+
+
+
+
+
+----all rows in customers will show up
+select customers.CustomerID,customers.Name , orders.amount 
+from customers left outer join orders on customers.CustomerID = orders.CustomerID;
+
+
+--only the rows that are both in customers and orders will show up
+select customers.CustomerID,customers.Name , orders.amount 
+from customers inner join orders on customers.CustomerID = orders.CustomerID;

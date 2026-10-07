@@ -1,0 +1,55 @@
+use hr_db;
+
+
+--displays 30
+select A= 5*6;
+
+--outputs 30 as many rows as in employees
+select A= 5 * 6 from employees;
+
+-- Name= firstname , here Name is an alias for firstname , so the column displayed will be "Name"
+select ID,Name =  firstname , monthlysalary from employees;
+
+
+
+select ID, FullName = firstname +' ' + lastname , monthlysalary from employees;
+
+
+--as works the same as using "=" like above 
+select ID , firstname + ' ' +lastname as FullName, monthlysalary from employees;
+
+
+
+--double quotes are used for naming columns/identifier , especially useful when the column name has space 
+select ID , "full name" = firstname + ' son of ' + lastname , monthlysalary from employees
+order by monthlysalary desc;
+
+
+
+select ID, fullname = firstname +' ' + lastname , monthlysalary * 12 as "yearly salary", monthlysalary from employees
+
+
+
+select getdate();
+
+
+select current_timestamp;
+
+
+select datediff(year,'2005/8/21',getdate()) as "my current age";
+
+
+
+select ID,"full name " = firstname +' '+ lastname , departmentId , datediff(year,dateofbirth,getdate()) as age from employees;
+
+
+
+-- this will not work because of execution order , where happens before select 
+select firstname , monthlysalary * 12 as salary from employees 
+where salary > 1000;
+
+
+--this will work 
+SELECT firstname, monthlysalary * 12 AS salary 
+FROM employees 
+WHERE monthlysalary * 12 > 1000;

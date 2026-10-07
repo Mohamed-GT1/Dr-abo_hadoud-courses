@@ -1,0 +1,32 @@
+select * from employees;
+
+select * from departments 
+
+
+--joing employees and departments to get department names based on matching the ids of departments on both tables 
+select employees.Id , employees.firstname ,departments.name from employees inner join departments 
+on employees.departmentID = departments.ID;
+
+
+
+select employees.firstname , employees.lastname ,employees.monthlysalary , countries.Name 
+from employees inner join countries on employees.countryID = countries.ID;
+
+
+
+--just to make sure the country IDs match
+select employees.firstname , employees.lastname ,employees.CountryID as custcountid , Countries.ID as countid ,employees.monthlysalary , countries.Name 
+from employees inner join countries on employees.countryID = countries.ID;
+
+
+--joinging 3 tables 
+select employees.firstName , employees.lastname , employees.monthlysalary , departments.name,Countries.name 
+from employees inner join departments on employees.DepartmentID = departments.ID 
+inner join Countries on employees.countryID = countries.ID
+where countries.name = 'usa';
+
+
+
+--for knowledge , sql server just matches the columns you specify when they have the same data type , it doesnt know that this is id column is 
+--the same column in another table , it just matches the columns and returns, see below , it doesn make sense but it runs 
+select departments.name ,Countries.name from departments inner join countries on Departments.ID = countries.ID;

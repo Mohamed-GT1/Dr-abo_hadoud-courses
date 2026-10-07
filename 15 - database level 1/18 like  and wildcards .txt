@@ -1,0 +1,67 @@
+
+
+select * from employees;
+
+--all rows with firstname starting with a and anything after
+select * from employees
+where firstname like 'a%'
+
+-- all firstnames which end with a and anything before 
+select * from employees
+where firstname like '%a'
+
+--all firstnames where the second character is a and anything after 
+select * from employees
+where firstname like '_a%'
+
+--all firstnames which third character is i and the word is 3 character long
+select * from employees
+where firstname like '__i'
+
+--all firstnames which starts with a and the word is at least 4 characters long
+select * from employees
+where firstname like 'a___%'
+
+--firstname starts with a and lastname starts with b
+select * from employees
+where firstname like 'a%' and lastname like 'b%'
+
+
+--only firstnames which are 3 characters long 
+select * from employees
+where firstname like '___'
+
+update employees
+set firstname = 'mohamad', lastname = 'maher'
+where id = 286;
+
+
+--find every moham_d with a or with e 
+select * from employees
+where firstname like 'moham[ae]d'
+
+
+--every firstnames starting with a or b or c 
+select * from employees
+where firstname like '[abc]%';
+
+
+
+--every firstname starting with character from a to m 
+select * from employees
+where firstname like '[a-m]%'; 
+
+
+
+--every name not starting with character a to m 
+select * from employees
+where firstname not like '[a-m]%'; 
+
+
+
+--same as above , ^ acts as "not"
+select * from employees
+where firstname like '[^a-m]%'; 
+
+
+

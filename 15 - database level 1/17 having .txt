@@ -1,0 +1,39 @@
+
+
+select departmentID,count(ID) as numberOfEmployees,
+sum(monthlysalary) as sumOfSalaries ,
+avg(monthlysalary) as avgSalaries ,
+max(monthlysalary) as max ,
+min(monthlysalary) as min
+from employees 
+group by departmentID
+order by departmentID;
+
+
+--having acts the same as where but for group by , as we cant use where with group by without workarounds 
+
+select departmentID,count(ID) as numberOfEmployees,
+sum(monthlysalary) as sumOfSalaries ,
+avg(monthlysalary) as avgSalaries ,
+max(monthlysalary) as max ,
+min(monthlysalary) as min
+from employees 
+group by departmentID
+having count(ID) >110
+order by departmentID;
+
+
+
+
+--workaround for using where with group by 
+select * from (
+select departmentID,count(ID) as numberOfEmployees,
+sum(monthlysalary) as sumOfSalaries ,
+avg(monthlysalary) as avgSalaries ,
+max(monthlysalary) as max ,
+min(monthlysalary) as min
+from employees 
+group by departmentID
+) as temp1
+where temp1.numberofemployees > 110
+order by temp1.departmentID;

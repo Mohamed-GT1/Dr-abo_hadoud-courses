@@ -1,0 +1,39 @@
+
+--counts rows of all columns in employees
+select count(*) from employees;
+
+
+--same as above
+select "total number of employees" = count(ID) from employees;
+
+
+select sum(monthlysalary)  as "total sum of salaries " from employees;
+
+
+
+select avg(monthlysalary) from employees;
+
+
+
+select min(monthlysalary) as minimum ,max(monthlysalary) as maximum from employees
+
+
+
+--gets number of fired employees
+select count(*)  as "fired employees" from employees
+where exitdate is not null
+
+
+--same as above , count function does not count the nulls 
+select count(exitdate) from employees
+
+
+
+
+select count(ID) as numberOfEmployees,
+sum(monthlysalary) as sumOfSalaries ,
+avg(monthlysalary) as avgSalaries ,
+max(monthlysalary) as max ,
+min(monthlysalary) as min
+from employees 
+where departmentId =1;

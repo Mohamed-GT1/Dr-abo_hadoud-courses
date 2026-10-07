@@ -1,0 +1,8 @@
+
+select firstname , monthlysalary from employees 
+where monthlysalary < 1000 and monthlysalary >500;
+
+
+--same as above , smaller number first then the bigger
+select firstname , monthlysalary from employees 
+where monthlysalary between 500 and 1000;
