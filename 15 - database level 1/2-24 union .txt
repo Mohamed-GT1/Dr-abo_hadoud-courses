@@ -1,0 +1,11 @@
+
+--union combines the results of two selects into one. it ignores the duplicate 
+select * from ActiveEmployees
+union 
+select * from resignedEmployees
+
+
+--to show the duplicates , use all keyword
+select * from departments 
+union all 
+select * from departments 

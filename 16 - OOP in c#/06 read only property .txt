@@ -1,0 +1,50 @@
+using System;
+using System.Collections.Specialized;
+using System.Diagnostics.CodeAnalysis;
+using System.Linq;
+using System.Runtime.InteropServices;
+
+
+namespace course_practice_csharp
+{
+
+    class clsA
+    {
+        private int _ID;
+
+        public int ID
+        {
+            get
+            {
+                return _ID;
+            }
+
+        }
+
+        public void change()
+        {
+            //even inside the class itself , you cant assgin to read only property
+            //ID = 5;
+        }
+
+    }
+
+    
+
+    internal class Program
+    {
+        
+       
+         static void Main(string[] args)
+        {
+
+            clsA a = new clsA();
+
+            //will give error 
+            //a.ID = 5;
+
+            Console.WriteLine("the Id is {0}", a.ID);
+        }
+
+    }
+}

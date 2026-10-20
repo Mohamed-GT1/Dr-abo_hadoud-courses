@@ -1,0 +1,61 @@
+**It is actually both.**
+
+Encapsulation in Object-Oriented Programming is built on two core pillars that work together:
+
+---
+
+## 1. Bundling (The Container)
+
+**Putting data (fields) and behaviors (methods) together into a single unified unit (a `class` or `struct`).**
+
+Instead of having standalone data variables scattered in one place and functions scattered in another, encapsulation groups related state and actions together:
+
+```csharp
+public class BankAccount
+{
+    // Data (State)
+    private decimal _balance;
+
+    // Methods (Behavior) operating on that data
+    public void Deposit(decimal amount) { _balance += amount; }
+    public decimal GetBalance() { return _balance; }
+}
+
+```
+
+---
+
+## 2. Information Hiding & Access Control (The Restriction)
+
+**Restricting direct access to an object's internal components using access modifiers (`private`, `protected`, `internal`).**
+
+Simply grouping data and methods together isn't enough on its own if external code can still reach in and mess with the raw data directly. Encapsulation hides the internal implementation details and exposes only a clean, controlled interface (`public` methods or properties).
+
+---
+
+## Why Both Are Necessary
+
+Think of a **Capsule** (which is where the word *encapsulation* comes from):
+
+* **Bundling:** The pill casing holds the different ingredients together in one single package.
+* **Restriction:** The shell prevents you from directly touching or altering the powder inside. You interact with the pill as a whole unit by swallowing it, letting it work as designed.
+
+```text
+               ┌──────────────────────────────────────────────┐
+               │              Encapsulated Class              │
+               │                                              │
+  Public       │  ┌──────────────┐         ┌───────────────┐  │
+  Interface    │  │ Deposit()    │         │ Withdraw()    │  │
+  (Allowed) ───┼─►│ (Public)     │         │ (Public)      │  ┼──► Accessible
+               │  └──────┬───────┘         └───────┬───────┘  │    Everywhere
+               │         │                         │          │
+               │         ▼                         ▼          │
+  Hidden       │  ┌────────────────────────────────────────┐  │
+  Implementation│ │             _balance                   │  │
+  (Restricted) │ │            (Private)                    │  ┼──► Blocked from
+               │  └────────────────────────────────────────┘  │    Direct Access
+               └──────────────────────────────────────────────┘
+
+```
+
+Without restriction, bundling is just organization. Without bundling, restriction has no boundary to protect. **Encapsulation is bundling data and methods together *in order to* control and restrict access to that data.**

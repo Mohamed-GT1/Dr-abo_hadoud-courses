@@ -1,0 +1,3 @@
+single , multi-level and hierarchical inheritances are supported , the rest are not (multiple and hybird).
+
+to make it simple , the parent can get inherited from as many childs , but a child can onyl have one direct parent 

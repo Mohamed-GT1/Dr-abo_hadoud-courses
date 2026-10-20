@@ -1,0 +1,89 @@
+using System;
+using System.Collections.Specialized;
+using System.Configuration;
+using System.Diagnostics.CodeAnalysis;
+using System.Linq;
+using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
+using System.Security.Cryptography.X509Certificates;
+
+
+namespace course_practice_csharp
+{
+   class Person
+    {
+        public string name;
+        public int age;
+       public virtual void print()
+        {
+            Console.WriteLine("hello im a person");
+        }
+
+
+    }
+
+    class Employee : Person
+    {
+        public double salary;
+        //this is method hiding , you can omit the "new" keyword , but its better to use it
+
+        public void introduceEmployee()
+        {
+            Console.WriteLine("hi am employee with salary " + salary);
+        }
+    }
+
+    class doctor : Employee
+    {
+        public string specialty;
+       
+        public void WhoIsDoctor()
+        {
+            Console.WriteLine("the doctor is " + name + " and he specialise in " + specialty);
+        }
+    }
+
+    class engineer : Employee
+    {
+        public string field;
+
+        public void EngineerThisBitch()
+        {
+            Console.WriteLine("get engineered bitch");
+        }
+    }
+    internal class Program
+    {
+
+
+        static void Main(string[] args)
+        {
+
+            //two different classes inherits the same class 
+
+            doctor doc = new doctor();
+
+            doc.name = "mohamed";
+            doc.age = 33;
+            doc.specialty = "cardiology";
+            doc.salary = 100000.232;
+
+            doc.introduceEmployee();
+
+            doc.WhoIsDoctor();
+
+
+            engineer engineer = new engineer();
+
+            engineer.name = "mohamed";
+            engineer.age = 23;
+            engineer.field = "software development";
+            engineer.salary = 1122212;
+
+            engineer.introduceEmployee();
+
+            engineer.EngineerThisBitch();
+        }
+
+    }
+}

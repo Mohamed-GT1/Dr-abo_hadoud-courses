@@ -1,0 +1,60 @@
+
+
+
+create table persons2
+(
+ID int primary key,
+name nvarchar(50),
+city nvarchar(50) default 'minya',
+)
+
+--will insert null and not the default
+insert into persons2
+values 
+(1,'mohamed',null)
+
+
+--will insert the default value 
+insert into persons2(id,name) 
+values 
+(2,'ahmed')
+
+
+select * from persons2;
+
+
+insert into persons2
+values 
+(3,'ahmed','cairo')
+
+
+
+
+
+create table Orders2
+(
+ID int primary key,
+name nvarchar(50),
+amount int not null,
+orderDate datetime2
+)
+
+
+alter table Orders2
+add default getdate() for orderdate;
+
+
+insert into orders2(id,name,amount)
+values 
+(1,'phone',5)
+
+select * from orders2;
+
+
+insert into orders2
+values 
+(2,'phones',3,default)
+
+
+
+

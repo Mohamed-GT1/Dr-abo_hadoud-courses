@@ -1,0 +1,62 @@
+using System;
+using System.Collections.Specialized;
+using System.Configuration;
+using System.Diagnostics.CodeAnalysis;
+using System.Linq;
+using System.Runtime.InteropServices;
+
+
+namespace course_practice_csharp
+{
+
+    //static classes can only have static members and you cannot create an object from it 
+    static class settings
+    {
+        public static int dayNumberInMonth
+        {
+            get
+            {
+                return DateTime.Today.Day;
+            }
+        }
+
+        public static string DayName
+        {
+            get
+            {
+               return DateTime.Today.DayOfWeek.ToString();
+            }
+        }
+        public static int DayNumberInWeek
+        {
+            get
+            {
+               return ((int)DateTime.Today.DayOfWeek);
+            }
+        }
+
+        public static string FilePAth
+        {
+            set;
+            get;
+        }
+    }
+
+    internal class Program
+    {
+        
+       
+         static void Main(string[] args)
+        {
+
+         
+            Console.WriteLine($"the day of the week is {settings.DayName} " +
+                $"\nand its number in the week is {settings.DayNumberInWeek} " +
+                $"\nand finally the day number in the month is {settings.dayNumberInMonth}");
+
+            settings.FilePAth = @"c:\myfolder\";
+            Console.WriteLine("the path is "+settings.FilePAth);
+        }
+
+    }
+}

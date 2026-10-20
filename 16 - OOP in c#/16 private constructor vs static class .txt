@@ -1,0 +1,63 @@
+While both techniques prevent outside code from using `new MyClass()`, they serve fundamentally different design goals and underlying mechanics.
+
+---
+
+## 1. Static Class (`public static class`)
+
+A static class is a class that **cannot be instantiated and cannot be inherited**. The compiler enforces this at compile time.
+
+```csharp
+public static class MathUtility
+{
+    public static double PI = 3.14159;
+    public static int Add(int a, int b) => a + b;
+}
+
+```
+
+* **Instantiation:** Impossible (`new MathUtility()` causes a compile-time error).
+* **Inheritance:** Sealed by default (cannot be inherited).
+* **Members:** All members inside MUST be marked `static`.
+* **Behind the scenes:** The C# compiler marks the class as `abstract` and `sealed` in Intermediate Language (IL).
+
+---
+
+## 2. Private Constructor (`public class` with a `private` constructor)
+
+A regular class with a private constructor restricts external creation, but **still allows instantiation from inside the class itself**.
+
+```csharp
+public class Logger
+{
+    private static Logger _instance;
+
+    // Private constructor blocks outside instantiation
+    private Logger() { }
+
+    // Internal code can still call 'new Logger()'
+    public static Logger Instance => _instance ??= new Logger();
+}
+
+```
+
+* **Instantiation:** Blocked for external callers, but allowed **inside** the class or nested classes.
+* **Inheritance:** Prevents derived classes from inheriting unless the derived class is nested inside it.
+* **Members:** Can contain **both instance members and static members**.
+* **Primary Use Cases:**
+1. **Singleton Pattern:** Ensuring only one instance of an object exists.
+2. **Factory Patterns / Named Constructors:** Restricting instantiation to static factory methods (e.g., `Color.FromRgb(255, 0, 0)`).
+
+
+
+---
+
+## Direct Comparison
+
+| Feature | `static class` | Class with `private` Constructor |
+| --- | --- | --- |
+| **Can outside code call `new`?** | No | No |
+| **Can code *inside* the class call `new`?** | No | **Yes** |
+| **Instance members allowed?** | No (all members must be `static`) | **Yes** |
+| **Can implement Interfaces?** | No | **Yes** |
+| **Can pass as a generic type parameter?** | No | **Yes** |
+| **Primary Purpose** | Stateless utility / helper functions. | Controlling object creation (Singleton, Factory pattern). |

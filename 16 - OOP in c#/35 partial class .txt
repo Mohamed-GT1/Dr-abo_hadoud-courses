@@ -1,0 +1,44 @@
+using System;
+using System.IO.Ports;
+using System.Web;
+
+
+
+namespace course_practice_csharp
+{
+
+    //partial class is just a normal class that is split into two , when compilation , they merge into one
+    partial class something
+    {
+        public void method1()
+        {
+        }
+    }
+
+    partial class something
+    {
+        public void method2()
+        {
+
+        }
+    }
+
+    internal class Program
+    {
+
+        static void Main(string[] args)
+        {
+
+            something s = new something();
+
+            s.method1();
+            s.method2();
+
+
+        }
+
+
+
+    }
+}
+

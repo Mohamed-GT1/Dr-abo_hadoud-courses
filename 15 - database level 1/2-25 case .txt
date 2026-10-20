@@ -1,0 +1,21 @@
+
+
+select ID,firstname , lastname,
+sex = case 
+when gender ='m' then 'male'
+when gender = 'f' then 'female'
+end
+from Employees
+
+
+
+select * from employees;
+
+
+select id, firstname , lastname , monthlysalary , 
+newsalary = case 
+when monthlysalary < 500 then 1111
+when monthlysalary >=500 then monthlysalary
+end 
+from employees;
+

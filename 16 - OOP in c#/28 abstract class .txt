@@ -1,0 +1,81 @@
+using System;
+using System.Collections.Specialized;
+using System.ComponentModel;
+using System.Configuration;
+using System.Diagnostics.CodeAnalysis;
+using System.Linq;
+using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
+using System.Security.Cryptography.X509Certificates;
+
+
+namespace course_practice_csharp
+{
+  
+    abstract class Animal
+    {
+        public string name;
+        
+        public abstract void Speak();
+
+    }
+
+    class dog : Animal
+    {
+
+     
+        public dog(string name , string type)
+        {
+            this.name = name;
+        }
+
+        //without this method , the program wont compile
+        public override void Speak()
+        {
+            Console.WriteLine("bark bark nigga");
+        }
+    }
+
+    internal class Program
+    {
+
+
+        static void Main(string[] args)
+        {
+            dog dog = new dog("benny", "german");
+
+            dog.Speak();
+
+
+            //error 
+            //Animal animal = new Animal();
+        }
+
+
+
+    }
+}
+
+
+//An abstract class in C# is a specialized class designed to serve as a partial blueprint
+//or base class for other classes. It cannot be instantiated on its own (new is blocked),
+//and it is meant to be inherited by derived classes that complete its implementation.
+
+//Abstract classes sit right in the middle between full concrete classes (where everything is implemented)
+//and interfaces (where only contract signatures exist).
+
+//Key Characteristics
+//Cannot Be Instantiated: You cannot create an object directly using new AbstractClass()
+//.Doing so results in a compile-time error.
+
+//Can Contain Abstract Members: Abstract methods or properties have no body ({}) in the base class and
+//must be overridden by derived classes.
+
+//Can Contain Concrete Members: Unlike interfaces, an abstract class can contain fully implemented methods,
+//fields, constructors, and properties shared across all child classes.
+
+//Supports Inheritance: Derived classes use the : syntax to inherit from an abstract class and
+//the override keyword to supply bodies for abstract members.*/
+
+
+

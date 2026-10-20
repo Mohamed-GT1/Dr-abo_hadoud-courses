@@ -1,0 +1,51 @@
+using System;
+using System.Collections.Specialized;
+using System.Diagnostics.CodeAnalysis;
+using System.Linq;
+using System.Runtime.InteropServices;
+
+
+namespace course_practice_csharp
+{
+
+    class clsA
+    {
+        //auto implemented properties , no need to define private members , c# will do for you 
+        public string Name { set; get; }
+        public int  Age { set; get; }
+
+        
+        //makes it a readonly property but can be set only inside the class 
+        public int ID { get; private set; }
+
+
+
+
+        public void func1()
+        {
+            ID = 2;
+        }
+
+
+
+        
+    }
+
+    
+
+    internal class Program
+    {
+        
+       
+         static void Main(string[] args)
+        {
+
+            clsA a = new clsA();
+            a.Name = "mohamed";
+            a.Age = 21;
+            
+            Console.WriteLine("the Id is {0} the name is {1} and the age is {2}", a.ID,a.Name,a.Age);
+        }
+
+    }
+}

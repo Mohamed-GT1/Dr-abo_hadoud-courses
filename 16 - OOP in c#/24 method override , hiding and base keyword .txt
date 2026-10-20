@@ -1,0 +1,76 @@
+using System;
+using System.Collections.Specialized;
+using System.Configuration;
+using System.Diagnostics.CodeAnalysis;
+using System.Linq;
+using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
+using System.Security.Cryptography.X509Certificates;
+
+
+namespace course_practice_csharp
+{
+   class Person
+    {
+       public virtual void print()
+        {
+            Console.WriteLine("hello im a person");
+        }
+
+        public void niggas() {  }
+
+    }
+
+    class Employee : Person
+    {
+        //this is method hiding , you can omit the "new" keyword , but its better to use it
+        public new void print()
+        {
+            Console.WriteLine("hello im employee");
+        }
+    }
+
+    class student : Person
+    {
+        //this is method overriding , when we use "virtual" , we say this method CAN be overridden
+        //and to truly override later in the subclass's method, we use the "override" keyword
+        public override void print()
+        {
+            Console.WriteLine("hello im a student");
+
+            //this calls the parent's method before the override
+            base.print();
+           
+            //base is used to access the parent class's stuff
+        }
+    }
+    internal class Program
+    {
+        
+       
+         static void Main(string[] args)
+        {
+
+            Person p1 = new Person();
+            Person p2 = new Employee();
+
+            p1.print();
+            p2.print();
+
+            Person p3 = new student();
+            p3.print();
+
+
+            //in p2 , the output was of parent's method because we did upcast, to access the hidden method
+            //we downcast(careful with that, object must be of child type)
+            //or declare the reference and the object of the same type ( the child type)
+            Employee emp = new Employee();
+            emp.print();
+
+
+            Employee emp2 = (Employee)p2;
+            emp.print();
+        }
+
+    }
+}

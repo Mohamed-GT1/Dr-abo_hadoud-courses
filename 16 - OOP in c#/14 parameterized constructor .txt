@@ -1,0 +1,39 @@
+using System;
+using System.Collections.Specialized;
+using System.Configuration;
+using System.Diagnostics.CodeAnalysis;
+using System.Linq;
+using System.Runtime.InteropServices;
+
+
+namespace course_practice_csharp
+{
+    class Person
+    {
+        public string Name {  get; set; }
+        public int ID {  get; set; }
+        public int Age {  get; set; }
+
+        public Person(string Name , int ID , int Age)
+        {
+            this.Name = Name;
+            this.ID = ID;
+            this.Age = Age;
+        }
+    }
+
+    internal class Program
+    {
+        
+       
+         static void Main(string[] args)
+        {
+            //will give error
+            //Person person1 = new Person();
+
+            Person person1 = new Person("mohamed", 1, 21);
+            Console.WriteLine($"the name is {person1.Name} and age is {person1.Age} and Id is {person1.ID}");
+        }
+
+    }
+}

@@ -1,0 +1,99 @@
+using System;
+using System.Collections.Specialized;
+using System.Configuration;
+using System.Diagnostics.CodeAnalysis;
+using System.Linq;
+using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
+using System.Security.Cryptography.X509Certificates;
+
+
+namespace course_practice_csharp
+{
+   class Person
+    {
+        public int ID { get; set; }
+        public string name { get; set; }
+        public int age { get; set; }
+
+        public Person (int id ,string name , int age)
+        {
+            this.ID = id;
+            this.name = name;
+            this.age = age;
+
+            Console.WriteLine("the super class constructor gets called first");
+        }
+
+        //this gets inherited but the subclass cannot access it directly
+        private int socialNumber = 1234455;
+
+        public void SendMessage(string message)
+        {
+            Console.WriteLine("the message : " + message +" is sent");
+        }
+
+        public int PrintSocialNumber()
+        {
+            return socialNumber;
+        }
+
+    }
+
+    class Employee : Person
+    {
+
+        
+        public string  Department { get; set; }
+        public int Salary { get; set; }
+
+        public Employee(int id, string name, int age, string department, int salary) : base(id,name,age)
+        {
+            this.Department = department;
+            this.Salary = salary;
+
+            Console.WriteLine("then the constructor of the subclass gets called second");
+        }
+
+
+        public void IncreaseSalaryBy(int amount)
+        {
+            Salary += amount;
+        }
+    }
+    internal class Program
+    {
+        
+       
+         static void Main(string[] args)
+        {
+
+            Employee emp = new Employee(10, "mohamed", 21, "development", 1000);
+            //upcasting from child to parent, valid and safe 
+            Person per = emp;
+
+	   //Upcasting is a safe operation because a derived class is always a specialization of the base class
+
+
+
+
+            Person per2 = new Person(11, "ahmed", 19);
+            //downcasting from parent to child, invalid and not safe and will cause compiler error 
+            Employee emp2 = (Employee)per2;
+
+
+
+
+
+            //for downcasting to work , we change how we create the object , the variable reference
+            //must be of the parent type and it holds an object of the child type, then downcasting will work
+
+	     Person person = new Employee(20, "omar", 30, "managment", 1200);
+
+            //works just fine 
+            Employee employee = (Employee)person;
+
+        }
+
+    }
+}

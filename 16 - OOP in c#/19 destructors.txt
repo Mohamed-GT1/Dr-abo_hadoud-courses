@@ -1,0 +1,43 @@
+using System;
+using System.Collections.Specialized;
+using System.Configuration;
+using System.Diagnostics.CodeAnalysis;
+using System.Linq;
+using System.Runtime.InteropServices;
+
+
+namespace course_practice_csharp
+{
+   class Person
+    {
+        public string name;
+        public int age;
+
+        public Person()
+        {
+            Console.WriteLine("Constructor called ");
+        }
+
+
+        //destructor are called by the GC automaticallu and cannot be called manually 
+        //also prefered not to explicitly write them as it would stay in memory longer , use Idisposable instead
+        ~Person()
+        {
+            Console.WriteLine("destructor called");
+        }
+    }
+
+    internal class Program
+    {
+        
+       
+         static void Main(string[] args)
+        {
+            Person per = new Person();
+            Console.WriteLine(per.name + " " + per.age);
+
+            Console.ReadKey();
+        }
+
+    }
+}

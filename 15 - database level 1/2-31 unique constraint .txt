@@ -1,0 +1,21 @@
+
+
+create table persons6
+(
+ID int unique,
+name nvarchar(50),
+city nvarchar(50),
+age int ,
+)
+
+select * from persons6;
+
+
+insert into persons6
+values (2,'ali','mohamed',21)
+
+alter table persons6
+add unique(city);
+
+insert into persons6
+values (3,'ali','khaled',21)

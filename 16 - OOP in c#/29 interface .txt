@@ -1,0 +1,95 @@
+using System;
+using System.IO.Ports;
+using System.Web;
+
+
+
+namespace course_practice_csharp
+{
+  
+    
+    interface IPerson
+    {
+        string FirstName { get; set; }
+        string LastName { get; set; }
+        int Age { get; }
+
+
+         void Introduce();
+
+        void GoodBye();
+
+
+    }
+
+
+    abstract class Employee : IPerson
+    {
+        public string FirstName { get; set; }
+        public string LastName { get; set; }
+
+        public int Age { get; set; }
+
+
+        public void Introduce()
+        {
+            Console.WriteLine("hello im employee " + FirstName);
+        }
+
+        public abstract void GoodBye();
+
+        public double Salary { get; set; }
+
+        public void IncreaseSalary(double amount )
+        {
+            Salary += amount;
+        }
+
+        
+    }
+    internal class Program
+    {
+
+
+        static void Main(string[] args)
+        {
+
+            
+
+            
+            
+        }
+
+
+
+    }
+}
+
+
+
+/*In C#, an interface is similar to abstract class. However, unlike abstract classes, all methods of an interface are fully abstract (method without body).
+
+An interface is a completely "abstract class", which can only contain abstract methods and properties (with empty bodies).
+
+We use the interface keyword to create an interface. For example,
+
+public interface IPerson
+{
+    string FirstName { get; set; }
+    string LastName { get; set; }
+    void Introduce();
+    void Print();
+    string To_String();
+}
+Here,
+
+IPerson is the name of the interface.
+By convention, interface starts with I so that we can identify it just by seeing its name.
+We cannot use access modifiers inside an interface.
+All members of an interface are public by default.
+An interface doesn't allow fields.
+Like abstract classes, interfaces cannot be used to create objects.
+Interface methods do not have a body - the body is provided by the "implement" class.
+Interfaces can contain properties and methods, but not fields/variables
+Interface members are by default abstract and public
+An interface cannot contain a constructor (as it cannot be used to create objects)*/

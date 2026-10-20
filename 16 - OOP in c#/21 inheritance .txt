@@ -1,0 +1,69 @@
+using System;
+using System.Collections.Specialized;
+using System.Configuration;
+using System.Diagnostics.CodeAnalysis;
+using System.Linq;
+using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
+using System.Security.Cryptography.X509Certificates;
+
+
+namespace course_practice_csharp
+{
+   class Person
+    {
+        public int ID { get; set; }
+        public string name { get; set; }
+        public int age { get; set; }
+
+        //this gets inherited but the subclass cannot access it directly
+        private int socialNumber = 1234455;
+
+        public void SendMessage(string message)
+        {
+            Console.WriteLine("the message : " + message +" is sent");
+        }
+
+        public int PrintSocialNumber()
+        {
+            return socialNumber;
+        }
+
+    }
+
+    class Employee : Person
+    {
+        public string  Department { get; set; }
+        public int Salary { get; set; }
+
+        public void IncreaseSalaryBy(int amount)
+        {
+            Salary += amount;
+        }
+    }
+    internal class Program
+    {
+        
+       
+         static void Main(string[] args)
+        {
+            Employee employee = new Employee();
+
+            //those are all members of the base class person 
+            employee.name = "mohamed";
+            employee.ID = 223411;
+            employee.age = 21;
+            employee.SendMessage("the target is dead");
+            employee.PrintSocialNumber();
+
+
+            //those are membes of the sub class employee
+            employee.Department = "development";
+            employee.Salary = 5000;
+            employee.IncreaseSalaryBy(100);
+            Console.WriteLine($"the name is {employee.name} and the salary is {employee.Salary} ");
+
+        }
+
+    }
+}

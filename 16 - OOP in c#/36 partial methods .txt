@@ -1,0 +1,56 @@
+using System;
+using System.IO.Ports;
+using System.Web;
+
+
+
+namespace course_practice_csharp
+{
+
+    //partial class is just a normal class that is split into two , when compilation , they merge into one
+    partial class something
+    {
+        partial void method1()
+        {
+            Console.WriteLine("doing something");
+        }
+    }
+
+    partial class something
+    {
+        partial void method1();
+        
+
+        public void DoingThings()
+        {
+            //if the method is implemented in the second half of the class it will be called otherwise it will be ignored
+            method1();
+
+            Console.WriteLine("doing a lot of other things");
+        }
+
+    }
+  
+
+    internal class Program
+    {
+
+        static void Main(string[] args)
+        {
+
+            something s = new something();
+
+            s.DoingThings();
+
+
+            //partial methods are private by default must be void, and cannot be virtual and only in partial classes
+
+
+
+        }
+
+
+
+    }
+}
+

@@ -1,0 +1,58 @@
+
+create table persons3
+(
+ID int primary key,
+name nvarchar(50),
+city nvarchar(50) default 'minya',
+age int check (age >=18)
+)
+
+
+insert into persons3
+values
+(1,'moahmed','minya',18);
+
+
+drop table persons3;
+
+
+
+
+create table persons3
+(
+ID int primary key,
+name nvarchar(50) null,
+city nvarchar(50) default 'minya',
+age int,
+check (age >=18 and name = 'omar')
+)
+
+insert into persons3
+values(1,'omar',default,18)
+
+select * from persons3;
+
+
+create table persons4
+(
+ID int primary key,
+name nvarchar(50) null,
+city nvarchar(50) default 'minya',
+age int not null default (18) check (age >=18)
+)
+
+
+
+create table persons5
+(
+ID int primary key,
+name nvarchar(50) null,
+city nvarchar(50) default 'minya',
+age int,
+)
+
+alter table persons5
+add check (age >=20)
+
+insert into persons5
+values (1,'ali','fayoum',21)

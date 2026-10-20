@@ -1,0 +1,84 @@
+using System;
+using System.Collections.Specialized;
+using System.Diagnostics.CodeAnalysis;
+using System.Linq;
+using System.Runtime.InteropServices;
+
+
+namespace course_practice_csharp
+{
+
+  class clsA
+    {
+        public int pubX1;
+        private int priX2;
+        protected int proX2;
+
+
+        public int pubfunc1()
+        {
+            return 1;
+        }
+
+        private int priFunc2()
+        {
+            return 2;
+        }
+
+        protected int proFunc3()
+        {
+            return 3;
+        }
+    }
+
+    class clsB : clsA
+    {
+        public int pubfunc4()
+        {
+            
+            return pubX1 + proX2 + pubfunc1() + proFunc3();
+
+            //cant access private members of the parent class inside the child class,
+            //only the public and protected members
+
+            //this will error 
+            //priX2
+            //priFunc2()
+        }
+    }
+
+
+    internal class Program
+    {
+        
+       
+        
+       
+         static void Main(string[] args)
+        {
+            //outside the class (using the objects ) you can only access the public members 
+
+            clsA a = new clsA();
+
+            a.pubfunc1();
+            Console.WriteLine(a.pubX1);
+
+            //this will give error 
+            //a.priFunc2();
+            //a.proFunc3();
+
+
+            clsB b = new clsB();
+
+            //same with class that inherited another class , outside the class and using the class's object
+            //you can only access the public members of the class and of parent class.
+            //and inside the sub class code , you can access the public and protected members 
+
+            b.pubfunc1();
+            //member of parent class 
+            b.pubX1 = 2;
+            b.pubfunc4();
+        }
+
+    }
+}

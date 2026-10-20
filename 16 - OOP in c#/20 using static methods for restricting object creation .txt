@@ -1,0 +1,93 @@
+using System;
+using System.Collections.Specialized;
+using System.Configuration;
+using System.Diagnostics.CodeAnalysis;
+using System.Linq;
+using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
+using System.Security.Cryptography.X509Certificates;
+
+
+namespace course_practice_csharp
+{
+   class Person
+    {
+        public int ID;
+        public string name;
+        public int age;
+
+        public Person(int id , string name , int age)
+        {
+            this.ID = id;
+            this.name = name;
+            this.age = age;
+          
+        }
+
+
+        public static Person Find(int id)
+        {
+            if (id == 10)
+                return new Person(10, "mohamed", 21);
+            else
+                return null;
+        }
+        public static Person Find(string username , string password)
+        {
+            if (username == "user1" && password == "1234")
+                return new Person(10, "mohamed", 21);
+            else
+                return null;
+        }
+
+        public static bool CheckPersonExists(Person person)
+        {
+            return person != null;
+        }
+    }
+
+    internal class Program
+    {
+        
+       
+         static void Main(string[] args)
+        {
+            //will give error 
+            //Person per = new Person();
+
+            Person per1 = new Person(11, "ahmed", 19);
+
+
+            Console.WriteLine($"the name {per1.name}, the age {per1.age}, and the id {per1.ID}");
+
+            Person per2 = Person.Find(10);
+
+            if (Person.CheckPersonExists(per2))
+                Console.WriteLine($"the name {per2.name}, the age {per2.age}, and the id {per2.ID}");
+            else
+                Console.WriteLine("the person was not found");
+
+
+
+            Person per3 = Person.Find("user1", "1234");
+
+
+            if (Person.CheckPersonExists(per3))
+                Console.WriteLine($"the name {per3.name}, the age {per3.age}, and the id {per3.ID}");
+            else
+                Console.WriteLine("the person was not found");
+
+
+
+
+            Person per4 = Person.Find(12);
+
+            if (Person.CheckPersonExists(per4))
+                Console.WriteLine($"the name {per4.name}, the age {per4.age}, and the id {per4.ID}");
+            else
+                Console.WriteLine("the person was not found");
+
+        }
+
+    }
+}

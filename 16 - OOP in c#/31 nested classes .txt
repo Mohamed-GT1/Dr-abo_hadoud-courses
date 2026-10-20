@@ -1,0 +1,77 @@
+using System;
+using System.IO.Ports;
+using System.Web;
+
+
+
+namespace course_practice_csharp
+{
+  
+    class OuterClass
+    {
+        private int outerVar;
+
+        public OuterClass(int num)
+        {
+            outerVar = num;
+        }
+
+        public void PrintOuterVar()
+        {
+            Console.WriteLine("outerVar value : " + outerVar);
+        }
+
+
+        public class InnerClass
+        {
+            private int innerVar;
+
+            public InnerClass(int num)
+            {
+                innerVar = num;
+            }
+
+            public void PrintInnerVar()
+            {
+                //cant access the members of the outerclass
+                //outerVar
+
+
+                Console.WriteLine("innerVar value : " + innerVar);
+            }
+
+
+            public void PrintOuterVarFromInnerClass(OuterClass outerclass)
+            {
+                //to access the outer class members , must pass an object and you can even access the private members 
+                Console.WriteLine("outerVar value : " + outerclass.outerVar);
+            }
+        }
+
+
+    }
+
+
+    internal class Program
+    {
+
+        static void Main(string[] args)
+        {
+            OuterClass outerclass = new OuterClass(10);
+
+            outerclass.PrintOuterVar();
+
+            //making object of inner class
+            OuterClass.InnerClass innerclass = new OuterClass.InnerClass(50);
+
+            innerclass.PrintInnerVar();
+
+            innerclass.PrintOuterVarFromInnerClass(outerclass);
+            
+        }
+
+
+
+    }
+}
+

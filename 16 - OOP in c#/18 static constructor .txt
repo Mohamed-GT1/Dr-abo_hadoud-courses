@@ -1,0 +1,78 @@
+using System;
+using System.Collections.Specialized;
+using System.Configuration;
+using System.Diagnostics.CodeAnalysis;
+using System.Linq;
+using System.Runtime.InteropServices;
+
+
+namespace course_practice_csharp
+{
+    static class Settings
+    {
+        public static int DayNumber
+        {
+            get
+            {
+                return DateTime.Today.Day;
+            }
+        }
+
+
+        public static string DayName
+        {
+            get
+            {
+                return DateTime.Today.DayOfWeek.ToString();
+            }
+        }
+
+
+        public static string ProjectPath
+        {
+            get;
+            set;
+        }
+
+        //this is a static constructor will be called once throughout the program lifetime
+        //and cannot be parameterized
+        //can be in normal classes and static classes
+        static Settings()
+        {
+            ProjectPath = @"C:\MyProjects\";
+        }
+    }
+
+    internal class Program
+    {
+        
+       
+         static void Main(string[] args)
+        {
+
+            Console.WriteLine(Settings.DayName);
+            Console.WriteLine(Settings.ProjectPath);
+
+
+
+            /*A static constructor in C# is a special constructor used to initialize static data
+            or perform a specific action that needs to happen only once for a class, 
+            before any instances are created or any static members are referenced.
+
+
+            Key Characteristics of a Static Constructor:
+            No Access Modifiers or Parameters: You cannot use public, private, or parameters.
+            The .NET CLR calls it automatically.
+
+            Executes Exactly Once: It runs automatically before the first instance is created 
+            or before any static members are accessed.
+
+            Cannot Be Called Directly: You cant manually invoke a static constructor using new or
+            method calls.
+
+            Thread-Safe: The CLR guarantees that static constructors are thread-safe and 
+            executed sequentially without race conditions.*/
+        }
+
+    }
+}

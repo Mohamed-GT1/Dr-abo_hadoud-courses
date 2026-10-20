@@ -1,0 +1,35 @@
+using System;
+using System.IO.Ports;
+using System.Web;
+
+
+
+namespace course_practice_csharp
+{
+  
+    sealed class A
+    {
+
+    }
+
+    //error , because sealed prevents the inheritance 
+    class B : A
+    {
+
+    }
+
+    internal class Program
+    {
+
+        static void Main(string[] args)
+        {
+           
+
+            
+        }
+
+
+
+    }
+}
+

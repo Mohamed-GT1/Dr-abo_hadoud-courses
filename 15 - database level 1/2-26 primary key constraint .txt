@@ -1,0 +1,79 @@
+use db1;
+
+
+
+create table niggas 
+(
+id int primary key,
+name nvarchar(40)
+)
+
+create table niggers 
+(
+id int,
+name nvarchar(40),
+primary key (id)
+)
+
+
+
+
+
+create table emps 
+(
+id int not null,
+firstname nvarchar(255),
+lastname nvarchar(255),
+salary int,
+constraint pk_emp primary key (id,lastname)
+)
+
+select * from emps
+
+insert into emps 
+values 
+(1,'ahmed','omar',500),
+(2,'khaled','ahmed',750)
+
+create table dependant 
+(
+id int primary key ,
+name nvarchar(255),
+parentID int not null,
+parentname nvarchar(255),
+foreign key (parentId,parentname) references emps
+)
+
+
+insert into dependant 
+values 
+(1,'karem',2,'ahmed')
+
+select * from dependant 
+
+
+
+create table bitches 
+(
+id int not null,
+firstname nvarchar(255),
+lastname nvarchar(255),
+salary int,
+primary key (id,lastname)
+)
+
+
+create table cunts 
+(
+id int not null,
+firstname nvarchar(255),
+lastname nvarchar(255),
+salary int,
+)
+
+alter table cunts 
+add primary key (id);
+
+
+alter table cunts 
+drop constraint PK__cunts__3213E83F0E13FE74

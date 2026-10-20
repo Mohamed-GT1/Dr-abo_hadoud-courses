@@ -1,0 +1,47 @@
+using System;
+using System.Collections.Specialized;
+using System.Diagnostics.CodeAnalysis;
+using System.Linq;
+
+
+namespace course_practice_csharp
+{
+
+    class Person
+    {
+        public string FirstName { get; set; }
+        public string LastName { get; set; }
+
+        public string GetFullName()
+        {
+            return FirstName + " " + LastName;
+        }
+
+    }
+    internal class Program
+    {
+        
+       
+        
+       
+         static void Main(string[] args)
+        {
+            Person person1 = new Person();
+
+            Console.WriteLine("the person1 details : ");
+            person1.FirstName = "mohamed";
+            person1.LastName = "gamal";
+            Console.WriteLine("the full name : " + person1.GetFullName());
+
+
+            Person person2 = new Person();
+            Console.WriteLine("the person2 details : ");
+            person2.FirstName = "ahmed";
+            person2.LastName = "omar";
+            Console.WriteLine("the person 2 full name is : " + person2.GetFullName());
+            
+
+        }
+
+    }
+}

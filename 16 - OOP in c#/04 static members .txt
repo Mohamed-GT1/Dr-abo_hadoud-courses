@@ -1,0 +1,68 @@
+using System;
+using System.Collections.Specialized;
+using System.Diagnostics.CodeAnalysis;
+using System.Linq;
+using System.Runtime.InteropServices;
+
+
+namespace course_practice_csharp
+{
+
+    class clsA
+    {
+        public int x1;
+        //static fields are shared among all objects 
+        public static int x2;
+
+        public int func1()
+        {
+            return x1 + x2;
+        }
+
+        public static int func2()
+        {
+            //static function only access static members of the class. it cannot access instance members
+            return x2;
+        }
+
+    }
+
+    class clsB : clsA
+    {
+        public int pubfunc4()
+        {
+
+                return x1 + x2 + 5;
+        }
+    }
+
+
+    internal class Program
+    {
+        
+       
+        
+       
+         static void Main(string[] args)
+        {
+
+            clsA a = new clsA();
+
+            a.x1 = 1;
+            a.func1();
+
+            //static members can only be accessed through the class and not through objects ! 
+            clsA.x2 = 5;
+            clsA.func2();
+
+
+            //this will give error 
+            //a.x2 = 2;
+
+            //x2 and func2 is of the parent clsA
+            clsB.x2 = 5;
+            clsB.func2();
+        }
+
+    }
+}

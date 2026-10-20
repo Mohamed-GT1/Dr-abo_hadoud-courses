@@ -1,0 +1,88 @@
+using System;
+using System.Collections.Specialized;
+using System.Configuration;
+using System.Diagnostics.CodeAnalysis;
+using System.Linq;
+using System.Runtime.InteropServices;
+
+
+namespace course_practice_csharp
+{
+    class Person
+    {
+        public string Name {  get; set; }
+        public int ID {  get; set; }
+        public int Age {  get; set; }
+
+        public Person(string Name , int ID , int Age)
+        {
+            this.Name = Name;
+            this.ID = ID;
+            this.Age = Age;
+        }
+    }
+
+    class clsA
+    {
+        //its a normal class but cannot create an object from it(outside class) and cannot inherit from (unless nested class)
+        public string var1;
+        public int var2;
+
+        private clsA()
+        {
+
+        }
+
+        public static clsA createObject()
+        {
+            return new clsA();
+        }
+
+        public void normalfunc()
+        {
+
+        }
+    }
+
+    static class clsB 
+    {
+        //static class cannot create objects from it at all and all members must be static
+
+        //error , not static
+        //private int var1;
+
+        //this works
+        private static int var1;
+
+
+        public static void staticfunc()
+        {
+
+        }
+
+        //error
+        //public void normalfunx() { }
+
+
+    }
+
+    internal class Program
+    {
+        
+       
+         static void Main(string[] args)
+        {
+            //will give error
+            //clsA a = new clsA();
+
+            //but this works 
+            clsA A = clsA.createObject();
+
+            clsB.staticfunc();
+
+
+
+        }
+
+    }
+}

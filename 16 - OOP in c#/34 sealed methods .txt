@@ -1,0 +1,71 @@
+using System;
+using System.IO.Ports;
+using System.Web;
+
+
+
+namespace course_practice_csharp
+{
+  
+    class Person
+    {
+        //cannot apply sealed to normal method is redundant , becuase its sealed by deafult unless you specify it can 
+        //be overridden with virtual keyword
+        public virtual void Introduce()
+        {
+            Console.WriteLine("the person is saying hello");
+        }
+        
+        
+    }
+
+    class Employee : Person
+    {
+        public sealed override void Introduce()
+        {
+            Console.WriteLine("the employee is saying hello");
+        }
+    }
+
+    class Doctor : Employee
+    {
+        //will give error because introduce is sealed in employee, but can do method hiding with "new"
+        //public override void Introduce()
+        //{
+
+        //}
+
+        
+    }
+
+    internal class Program
+    {
+
+        static void Main(string[] args)
+        {
+            Person person = new Person();
+
+            Employee emp = new Employee();
+
+            Doctor doc = new Doctor();
+
+            person.Introduce();
+
+            emp.Introduce();
+
+            doc.Introduce();
+
+            //output
+            //the person is saying hello
+            //the employee is saying hello
+            //the employee is saying hello
+
+
+
+        }
+
+
+
+    }
+}
+

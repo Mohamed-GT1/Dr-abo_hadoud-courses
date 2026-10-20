@@ -1,0 +1,54 @@
+using System;
+using System.Collections.Specialized;
+using System.Diagnostics.CodeAnalysis;
+using System.Linq;
+using System.Runtime.InteropServices;
+
+
+namespace course_practice_csharp
+{
+
+    class clsA
+    {
+        private int _age;
+        private string _name;
+
+        public int Age { get =>_age; set => _age = value; }
+        public string Name
+        {
+            get
+            {
+                return _name;
+            }
+
+            set
+            {
+                _name = value;
+            }
+        }
+
+
+
+    }
+
+    
+
+    internal class Program
+    {
+        
+       
+        
+       
+         static void Main(string[] args)
+        {
+
+            clsA a = new clsA();
+
+            a.Name = "mohamed";
+            a.Age = 21;
+
+            Console.WriteLine("the name is {0} and the age is {1}", a.Name, a.Age);
+        }
+
+    }
+}

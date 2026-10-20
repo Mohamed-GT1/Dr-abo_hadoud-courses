@@ -1,0 +1,100 @@
+using System;
+using System.IO.Ports;
+using System.Web;
+
+
+
+namespace course_practice_csharp
+{
+  
+    
+    interface IPerson
+    {
+        string FirstName { get; set; }
+        string LastName { get; set; }
+        int Age { get; }
+
+
+         void Introduce();
+
+        void GoodBye();
+
+
+    }
+
+    interface ICommunicate
+    {
+        void CallPhone();
+
+        void SendSms(string message);
+
+        void SendEmail(string title , string body);
+    }
+
+     class Employee : IPerson , ICommunicate
+    {
+        public string FirstName { get; set; }
+        public string LastName { get; set; }
+
+        public int Age { get; set; }
+
+
+        public void Introduce()
+        {
+            Console.WriteLine("hello im employee " + FirstName);
+        }
+
+        public void GoodBye()
+        {
+            SendSms("goodbye");
+        }
+
+        public double Salary { get; set; }
+
+        public void IncreaseSalary(double amount )
+        {
+            Salary += amount;
+        }
+
+        public void CallPhone()
+        {
+            Console.WriteLine("calling the phone . . . ");
+        }
+
+        public void SendSms(string message)
+        {
+            Console.WriteLine("the message {" + message + "} is sent");
+        }
+
+        public void SendEmail(string title,string body)
+        {
+            Console.WriteLine("Email : \nthe title [" + title + "] \n the body {" + body + "} is sent ");
+        }
+        
+    }
+    internal class Program
+    {
+
+
+        static void Main(string[] args)
+        {
+
+            Employee person = new Employee();
+
+            person.FirstName = "mohamed";
+            person.LastName = "gamal";
+            person.Age = 21;
+
+            person.Introduce();
+            person.IncreaseSalary(1000);
+
+            person.SendEmail("bitches dead", " the bitches are kinda dead dead");
+            person.CallPhone();
+            
+        }
+
+
+
+    }
+}
+

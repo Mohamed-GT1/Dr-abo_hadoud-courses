@@ -1,0 +1,40 @@
+create table Orderss
+(
+ID int primary key,
+name nvarchar(50),
+amount int not null,
+customer_ID int foreign key references niggas(ID)
+)
+
+
+create table Ordersss
+(
+ID int primary key,
+name nvarchar(50),
+amount int not null,
+customer_ID int,
+foreign key (customer_ID) references niggas(ID)
+)
+
+
+create table Orderssss
+(
+ID int primary key,
+name nvarchar(50),
+amount int not null,
+customer_ID int,
+constraint cus_ID foreign key (customer_ID) references niggas(ID)
+)
+
+
+create table Orderssss4
+(
+ID int primary key,
+name nvarchar(50),
+amount int not null,
+customer_ID int,
+)
+
+alter table orderssss4 
+add foreign key (customer_ID) references niggas(ID)
+

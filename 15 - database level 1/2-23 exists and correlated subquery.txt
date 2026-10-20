@@ -1,0 +1,49 @@
+use shop_database 
+
+select * from customers
+
+
+select * from orders 
+where customerID = 3 and amount < 600;
+
+
+--exists here returns a true if the sub query returns at least one row
+--also the subquery here is called correlated-subquery , because it depends on the outer qurey passing it a value , so it runs repeadtely for each row
+select * from customers 
+where exists 
+(
+select * from orders 
+where orders.customerID = customers.customerID and amount < 600
+)
+
+
+--more optimised 
+select * from customers 
+where exists 
+(
+select top 1 * from orders
+where orders.customerID = customers.CustomerID and amount < 600
+)
+
+
+--even more optimised 
+select * from customers 
+where exists 
+(
+select top 1 r='y' from orders
+where orders.customerID = customers.CustomerID and amount < 600
+)
+
+
+
+use hr_db
+
+
+--another example for corrleated query , Find Employees Earning Above Their Department's Average
+SELECT e.ID, e.firstname, e.monthlysalary, e.departmentID
+FROM employees e
+WHERE e.monthlysalary > (
+    SELECT AVG(sub.monthlysalary)
+    FROM employees sub
+    WHERE sub.departmentID = e.departmentID 
+);

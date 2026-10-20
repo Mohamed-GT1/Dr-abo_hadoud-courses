@@ -1,0 +1,96 @@
+using System;
+using System.Collections.Specialized;
+using System.Configuration;
+using System.Diagnostics.CodeAnalysis;
+using System.Linq;
+using System.Runtime.InteropServices;
+
+
+namespace course_practice_csharp
+{
+    class calculator
+    {
+
+        private double number;
+        private double result;
+        private string operation;
+
+
+        public void clear()
+        {
+            number = 0;
+            result = 0;
+            operation = "";
+        }
+
+        public void Add(double value)
+        {
+            result += value;
+            operation = "Add";
+        }
+
+        public void Subtract(double num)
+        {
+            result -= num;
+            operation = "subtract";
+        }
+        public void multiply(double num)
+        {
+            result *= num;
+            operation = "multiply";
+        }
+        public void Divide(double num)
+        {
+            if (num == 0)
+                num = 1;
+
+            result /= num;
+            operation = "divide";
+        }
+
+        public void PrintResult()
+        {
+            Console.WriteLine("the result of {0} is {1}", operation, result);
+        }
+
+        public double GetResult()
+        {
+            return result;
+        }
+
+
+    }
+
+    internal class Program
+    {
+        
+       
+         static void Main(string[] args)
+        {
+            calculator calculator = new calculator();
+
+            calculator.clear();
+
+            calculator.Add(10);
+            calculator.PrintResult();
+
+            calculator.Add(100);
+            calculator.PrintResult();
+
+            calculator.Subtract(20);
+            calculator.PrintResult();
+
+            calculator.Divide(0);
+            calculator.PrintResult();
+
+            calculator.Divide(3);
+            calculator.PrintResult();
+
+            calculator.multiply(20);
+            calculator.PrintResult();
+
+
+        }
+
+    }
+}
