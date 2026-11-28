@@ -1,0 +1,4 @@
+select makes.make , count(*) as number_Of_vehicles from vehicledetails inner join makes on makes.makeid = VehicleDetails.makeid 
+group by make 
+having count(*) > 20000
+order by count(*) desc

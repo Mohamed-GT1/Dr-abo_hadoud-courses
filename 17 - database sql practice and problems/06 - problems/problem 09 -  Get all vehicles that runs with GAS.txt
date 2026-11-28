@@ -1,0 +1,3 @@
+select vehicledetails.*, fueltypes.FuelTypeName from VehicleDetails 
+inner join fueltypes on fueltypes.FuelTypeID = vehicledetails.FuelTypeID
+where FuelTypename = N'gas' 

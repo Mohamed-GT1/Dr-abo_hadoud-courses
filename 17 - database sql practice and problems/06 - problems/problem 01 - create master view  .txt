@@ -1,0 +1,11 @@
+create view [VehicleMasterView2] as 
+select vehicledetails.id,vehicledetails.makeid , makes.make ,vehicledetails.modelID , makemodels.modelname,vehicledetails.SubModelID , submodels.SubModelname ,VehicleDetails.BodyID,bodies.BodyName,
+vehicledetails.vehicle_display_name,vehicledetails.year,vehicledetails.drivetypeid , DriveTypes.DriveTypeName,VehicleDetails.engine,VehicleDetails.Engine_CC,
+VehicleDetails.Engine_Cylinders,VehicleDetails.Engine_Liter_Display,VehicleDetails.FuelTypeID,FuelTypes.FuelTypeName,VehicleDetails.NumDoors
+from vehicledetails 
+inner join makes  on makes.makeid = vehicledetails.makeid
+inner join makemodels on vehicledetails.modelid = makemodels.modelid
+inner join submodels on vehicledetails.submodelid = submodels.SubModelID
+inner join bodies on vehicledetails.bodyid = bodies.bodyid 
+inner join drivetypes on vehicledetails.DriveTypeID = drivetypes.drivetypeID
+inner join fueltypes on vehicledetails.FuelTypeID = fueltypes.FuelTypeID

@@ -1,0 +1,19 @@
+
+select *,  cast(numOfVehiclesas decimal) / cast(TotalVehicles as decimal )   as [percentage]  from  (
+select makes.make,count(*) as [numOfVehicles],(select count(*) from vehicledetails) as TotalVehicles
+from VehicleDetails inner join Makes on vehicledetails.makeid = makes.MakeID
+where [year] between 1950 and 2000
+group by make
+) as r1
+order by [numOfVehicles] desc
+
+
+
+--its essentially this , but we need casting to remove zeros 
+select *, numOfVehicles / TotalVehicles   as percentage  from  (
+select makes.make,count(*) as [numOfVehicles],(select count(*) from vehicledetails) as TotalVehicles
+from VehicleDetails inner join Makes on vehicledetails.makeid = makes.MakeID
+where [year] between 1950 and 2000
+group by make
+) as r1
+order by [numOfVehicles] desc

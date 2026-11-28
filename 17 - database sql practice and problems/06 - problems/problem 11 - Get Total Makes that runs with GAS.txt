@@ -1,0 +1,8 @@
+
+select count(*)  as Total_makes_that_run_GAS from
+(
+select distinct makes.make, fueltypes.FuelTypeName from VehicleDetails 
+inner join fueltypes on fueltypes.FuelTypeID = vehicledetails.FuelTypeID
+inner join makes on makes.makeid = vehicledetails.makeid 
+where FuelTypename = 'gas' 
+) as r1

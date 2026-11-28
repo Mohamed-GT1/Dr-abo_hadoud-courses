@@ -1,0 +1,3 @@
+
+select * from makes
+where make like '%w'

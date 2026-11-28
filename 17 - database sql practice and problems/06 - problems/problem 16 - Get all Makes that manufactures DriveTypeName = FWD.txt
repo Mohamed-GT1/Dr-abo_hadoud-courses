@@ -1,0 +1,7 @@
+
+select distinct makes.make , drivetypes.DriveTypeName from vehicledetails 
+inner join drivetypes on drivetypes.DriveTypeID = vehicledetails.DriveTypeID
+inner join makes on makes.makeid = vehicledetails.makeid
+where drivetypes.drivetypename = 'fwd'
+
+

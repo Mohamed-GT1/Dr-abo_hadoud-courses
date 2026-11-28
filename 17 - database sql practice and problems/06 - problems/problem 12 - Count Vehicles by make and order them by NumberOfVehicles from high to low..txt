@@ -1,0 +1,3 @@
+select makes.make , count(*) as number_Of_vehicles from vehicledetails inner join makes on makes.makeid = VehicleDetails.makeid 
+group by make 
+order by count(*) desc

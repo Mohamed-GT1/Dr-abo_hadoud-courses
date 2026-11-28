@@ -1,0 +1,10 @@
+
+
+select makes.make , drivetypes.DriveTypeName ,count(*) from vehicledetails 
+inner join drivetypes on drivetypes.DriveTypeID = vehicledetails.DriveTypeID
+inner join makes on makes.makeid = vehicledetails.makeid
+group by make, DriveTypeName
+having count(*) > 10000
+order by make asc , count(*) desc
+
+
