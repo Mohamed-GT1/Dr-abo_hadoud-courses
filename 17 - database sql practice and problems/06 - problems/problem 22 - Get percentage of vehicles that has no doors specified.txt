@@ -1,0 +1,33 @@
+
+
+
+select *,  (cast(vehiclesDoorsNull as decimal) / cast(sumvehicles as decimal)) * 100 as perc 
+from (
+
+select   count(*) as sumVehicles ,   (select count(*) as totalVehicles from vehicledetails where NumDoors is null ) as vehiclesDoorsNull  
+from VehicleDetails 
+
+) as a 
+
+
+
+
+
+
+--same as above 
+
+select 
+	(
+	
+	
+		CAST(	(select count(*) as TotalWithNoSpecifiedDoors from VehicleDetails
+		where NumDoors is Null) as float)
+
+
+		/
+	
+	
+		Cast( (select count(*) from VehicleDetails as TotalVehicles) as float)
+	
+	
+	) as PercOfNoSpecifiedDoors

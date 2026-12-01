@@ -1,0 +1,8 @@
+
+
+
+
+select makes.make,sum(numdoors) as TotalNumberofDoors from vehicledetails inner join makes on vehicledetails.makeid = makes.makeid 
+group by make
+order by TotalNumberofDoors desc
+

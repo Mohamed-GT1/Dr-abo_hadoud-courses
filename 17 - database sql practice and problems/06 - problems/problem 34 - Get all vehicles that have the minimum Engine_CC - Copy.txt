@@ -1,0 +1,6 @@
+
+
+
+
+select *  from vehicledetails
+where Engine_CC = (select min(engine_cc) from vehicledetails)

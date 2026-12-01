@@ -1,0 +1,18 @@
+
+
+select * into Unique_engine_CC 
+from (select distinct engine_cc from vehicledetails) as a 
+
+select * from unique_engine_cc
+
+
+select *, tax = case 
+when engine_cc between 0 and 1000 then 100
+when engine_cc between 1001 and 2000 then 200
+when engine_cc between 2001 and 4000 then 300
+when engine_cc between 4001 and 6000 then 400 
+when Engine_CC between 6001 and 8000 then 500 
+when engine_cc > 6000 then 600 
+else 0
+end
+from Unique_engine_CC

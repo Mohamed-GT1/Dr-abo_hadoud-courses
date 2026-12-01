@@ -1,0 +1,1 @@
+select min(Engine_CC) as minimum , max(engine_cc) as maximum , avg(engine_cc) as average  from vehicledetails

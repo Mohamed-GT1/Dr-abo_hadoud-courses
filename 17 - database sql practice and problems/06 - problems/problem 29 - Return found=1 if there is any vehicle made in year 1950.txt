@@ -1,0 +1,2 @@
+select distinct found=1 from VehicleDetails
+where exists (select top 1 * from vehicledetails where year = 1950) 

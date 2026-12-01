@@ -1,0 +1,3 @@
+select makes.make , vehicledetails.*
+from vehicledetails inner join makes on makes.makeid = vehicledetails.makeid 
+where engine like '%OHV%' and Engine_Cylinders = 4

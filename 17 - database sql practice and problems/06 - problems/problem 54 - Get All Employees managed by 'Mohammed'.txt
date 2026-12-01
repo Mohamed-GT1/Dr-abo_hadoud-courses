@@ -1,0 +1,7 @@
+
+
+
+select m.name as Manager , e.name as Employee from employees e join employees m on e.ManagerID = m.employeeid
+where m.name = 'mohammed'
+
+

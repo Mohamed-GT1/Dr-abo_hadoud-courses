@@ -1,0 +1,13 @@
+
+
+
+
+select * from MakeModels
+
+
+
+
+
+
+select makes.make , count(*) as numOfModels from makemodels inner join makes on makes.makeid = makemodels.makeid 
+group by make 

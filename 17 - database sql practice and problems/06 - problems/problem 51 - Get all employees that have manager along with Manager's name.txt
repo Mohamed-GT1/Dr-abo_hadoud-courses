@@ -1,0 +1,9 @@
+
+
+
+
+select e.name as employee , m.name as manager from employees e  join employees m on e.managerID = m.employeeID
+
+
+
+select e.* , m.name as manager from employees e  join employees m on e.managerID = m.employeeID

@@ -1,0 +1,24 @@
+
+
+
+--this gets all employee , and then their manager next to them 
+select e.name as employee , m.name as manager from employees e left join employees m on e.managerID = m.employeeID
+
+
+
+
+
+--this one gets all managers , and who they manage
+select e.name as manager , m.name as employee from employees e left join employees m on e.employeeID = m.managerID
+
+
+
+
+
+
+
+
+
+
+
+

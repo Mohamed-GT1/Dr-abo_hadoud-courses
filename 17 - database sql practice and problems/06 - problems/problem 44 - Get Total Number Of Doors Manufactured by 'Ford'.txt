@@ -1,0 +1,15 @@
+
+
+
+
+select makes.make,sum(numdoors) as TotalNumberofDoors from vehicledetails inner join makes on vehicledetails.makeid = makes.makeid 
+group by make
+having make = 'ford'
+
+
+
+--both works 
+select makes.make,sum(numdoors) as TotalNumberofDoors from vehicledetails inner join makes on vehicledetails.makeid = makes.makeid 
+where make = 'ford'
+group by make
+

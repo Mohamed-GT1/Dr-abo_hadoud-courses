@@ -1,0 +1,8 @@
+
+
+
+select distinct makes.make , vehicleDetails.makeid , submodels.SubModelName 
+from VehicleDetails 
+join makes on makes.makeid = vehicledetails.makeid 
+join submodels on submodels.submodelID = vehicledetails.submodelID 
+where submodelname = N'Elite'

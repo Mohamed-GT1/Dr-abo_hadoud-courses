@@ -1,0 +1,4 @@
+
+select top 3 makes.make , count(*) as numOfModels from makemodels inner join makes on makes.makeid = makemodels.makeid 
+group by make 
+order by numOfModels desc

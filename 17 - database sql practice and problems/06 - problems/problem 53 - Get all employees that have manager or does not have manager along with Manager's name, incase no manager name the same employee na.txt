@@ -1,0 +1,17 @@
+
+select * from employees
+
+
+select e.name as employee ,
+manager = case 
+when e.managerid is null then e.name 
+else m.name
+end
+from employees e left join employees m on e.managerID = m.employeeID
+
+
+
+
+
+
+

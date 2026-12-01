@@ -1,0 +1,8 @@
+
+select * from (
+select vehicle_display_name ,year , (year(sysdatetime()) - year) as age
+from vehicledetails
+) as a 
+where age between 15 and 20
+
+

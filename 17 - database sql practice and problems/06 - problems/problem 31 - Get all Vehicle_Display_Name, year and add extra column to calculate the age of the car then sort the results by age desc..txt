@@ -1,0 +1,6 @@
+
+
+select vehicle_display_name ,year , (year(sysdatetime()) - year) as age
+from vehicledetails
+order by age desc
+

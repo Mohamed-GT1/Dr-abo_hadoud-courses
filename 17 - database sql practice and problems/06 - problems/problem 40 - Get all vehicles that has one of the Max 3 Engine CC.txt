@@ -1,0 +1,10 @@
+
+
+
+
+
+
+select * from vehicledetails
+where engine_cc in (
+select distinct top 3 engine_cc from vehicledetails 
+order by engine_cc desc)

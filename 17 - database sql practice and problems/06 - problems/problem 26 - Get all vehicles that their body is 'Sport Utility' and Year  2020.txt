@@ -1,0 +1,5 @@
+select vehicledetails.*, bodies.BodyName
+from vehicledetails inner join bodies on VehicleDetails.BodyID = bodies.BodyID
+where bodyname = 'sport utility ' and year > 2020
+
+

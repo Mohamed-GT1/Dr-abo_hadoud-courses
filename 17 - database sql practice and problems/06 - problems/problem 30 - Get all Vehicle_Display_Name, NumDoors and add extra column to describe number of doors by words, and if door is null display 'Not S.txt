@@ -1,0 +1,20 @@
+
+
+select distinct numdoors from vehicledetails
+
+
+
+select vehicle_display_name , numdoors,
+doors = case 
+when numdoors = 1 then 'one door'
+when NumDoors = 2 then 'two doors'
+when numdoors = 4 then 'four doors'
+when numdoors = 3 then 'three doors'
+when numdoors = 5 then 'five doors'
+when numdoors = 6 then 'six doors'
+when numdoors = 8 then 'eight doors'
+when numdoors = 0 then 'no doors'
+when numdoors is null then 'not set doors'
+else 'unknown'
+end
+from vehicledetails

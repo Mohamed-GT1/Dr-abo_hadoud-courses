@@ -1,0 +1,21 @@
+
+
+
+
+
+
+
+
+select makes.make , count(*) as numOfModels from makemodels inner join makes on makes.makeid = makemodels.makeid 
+group by make  
+having count(*) = ( select min(dd) from (select count(*)  as dd from makemodels group by makeid)as a )
+
+
+
+
+--way easier way to do it 
+select top 1 with ties makes.make , count(*) as numOfModels from makemodels inner join makes on makes.makeid = makemodels.makeid 
+group by make  
+order by numofmodels
+
+
