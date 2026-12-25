@@ -1,0 +1,159 @@
+using System;
+using System.IO;
+using System.IO.Ports;
+using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
+using System.Web;
+using System.Data.SqlClient;
+
+
+
+
+namespace course_practice_csharp
+{
+
+    
+
+    public class Program
+    {
+        static void PrintAllContactsWithFirstName(string firstname)
+        {
+            string connectionString = "server=.;database=Contactsdb;user id=sa;password=mohamed2005";
+
+            SqlConnection connection = new SqlConnection(connectionString);
+
+
+            string query = " select * from contacts where firstname = @firstname";
+
+            SqlCommand command = new SqlCommand(query, connection);
+
+            command.Parameters.AddWithValue("@firstname", firstname);
+
+            SqlDataReader reader = null;
+
+
+            try
+            {
+                connection.Open();
+
+                reader = command.ExecuteReader();
+
+                while (reader.Read())
+                {
+                    int? contactID = reader["contactID"] as int?;
+                    string firstName = reader["firstname"] as string;
+                    string lastName = reader["lastname"] as string;
+                    string email = reader["email"] as string;
+                    string phone = reader["phone"] as string;
+                    string address = reader["address"] as string;
+                    int? countryID = reader[6] as int?;
+
+                    Console.WriteLine($"the contact ID : {contactID}");
+                    Console.WriteLine($"the firstname : {firstName}");
+                    Console.WriteLine($"the lastname : {lastName}");
+                    Console.WriteLine($"the email : {email}");
+                    Console.WriteLine($"the phone : {phone}");
+                    Console.WriteLine($"the address : {address}");
+                    Console.WriteLine($"the country ID : {countryID}");
+                    Console.WriteLine("");
+
+                }
+
+
+                reader.Close();
+                connection.Close();
+
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine(e.Message);
+            }
+            finally
+            {
+                reader.Close();
+                connection.Close();
+                
+            }
+
+
+
+        }
+
+        static void PrintAllContactsWithFirstnameAndCountryID(string firstname , int countryid)
+        {
+            string connectionString = "server=.;database=Contactsdb;user id=sa;password=mohamed2005";
+
+            SqlConnection connection = new SqlConnection(connectionString);
+
+
+            string query = " select * from contacts where firstname = @firstname and countryid = @countryid";
+
+            SqlCommand command = new SqlCommand(query, connection);
+
+            command.Parameters.AddWithValue("@firstname", firstname);
+            command.Parameters.AddWithValue("@countryid", countryid);
+
+            SqlDataReader reader = null;
+
+
+            try
+            {
+                connection.Open();
+
+                reader = command.ExecuteReader();
+
+                while (reader.Read())
+                {
+                    int? contactID = reader["contactID"] as int?;
+                    string firstName = reader["firstname"] as string;
+                    string lastName = reader["lastname"] as string;
+                    string email = reader["email"] as string;
+                    string phone = reader["phone"] as string;
+                    string address = reader["address"] as string;
+                    int? countryID = reader[6] as int?;
+
+                    Console.WriteLine($"the contact ID : {contactID}");
+                    Console.WriteLine($"the firstname : {firstName}");
+                    Console.WriteLine($"the lastname : {lastName}");
+                    Console.WriteLine($"the email : {email}");
+                    Console.WriteLine($"the phone : {phone}");
+                    Console.WriteLine($"the address : {address}");
+                    Console.WriteLine($"the country ID : {countryID}");
+                    Console.WriteLine("");
+
+                }
+
+
+                reader.Close();
+                connection.Close();
+
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine(e.Message);
+            }
+            finally
+            {
+
+                connection.Close();
+                reader.Close();
+            }
+
+
+        }
+        static void Main(string[] args)
+        {
+
+
+
+            PrintAllContactsWithFirstName("jane");
+            //PrintAllContactsWithFirstnameAndCountryID("jane", 1);
+
+
+
+
+        }
+
+    }
+}
+

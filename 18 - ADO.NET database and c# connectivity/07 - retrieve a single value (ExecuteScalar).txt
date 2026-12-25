@@ -1,0 +1,73 @@
+using System;
+using System.IO;
+using System.IO.Ports;
+using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
+using System.Web;
+using System.Data.SqlClient;
+
+
+
+
+namespace course_practice_csharp
+{
+
+    
+
+    public class Program
+    {
+        static string GetFirstName(int id)
+        {
+            string connectionString = "server=.;database=Contactsdb;user id=sa;password=mohamed2005";
+
+            SqlConnection connection = new SqlConnection(connectionString);
+
+           
+            string query = " select firstname from contacts where contactID = @contactID ";
+
+            SqlCommand command = new SqlCommand(query, connection);
+
+            command.Parameters.AddWithValue("@contactID", id);
+
+
+            string firstname="";
+
+            try
+            {
+                connection.Open();
+
+                object obj = command.ExecuteScalar();
+
+                 firstname = (obj == null) ? "" : (string)obj;
+              
+                connection.Close();
+               
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine(e.Message);
+            }
+
+            return firstname;
+
+
+        }
+
+    
+        static void Main(string[] args)
+        {
+
+
+
+            Console.WriteLine("the name of the contact with id = 1");
+            Console.WriteLine(GetFirstName(1));
+
+
+            
+
+
+        }
+
+    }
+}
+

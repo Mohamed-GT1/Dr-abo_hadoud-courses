@@ -1,0 +1,119 @@
+using System;
+using System.IO;
+using System.IO.Ports;
+using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
+using System.Web;
+using System.Data.SqlClient;
+
+
+
+
+namespace course_practice_csharp
+{
+
+    
+
+    public class Program
+    {
+
+        private static readonly string connectionString = "server=.;database=contactsdb;user id=sa;password=mohamed2005";
+
+
+        public struct Contact
+        {
+            public int? contactID;
+            public string firstName;
+            public string lastName;
+            public string email;
+            public string phone;
+            public string address;
+            public int? countryID;
+
+        }
+      
+        static bool FindContactByID (int id,ref Contact contact)
+        {
+            bool found = false;
+
+            
+            SqlConnection connection = new SqlConnection(connectionString);
+            string query = "select * from contacts where contactId = @contactID";
+            SqlCommand command = new SqlCommand(query, connection);
+            command.Parameters.AddWithValue("@contactID", id);
+
+            SqlDataReader reader = null;
+            try
+            {
+                connection.Open();
+                reader = command.ExecuteReader();
+
+                while (reader.Read())
+                {
+                    found = true;
+                    contact.contactID = reader["contactid"] as int?;
+                    contact.firstName = reader["firstName"] as string;
+                    contact.lastName = reader["lastName"] as string;
+                    contact.phone = reader["phone"] as string;
+                    contact.email = reader["email"] as string;
+                    contact.address = reader["address"] as string;
+                    contact.countryID = reader["countryID"] as int?;
+                }
+
+                
+                //those turns out to be redundant , having them in finally
+                //means they will always run 
+                //reader.Close();  
+                //connection.Close();
+
+            }
+            catch(Exception e)
+            {
+                Console.WriteLine(e.Message);
+            }
+
+            finally
+            {
+                reader?.Close();
+                connection?.Close();
+            }
+
+
+            return found;
+        
+        }
+
+        public static void PrintContactCard(Contact contact)
+        {
+            Console.WriteLine($"the contactID : {contact.contactID}");
+            Console.WriteLine($"the first name : {contact.firstName}");
+            Console.WriteLine($"the last Name : {contact.lastName}");
+            Console.WriteLine($"the phone : {contact.phone}");
+            Console.WriteLine($"the email : {contact.email}");
+            Console.WriteLine($"the address : {contact.address}");
+            Console.WriteLine($"the countryID : {contact.countryID}");
+        }
+    
+        static void Main(string[] args)
+        {
+
+            Contact contact = new Contact();
+
+            if (FindContactByID(1, ref contact))
+            {
+                PrintContactCard(contact);
+            }
+            else
+            {
+                Console.WriteLine("the contact was not found");
+            }
+
+
+            
+
+
+        }
+
+    }
+}
+

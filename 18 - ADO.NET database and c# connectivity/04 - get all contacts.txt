@@ -1,0 +1,99 @@
+using System;
+using System.IO;
+using System.IO.Ports;
+using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
+using System.Web;
+using System.Data.SqlClient;
+
+
+
+
+namespace course_practice_csharp
+{
+
+    public class Program
+    {
+        
+        static void Main(string[] args)
+        {
+
+            //string connectionString = "Server=.;Database=ContactsDB;Trusted_Connection=True;TrustServerCertificate=True;";
+            string connectionString = "server=.;database=Contactsdb;user id=sa;password=mohamed2005";
+
+            SqlConnection connection = new SqlConnection(connectionString);
+
+
+            string query = "select * from contacts";
+
+            SqlCommand command = new SqlCommand(query, connection);  
+            SqlDataReader reader = null;
+
+
+            //one connection only gets one command and no more 
+            //if one wants to execute other commends , either close reader() from executing from the command and then run
+            //command2 on the same connection or open multiple connections 
+
+            try
+            {
+                connection.Open();
+
+                reader = command.ExecuteReader();  //the query runs on the sql server and reult rows are there but not fetched yet
+
+                while (reader.Read())  //fetches one row from sql server and then returns true , if no rows left , it returns false
+                {
+                    int ? contactID = reader["contactID"] as int?;
+                    string firstName = reader["firstname"] as string;
+                    string lastName = reader["lastname"] as string;
+                    string email = reader["email"] as string;
+                    string phone = reader["phone"] as string;
+                    string address = reader["address"] as string;
+                    int? countryID = reader[6] as int?;
+
+                    Console.WriteLine($"the contact ID : {contactID}");
+                    Console.WriteLine($"the firstname : {firstName}");
+                    Console.WriteLine($"the lastname : {lastName}");
+                    Console.WriteLine($"the email : {email}");
+                    Console.WriteLine($"the phone : {phone}");
+                    Console.WriteLine($"the address : {address}");
+                    Console.WriteLine($"the country ID : {countryID}");
+                    Console.WriteLine("");
+
+                }
+                
+
+                reader.Close();
+                connection.Close();
+
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine(e.Message);
+            }
+            finally
+            { 
+                //we do this incase an exception happens before closing the connections , this closes them
+                connection.Close();
+                reader.Close();
+            }
+
+
+            //we can use using() instead of manually opening and closing (is better) . at the end of using{} , the close happens automatically
+            //but we still need try and catch for handling exceptions 
+            //
+            //using (SqlConnection connection = new SqlConnection(connectionString))
+            //{
+            //    connection.Open();
+                // ... run query ...
+            //}  //closing happens at the end 
+
+
+
+
+
+
+        }
+
+    }
+}
+

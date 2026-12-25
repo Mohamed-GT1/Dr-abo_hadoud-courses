@@ -1,0 +1,79 @@
+using System;
+using System.Data;
+using System.Data.SqlClient;
+using System.IO;
+using System.IO.Ports;
+using System.Linq;
+using System.Net;
+using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
+using System.Web;
+using static course_practice_csharp.Program;
+
+
+
+
+namespace course_practice_csharp
+{
+
+    
+
+    public class Program
+    {
+
+        private static readonly string connectionString = "server=.;database=contactsdb;user id=sa;password=mohamed2005";
+
+        static void Main(string[] args)
+        {
+
+
+           
+
+            DataTable Table = new DataTable();
+
+            //another way to add a column to the table 
+            DataColumn column = new DataColumn();
+
+            column.ColumnName = "ID";
+            column.DataType = typeof(int);
+            column.AutoIncrement = true;
+            column.AutoIncrementSeed = 1;
+            column.AutoIncrementStep = 2;
+            column.Caption = "employee id";
+            column.ReadOnly = true; //prevent only in-code modification 
+            column.Unique = true; //kinda no need cause setting it as primary key does it
+
+            Table.Columns.Add(column);
+
+            DataColumn[] primaryKey = new DataColumn[1] { Table.Columns["ID"] };
+            Table.PrimaryKey = primaryKey;
+
+
+            
+            Table.Columns.Add("Name", typeof(string));
+            Table.Columns.Add("Salary", typeof(double));
+            Table.Columns.Add("DateOfBirth", typeof(DateTime));
+
+
+
+            Table.Rows.Add(null, "mohamed gamal", 5000, DateTime.Now);
+            Table.Rows.Add(null, "omar khaled", 8000, DateTime.Now);
+            Table.Rows.Add(null, "yousef ali", 1280, DateTime.Now);
+            Table.Rows.Add(null, "ziad ahmed", 7901.50, DateTime.Now);
+            Table.Rows.Add(null, "ahmed ismail", 3600.50, DateTime.Now);
+
+            foreach(DataRow row in Table.Rows)
+            {
+                Console.WriteLine("ID:  " + row["ID"] + ",\tName:\t" + row["Name"] + ",\tSalary:\t" + row["Salary"] + ",\tDateOfBirth:\t" + row["DateOfBirth"]);
+            }
+
+
+           
+
+            
+
+        }
+
+    }
+}
+

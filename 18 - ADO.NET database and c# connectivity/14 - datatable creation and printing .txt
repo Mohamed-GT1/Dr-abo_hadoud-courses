@@ -1,0 +1,51 @@
+using System;
+using System.Data;
+using System.Data.SqlClient;
+using System.IO;
+using System.IO.Ports;
+using System.Net;
+using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
+using System.Web;
+using static course_practice_csharp.Program;
+
+
+
+
+namespace course_practice_csharp
+{
+
+    
+
+    public class Program
+    {
+
+        private static readonly string connectionString = "server=.;database=contactsdb;user id=sa;password=mohamed2005";
+
+        static void Main(string[] args)
+        {
+
+
+            DataTable Table = new DataTable();
+
+            Table.Columns.Add("ID", typeof(int));
+            Table.Columns.Add("Name", typeof(string));
+            Table.Columns.Add("Salary", typeof(double));
+            Table.Columns.Add("DateOfBirth", typeof(DateTime));
+
+            Table.Rows.Add(1, "mohamed gamal", 5000, DateTime.Now);
+            Table.Rows.Add(1, "omar khaled", 8000, DateTime.Now);
+            Table.Rows.Add(1, "yousef ali", 1280, DateTime.Now);
+            Table.Rows.Add(1, "ziad ahmed", 29001.50, DateTime.Now);
+
+            foreach(DataRow row in Table.Rows)
+            {
+                Console.WriteLine("ID:\t" + row["ID"] + ", Name:\t" + row["Name"] + ", Salary:\t" + row["Salary"] + ", DateOfBirth:\t" + row["DateOfBirth"]);
+            }
+
+
+        }
+
+    }
+}
+

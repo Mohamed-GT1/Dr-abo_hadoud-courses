@@ -1,0 +1,67 @@
+using System;
+using System.Data;
+using System.Data.Common;
+using System.Data.SqlClient;
+using System.IO;
+using System.IO.Ports;
+using System.Linq;
+using System.Net;
+using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
+using System.Web;
+using static course_practice_csharp.Program;
+
+
+
+
+namespace course_practice_csharp
+{
+
+    
+
+    public class Program
+    {
+        private static readonly string connectionString = "server=.;database=contactsdb;user id=sa;password=mohamed2005";
+
+
+        static void Main(string[] args)
+        {
+            SqlConnection connection = new SqlConnection(connectionString);
+            string query = "select contactId,firstname,lastname from contacts";
+
+            SqlDataAdapter adapter = new SqlDataAdapter(query, connection);
+
+            SqlCommandBuilder builder = new SqlCommandBuilder(adapter); //helper and kinda mandatory to skip long code, for inserting, updating and deleteing later 
+
+            DataTable table = new DataTable();
+
+            adapter.Fill(table);  //fill and update handles the opening and closing connection
+
+
+            foreach(DataRow row in table.Rows)
+            {
+                Console.WriteLine($"contactID = {row["contactid"]}\t , \tfirstname = {row["firstname"]}  \t , \tlastname = {row["lastname"]}\t");
+            }
+
+
+
+            DataRow[] rowe = table.Select("contactid = 23");
+
+            foreach(DataRow row in rowe)
+            {
+                row["lastname"] = "seid";
+            }
+
+           
+            
+
+            adapter.Update(table);
+
+
+
+          
+        }
+
+    }
+}
+

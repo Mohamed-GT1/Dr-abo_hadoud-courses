@@ -1,0 +1,104 @@
+using System;
+using System.Data;
+using System.Data.SqlClient;
+using System.IO;
+using System.IO.Ports;
+using System.Linq;
+using System.Net;
+using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
+using System.Web;
+using static course_practice_csharp.Program;
+
+
+
+
+namespace course_practice_csharp
+{
+
+    
+
+    public class Program
+    {
+
+
+        static void Main(string[] args)
+        {
+
+            DataTable employeesTable = new DataTable("employees");
+
+
+
+
+            employeesTable.Columns.Add("id", typeof(int));
+            employeesTable.Columns.Add("Name", typeof(string));
+            employeesTable.Columns.Add("Salary", typeof(double));
+            employeesTable.Columns.Add("DateOfBirth", typeof(DateTime));
+
+
+            employeesTable.Rows.Add(1, "mohamed gamal", 5000, DateTime.Now);
+            employeesTable.Rows.Add(2, "omar khaled", 8000, DateTime.Now);
+            employeesTable.Rows.Add(3, "yousef ali", 1280, DateTime.Now);
+            employeesTable.Rows.Add(4, "ziad ahmed", 7901.50, DateTime.Now);
+            employeesTable.Rows.Add(5, "ahmed ismail", 3600.50, DateTime.Now);
+
+            Console.WriteLine("\nprinting employees from the table\n");
+            foreach (DataRow row in employeesTable.Rows)
+            {
+                Console.WriteLine("ID:  " + row["ID"] + ",\tName:\t" + row["Name"] + ",\tSalary:\t" + row["Salary"] + ",\tDateOfBirth:\t" + row["DateOfBirth"]);
+            }
+
+
+
+
+
+
+            DataTable departmentsTable = new DataTable("departments");
+
+            departmentsTable.Columns.Add("id", typeof(int));
+            departmentsTable.Columns.Add("name", typeof(string));
+
+            departmentsTable.Rows.Add(1, "IT");
+            departmentsTable.Rows.Add(2, "marketing");
+            departmentsTable.Rows.Add(3, "sales");
+
+
+            Console.WriteLine("\n\nprinting the departments from the table\n");
+            foreach(DataRow row in departmentsTable.Rows)
+            {
+                Console.WriteLine($"id = {row["id"]}\t , name = {row["name"]}");
+            }
+
+
+
+
+
+
+            DataSet dataSet1 = new DataSet("company");
+
+            dataSet1.Tables.Add(employeesTable);
+            dataSet1.Tables.Add(departmentsTable);
+
+            Console.WriteLine("\n\nprinting the Employees from the Dataset\n");
+
+            foreach(DataRow row in dataSet1.Tables["employees"].Rows)
+            {
+                Console.WriteLine("ID:  " + row["ID"] + ",\tName:\t" + row["Name"] + ",\tSalary:\t" + row["Salary"] + ",\tDateOfBirth:\t" + row["DateOfBirth"]);
+            }
+
+
+            Console.WriteLine("\n\nprinting the departments from the dataset\n");
+
+            foreach(DataRow row in dataSet1.Tables[1].Rows)
+            {
+                Console.WriteLine($"id = {row["id"]}\t , name = {row["name"]}");
+            }
+
+
+
+
+        }
+
+    }
+}
+

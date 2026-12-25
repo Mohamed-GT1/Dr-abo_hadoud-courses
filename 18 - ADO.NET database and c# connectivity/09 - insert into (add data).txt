@@ -1,0 +1,183 @@
+using System;
+using System.Data.SqlClient;
+using System.IO;
+using System.IO.Ports;
+using System.Net;
+using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
+using System.Web;
+
+
+
+
+namespace course_practice_csharp
+{
+
+    
+
+    public class Program
+    {
+
+        private static readonly string connectionString = "server=.;database=contactsdb;user id=sa;password=mohamed2005";
+
+
+        public struct Contact
+        {
+            public int? contactID;
+            public string firstName;
+            public string lastName;
+            public string email;
+            public string phone;
+            public string address;
+            public int? countryID;
+
+        }
+      
+        static bool FindContactByID (int id,ref Contact contact)
+        {
+            bool found = false;
+
+            
+            SqlConnection connection = new SqlConnection(connectionString);
+            string query = "select * from contacts where contactId = @contactID";
+            SqlCommand command = new SqlCommand(query, connection);
+            command.Parameters.AddWithValue("@contactID", id);
+
+            SqlDataReader reader = null;
+            try
+            {
+                connection.Open();
+                reader = command.ExecuteReader();
+
+                while (reader.Read())
+                {
+                    found = true;
+                    contact.contactID = reader["contactid"] as int?;
+                    contact.firstName = reader["firstName"] as string;
+                    contact.lastName = reader["lastName"] as string;
+                    contact.phone = reader["phone"] as string;
+                    contact.email = reader["email"] as string;
+                    contact.address = reader["address"] as string;
+                    contact.countryID = reader["countryID"] as int?;
+                }
+
+                
+                //those turns out to be redundant , having them in finally
+                //means they will always run 
+                //reader.Close();  
+                //connection.Close();
+
+            }
+            catch(Exception e)
+            {
+                Console.WriteLine(e.Message);
+            }
+
+            finally
+            {
+                reader?.Close();
+                connection?.Close();
+            }
+
+
+            return found;
+        
+        }
+
+        public static void PrintContactCard(Contact contact)
+        {
+            Console.WriteLine($"the contactID : {contact.contactID}");
+            Console.WriteLine($"the first name : {contact.firstName}");
+            Console.WriteLine($"the last Name : {contact.lastName}");
+            Console.WriteLine($"the phone : {contact.phone}");
+            Console.WriteLine($"the email : {contact.email}");
+            Console.WriteLine($"the address : {contact.address}");
+            Console.WriteLine($"the countryID : {contact.countryID}");
+        }
+    
+        public static void insertContact(Contact contact)
+        {
+            SqlConnection connection = new SqlConnection(connectionString);
+
+            string query = @"
+            INSERT INTO [dbo].[Contacts]
+           ([FirstName]
+           , [LastName]
+           , [Email]
+           , [Phone]
+           , [Address]
+           , [CountryID])
+            VALUES
+           (@firstname
+           , @lastname
+           , @email
+           , @phone
+           , @address
+           , @countryID)
+           ";
+
+            SqlCommand command = new SqlCommand(query, connection);
+
+            command.Parameters.AddWithValue("@firstname", contact.firstName);
+            command.Parameters.AddWithValue("@lastname", contact.lastName);
+            command.Parameters.AddWithValue("@phone", contact.phone);
+            command.Parameters.AddWithValue("@email", contact.email);
+            command.Parameters.AddWithValue("@address", contact.address);
+            command.Parameters.AddWithValue("@countryID", contact.countryID);
+
+
+            try
+            {
+                connection.Open();
+                int  r = command.ExecuteNonQuery();
+                
+                if(r > 0)
+                {
+                    Console.WriteLine("contact added successfully");
+                }
+                else
+                {
+                    Console.WriteLine("contact was not added");
+                }
+
+            }
+            catch(Exception e)
+            {
+                Console.WriteLine(e.Message);
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+
+
+
+        }
+
+        static void Main(string[] args)
+        {
+
+            Contact contact = new Contact()
+            {
+                firstName = "mohamed",
+                lastName = "gamal",
+                phone = "01148386634",
+                email = "mohamed@gmail.com",
+                address = "minya 122",
+                countryID = 1
+            };
+
+
+            insertContact(contact);
+
+            
+
+
+            
+
+        }
+
+    }
+}
+

@@ -1,0 +1,10 @@
+A SqlDataAdapter is the bridge between SQL Server and an in-memory DataTable (or DataSet).
+
+Because a DataTable only lives in RAM and doesn't know how to open a database connection or run SQL, SqlDataAdapter sits in the middle and does the talking in both directions.
+
+The two methods that do all the work
+adapter.Fill(Table) — Database → Memory
+It opens the connection, runs your SELECT query, copies all the returned rows into your DataTable (setting their RowState to Unchanged), and immediately closes the connection.
+
+adapter.Update(Table) — Memory → Database
+When you finish adding, editing, or deleting rows in memory, Update() opens the connection, inspects every row's RowState, runs the matching INSERT, UPDATE, or DELETE SQL command on SQL Server, and closes the connection agai

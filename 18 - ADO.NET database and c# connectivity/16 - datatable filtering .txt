@@ -1,0 +1,123 @@
+using System;
+using System.Data;
+using System.Data.SqlClient;
+using System.IO;
+using System.IO.Ports;
+using System.Net;
+using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
+using System.Web;
+using static course_practice_csharp.Program;
+
+
+
+
+namespace course_practice_csharp
+{
+
+    
+
+    public class Program
+    {
+
+        private static readonly string connectionString = "server=.;database=contactsdb;user id=sa;password=mohamed2005";
+
+        static void Main(string[] args)
+        {
+
+
+            DataTable Table = new DataTable();
+
+            Table.Columns.Add("ID", typeof(int));
+            Table.Columns.Add("Name", typeof(string));
+            Table.Columns.Add("Salary", typeof(double));
+            Table.Columns.Add("DateOfBirth", typeof(DateTime));
+
+            Table.Rows.Add(1, "mohamed gamal", 5000, DateTime.Now);
+            Table.Rows.Add(2, "omar khaled", 8000, DateTime.Now);
+            Table.Rows.Add(3, "yousef ali", 1280, DateTime.Now);
+            Table.Rows.Add(4, "ziad ahmed", 7901.50, DateTime.Now);
+            Table.Rows.Add(4, "ahmed ismail", 3600.50, DateTime.Now);
+
+            foreach(DataRow row in Table.Rows)
+            {
+                Console.WriteLine("ID:  " + row["ID"] + ",\tName:\t" + row["Name"] + ",\tSalary:\t" + row["Salary"] + ",\tDateOfBirth:\t" + row["DateOfBirth"]);
+            }
+
+            int Count = 0;
+            double sum = 0;
+            double average = 0;
+            double max = 0;
+            double min = 0;
+
+            Count = (int)Table.Compute("Count(ID)", string.Empty);
+            sum = (double)Table.Compute("Sum(Salary)", "");
+            max = (double)Table.Compute("max(Salary)", "");
+            min = (double)Table.Compute("min(Salary)", "");
+            average = (double)Table.Compute("avg(salary)","");
+
+            Console.WriteLine("\nthe count of rows = {0}\nthe sum of salaries = {1}" +"\nthe average of sdalaries = {4}\n"+
+                "the max of salaries = {2}\n" +
+                "the min of salaries is = {3}\n", Count, sum, max, min,average);
+
+
+            Console.WriteLine("\n\nFiltering by having id >= 3");
+
+
+
+            DataRow[] resultRows = Table.Select("Id >=3");
+            int resultRowCount = resultRows.Length;
+            Count = (int)Table.Compute("Count(ID)", "id>=3");
+            sum = (double)Table.Compute("Sum(Salary)", "id>=3");
+            max = (double)Table.Compute("max(Salary)", "id>=3");
+            min = (double)Table.Compute("min(Salary)", "id>=3");
+            average = (double)Table.Compute("avg(salary)", "id>=3");
+
+
+            foreach (DataRow row in resultRows)
+            {
+                Console.WriteLine("ID:  " + row["ID"] + ",\tName:\t" + row["Name"] + ",\tSalary:\t" + row["Salary"] + ",\tDateOfBirth:\t" + row["DateOfBirth"]);
+            }
+
+            Console.WriteLine("\nthe count of rows = {0}\n" +
+                "the sum of salaries = {1}" + "\n" +
+                "the average of salaries = {2}\n" +
+               "the max of salaries = {3}\n" +
+               "the min of salaries is = {4}\n", Count, sum, average, max, min );
+
+
+
+
+
+            Console.WriteLine("\n\nFiltering by name = \"mohamed gamal\" ");
+
+
+
+            DataRow[] resultRows2 = Table.Select("name = 'mohamed gamal'");
+
+            int resultRowCount2 = resultRows.Length;
+
+            Count = (int)Table.Compute("Count(ID)", "name = 'mohamed gamal'");
+            sum = (double)Table.Compute("Sum(Salary)", "name = 'mohamed gamal'");
+            max = (double)Table.Compute("max(Salary)", "name = 'mohamed gamal'");
+            min = (double)Table.Compute("min(Salary)", "name = 'mohamed gamal'");
+            average = (double)Table.Compute("avg(salary)", "name = 'mohamed gamal'");
+
+
+            foreach (DataRow row in resultRows2)
+            {
+                Console.WriteLine("ID:  " + row["ID"] + ",\tName:\t" + row["Name"] + ",\tSalary:\t" + row["Salary"] + ",\tDateOfBirth:\t" + row["DateOfBirth"]);
+            }
+
+            Console.WriteLine("\nthe count of rows = {0}\n" +
+                "the sum of salaries = {1}" + "\n" +
+                "the average of salaries = {2}\n" +
+               "the max of salaries = {3}\n" +
+               "the min of salaries is = {4}\n", Count, sum, average, max, min );
+
+
+        }
+
+    }
+}
+

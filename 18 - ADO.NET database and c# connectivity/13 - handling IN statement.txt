@@ -1,0 +1,129 @@
+using System;
+using System.Data.SqlClient;
+using System.IO;
+using System.IO.Ports;
+using System.Net;
+using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
+using System.Web;
+using static course_practice_csharp.Program;
+
+
+
+
+namespace course_practice_csharp
+{
+
+    
+
+    public class Program
+    {
+
+        private static readonly string connectionString = "server=.;database=contactsdb;user id=sa;password=mohamed2005";
+
+
+        public struct Contact
+        {
+            public int? contactID;
+            public string firstName;
+            public string lastName;
+            public string email;
+            public string phone;
+            public string address;
+            public int? countryID;
+
+        }
+      
+
+        public static void PrintContactCard(Contact contact)
+        {
+            Console.WriteLine($"the contactID : {contact.contactID}");
+            Console.WriteLine($"the first name : {contact.firstName}");
+            Console.WriteLine($"the last Name : {contact.lastName}");
+            Console.WriteLine($"the phone : {contact.phone}");
+            Console.WriteLine($"the email : {contact.email}");
+            Console.WriteLine($"the address : {contact.address}");
+            Console.WriteLine($"the countryID : {contact.countryID}");
+        }
+
+
+        
+
+        public static int findContactIN(string contactsIDs)
+        {
+            SqlConnection connection = new SqlConnection(connectionString);
+
+            string query = "Select * from contacts where contactID in ("+contactsIDs+")";
+
+            SqlCommand command = new SqlCommand(query, connection);
+       
+            
+            Contact contact = new Contact();
+            SqlDataReader reader = null;
+
+            int result = -1;
+
+            try
+            {
+
+                connection.Open();
+
+                 reader= command.ExecuteReader();
+
+                while (reader.Read())
+                {
+
+                    contact.contactID = reader["contactid"] as int?;
+                    contact.firstName = reader["firstName"] as string;
+                    contact.lastName = reader["lastName"] as string;
+                    contact.phone = reader["phone"] as string;
+                    contact.email = reader["email"] as string;
+                    contact.address = reader["address"] as string;
+                    contact.countryID = reader["countryID"] as int?;
+
+                    PrintContactCard(contact);
+                }
+
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine(e.Message);
+            }
+            finally
+            {
+                reader?.Close();
+                connection?.Close();
+            }
+
+
+            return result;
+
+
+
+
+        }
+        static void Main(string[] args)
+        {
+
+            Contact contact = new Contact()
+            {
+                firstName = "yousef",
+                lastName = "ali",
+                phone = "012335454",
+                email = "yousefAli@gmail.com",
+                address = "poland 332",
+                countryID = 1
+            };
+
+
+            findContactIN("1,2");
+
+            
+
+
+
+        }
+
+    }
+}
+
